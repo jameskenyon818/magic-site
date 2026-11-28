@@ -467,6 +467,21 @@
       "source": "/cities/corporate-magician",
       "destination": "/corporate-magician",
       "permanent": true
+    },
+    {
+      "source": "/locations/newyork",
+      "destination": "/cities/new-york-magician",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap.website.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap.ola.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
     }
   ]
 }
