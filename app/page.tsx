@@ -7,8 +7,8 @@ import { Metadata } from 'next';
 import CityFooter from './components/CityFooter';
 
 export const metadata: Metadata = {
-  title: 'James Kenyon Magic | Corporate Magician & Entertainment',
-  description: 'Professional magician available for corporate events, trade shows, and private parties. Specializing in close-up magic, stage shows, and trade show entertainment.',
+  title: 'Austin Magician | Corporate & Private Events | James Kenyon',
+  description: 'Austin-based magician James Kenyon performs close-up magic, stage shows and trade show entertainment for corporate and private events in Austin and nationwide.',
   metadataBase: new URL('https://www.jameskenyonmagic.com/'),
   alternates: {
     canonical: 'https://www.jameskenyonmagic.com/',
@@ -44,10 +44,10 @@ export default function Home() {
                 Corporate Magician
               </h2>
               <h1 className="text-2xl sm:text-4xl md:text-6xl font-bold leading-tight drop-shadow-lg">
-                Hire a <Link href="/corporate-magician" className="underline hover:text-white">Corporate Magician</Link> for Events & Trade Shows
+                Austin-Based Magician for Corporate Events & Trade Shows
               </h1>
               <p className="text-base sm:text-xl md:text-2xl text-gray-200 drop-shadow-md mt-4 sm:mt-12">
-                Elevate your corporate events with world-class entertainment that leaves a lasting impression. Whether you need a <Link href="/cities/austin-magician" className="underline hover:text-white">corporate magician in Austin</Link>, <Link href="/trade-show" className="underline hover:text-white">trade show magician</Link> for your next exhibition, or professional entertainment for your business event, James delivers unforgettable experiences.
+                Based in Austin, Texas, James Kenyon performs close-up magic, stage shows and corporate entertainment for local events and private parties. Available nationwide for <Link href="/corporate-magician" className="underline hover:text-white">corporate events</Link> and <Link href="/trade-show" className="underline hover:text-white">trade shows</Link>. Explore his <Link href="/cities/austin-magician" className="underline hover:text-white">Austin magic services</Link>.
               </p>
               <div className="pt-6 sm:pt-8">
                 <Link 
