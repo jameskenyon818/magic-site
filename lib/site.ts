@@ -6,6 +6,6 @@ export const SITE_CONFIG = {
   description: "Professional corporate magician for events, trade shows, and entertainment",
   contact: {
     email: "jameskenyonmagic@gmail.com",
-    phone: "+1 (555) 123-4567",
+    phone: "+1 (737) 235-4182",
   },
 } as const;
