@@ -23,12 +23,12 @@ export default function PerformanceVideo({ mode = 'on-demand', showBookingLink =
             <h2 className="mb-5 text-center text-2xl font-bold text-white sm:text-3xl">Watch James perform</h2>
           )}
           <video
-            autoPlay={!onDemand}
-            loop={!onDemand}
-            muted={!onDemand}
+            autoPlay
+            loop
+            muted
             playsInline
-            controls={onDemand}
-            preload={onDemand ? 'none' : featured ? 'auto' : undefined}
+            controls
+            preload="auto"
             poster={onDemand ? '/images/hero.webp' : undefined}
             className={`block w-full rounded-lg ${onDemand ? 'aspect-video bg-black object-contain shadow-lg' : featured ? 'min-h-[300px] object-cover shadow-lg' : ''}`}
           >
