@@ -23,14 +23,14 @@ export default function ClientLogoGrid() {
       {logos.map(({ name, file, darkOnLight }) => (
         <li
           key={file}
-          className="flex min-w-0 basis-[calc(50%_-_0.375rem)] items-center justify-center rounded-xl bg-white px-4 py-4 sm:basis-[calc((100%_-_1.75rem)/3)] lg:basis-[calc((100%_-_2.625rem)/4)] lg:px-6"
+          className="flex min-w-0 basis-[calc(50%_-_0.375rem)] items-center justify-center rounded-xl bg-white px-4 py-4 sm:basis-[calc((100%_-_1.75rem)/3)] lg:basis-[calc((100%_-_2.625rem)/4)] lg:min-h-[128px] lg:px-6"
         >
           <Image
             src={`/logos/${file}`}
             alt={name}
             width={208}
             height={96}
-            className={`h-16 w-full max-w-52 object-contain sm:h-20 lg:h-24${darkOnLight ? ' brightness-0' : ''}`}
+            className={`h-16 w-full max-w-52 object-contain sm:h-20 lg:min-h-[96px]${darkOnLight ? ' brightness-0' : ''}`}
           />
         </li>
       ))}
