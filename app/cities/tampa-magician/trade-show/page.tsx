@@ -1,3 +1,4 @@
+import { ClientLogoSection } from '@/app/components/ClientLogos';
 import { SITE_URL } from '@/lib/site';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -5,7 +6,6 @@ import { Metadata } from 'next';
 import BottomContactSection from '@/app/components/BottomContactSection';
 import FAQSection from '@/app/components/FAQSection';
 import TestimonialsSection from '@/app/components/TestimonialsSection';
-import LogoCarousel from '@/app/components/LogoCarousel';
 
 const siteUrl = SITE_URL;
 
@@ -154,12 +154,7 @@ export default function TampaTradeShowPage() {
           </div>
         </div>
       </section>
-      <section id="clients" className="py-16 px-4">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">Our Clients</h2>
-          <LogoCarousel />
-        </div>
-      </section>
+      <ClientLogoSection id="clients" />
       <section id="contact" className="relative min-h-screen">
         <div className="absolute inset-0">
           <Image

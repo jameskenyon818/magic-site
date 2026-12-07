@@ -1,3 +1,4 @@
+import { ClientLogoSection } from '@/app/components/ClientLogos';
 import { SITE_URL } from '@/lib/site';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -227,6 +228,7 @@ export default function HoustonCloseUpPage() {
 
       {/* Bottom Contact Section */}
       <section id="contact">
+        <ClientLogoSection />
         <BottomContactSection />
       </section>
     </main>

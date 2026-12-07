@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import QuoteForm from './components/QuoteForm';
 import Image from 'next/image';
-import LogoCarousel from './components/LogoCarousel';
+import ClientLogoGrid from './components/ClientLogos';
 import Navigation from './components/Navigation';
 import { Metadata } from 'next';
 import CityFooter from './components/CityFooter';
@@ -263,21 +263,7 @@ export default function Home() {
             <div className="flex flex-col items-center space-y-4 mb-6 sm:mb-10 w-full">
               <Link href="/contact" className="inline-block text-white font-semibold px-4 sm:px-6 py-2 sm:py-3 rounded-md transition-colors shadow-lg border border-white/30 hover:border-white/50 text-base sm:text-lg">Contact / Check Availability</Link>
             </div>
-            {/* Past Clients Logo Grid */}
-            <div className="bg-black p-4 sm:p-6 rounded-xl max-w-5xl mx-auto">
-              <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-4 sm:gap-0 items-center justify-center">
-                <Image src="/logos/hermes-1.svg" alt="Hermes Logo" width={160} height={80} className="h-20 w-auto object-contain mx-auto" />
-                <Image src="/logos/nike-11.svg" alt="Nike Logo" width={160} height={80} className="h-20 w-auto object-contain mx-auto" />
-                <Image src="/logos/nissan-6.svg" alt="Nissan Logo" width={160} height={80} className="h-20 w-auto object-contain mx-auto" />
-                <Image src="/logos/p-g-2.svg" alt="P&G Logo" width={160} height={80} className="h-20 w-auto object-contain mx-auto" />
-                <Image src="/logos/virgin-1.svg" alt="Virgin Logo" width={160} height={80} className="h-20 w-auto object-contain mx-auto" />
-                <Image src="/logos/hbo-max-logo-1.svg" alt="HBO Max Logo" width={160} height={80} className="h-20 w-auto object-contain mx-auto" />
-                <Image src="/logos/fox-news-channel-logo-1.svg" alt="Fox News Logo" width={160} height={80} className="h-20 w-auto object-contain mx-auto" />
-                <Image src="/logos/fedex-express-6.svg" alt="FedEx Logo" width={160} height={80} className="h-20 w-auto object-contain mx-auto" />
-                <Image src="/logos/chase.svg" alt="Chase Logo" width={160} height={80} className="h-20 w-auto object-contain mx-auto" />
-                <Image src="/logos/american-express-1.svg" alt="American Express Logo" width={160} height={80} className="h-20 w-auto object-contain mx-auto" />
-              </div>
-            </div>
+            <ClientLogoGrid />
           </div>
         </section>
 

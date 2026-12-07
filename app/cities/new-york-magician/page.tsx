@@ -2,7 +2,6 @@ import { SITE_URL } from '@/lib/site';
 import Link from 'next/link';
 import QuoteForm from '../../components/QuoteForm';
 import Image from 'next/image';
-import LogoCarousel from '../../components/LogoCarousel';
 import { Metadata } from 'next';
 import Head from 'next/head';
 import CityFooter from '@/app/components/CityFooter';

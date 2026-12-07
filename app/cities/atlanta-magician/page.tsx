@@ -1,9 +1,9 @@
+import { ClientLogoSection } from '@/app/components/ClientLogos';
 import { SITE_URL } from '@/lib/site';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Head from 'next/head';
-import LogoCarousel from '../../components/LogoCarousel';
 import { Metadata } from 'next';
 import CityFooter from '@/app/components/CityFooter';
 import CityHero from '@/app/components/CityHero';
@@ -82,6 +82,7 @@ export default function AtlantaMagicianPage() {
         <ExperienceCreatorSection />
         <TestimonialsSection />
         <FAQSection />
+        <ClientLogoSection />
         <BottomContactSection />
         
         {/* Nearby Cities Section */}
