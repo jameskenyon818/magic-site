@@ -1,3 +1,4 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 export const metadata = {
   title: "5 Trade Show Booth Ideas That Actually Work in 2025",
   description: "How to draw a crowd and turn passersby into leads using live magic.",
@@ -215,6 +216,7 @@ export default function TradeShowBoothIdeas2025() {
         <RelatedPosts currentSlug="trade-show-booth-ideas-2025" />
       </article>
 
+      <PerformanceVideo />
       <CityFooter city="blog" />
       </main>
     </>

@@ -1,3 +1,4 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 export const metadata = {
   title: "Close-Up Magic vs. Stage Magic: Which is Right for Your Corporate Event? | James Kenyon Magic",
   description: "Learn the key differences between close-up and stage magic to choose the perfect entertainment for your corporate event. Compare benefits, ideal venues, and audience sizes.",
@@ -429,6 +430,7 @@ export default function CloseUpVsStageMagic() {
         <RelatedPosts currentSlug="close-up-vs-stage-magic-corporate-events" />
       </article>
 
+      <PerformanceVideo />
       <CityFooter city="blog" />
       </main>
     </>

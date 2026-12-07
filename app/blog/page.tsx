@@ -1,3 +1,4 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 import Link from "next/link";
 import { Metadata } from "next";
 import CityFooter from "../components/CityFooter";
@@ -87,6 +88,7 @@ export default function BlogIndex() {
         )}
         </div>
         
+        <PerformanceVideo />
         <CityFooter city="blog" />
       </div>
     </main>

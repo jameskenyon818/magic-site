@@ -1,3 +1,4 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 import { ClientLogoSection } from '@/app/components/ClientLogos';
 import { SITE_URL } from '@/lib/site';
 import React from 'react';
@@ -81,19 +82,7 @@ export default function SanAntonioStageMagicPage() {
         </div>
       </section>
 
-      {/* Video Section */}
-      <section className="py-16 px-4">
-        <div className="max-w-6xl mx-auto">
-          <video
-            src="/videos/websitie - Made with Clipchamp.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full rounded-lg"
-          />
-        </div>
-      </section>
+      <PerformanceVideo mode="autoplay" />
 
       {/* Clients Section */}
       <ClientLogoSection id="clients" />
@@ -252,4 +241,4 @@ export default function SanAntonioStageMagicPage() {
       <CityFooter city="San Antonio" />
     </main>
   );
-} 
+}

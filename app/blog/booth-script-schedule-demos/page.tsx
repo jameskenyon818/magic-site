@@ -1,3 +1,4 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 export const metadata = {
   title: "Booth Script: Turning Spectators into Scheduled Demos | James Kenyon Magic",
   description: "A simple 3-line script that moves people from 'wow' to 'let's book a time'—without feeling salesy.",
@@ -281,6 +282,7 @@ export default function BoothScriptScheduleDemos() {
             </div>
           </Prose>
         </article>
+        <PerformanceVideo />
       </main>
     </>
   );

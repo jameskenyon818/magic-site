@@ -1,3 +1,4 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 export const metadata = {
   title: 'Why Corporate Magic Boosts Trade Show Attendance by 300% | James Kenyon Magic',
   description: 'Discover how interactive magic performances can transform your trade show booth from ignored to irresistible, driving unprecedented attendee engagement and lead generation.',
@@ -192,6 +193,7 @@ export default function WhyCorporateMagicBoostsTradeShowAttendance() {
         <RelatedPosts currentSlug="why-corporate-magic-boosts-trade-show-attendance" />
       </article>
 
+      <PerformanceVideo />
       <CityFooter city="blog" />
       </main>
     </>

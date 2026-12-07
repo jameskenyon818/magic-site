@@ -1,3 +1,4 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 export const metadata = {
   title: "How Close-Up Magic Transforms Corporate Networking Events | James Kenyon Magic",
   description: "Discover why close-up magic is the secret weapon for successful networking events. Learn how it breaks the ice, facilitates connections, and creates memorable experiences.",
@@ -401,6 +402,7 @@ export default function CloseUpMagicNetworking() {
         <RelatedPosts currentSlug="close-up-magic-networking-events" />
       </article>
 
+      <PerformanceVideo />
       <CityFooter city="blog" />
       </main>
     </>

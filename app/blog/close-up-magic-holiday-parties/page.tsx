@@ -1,3 +1,4 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 export const metadata = {
   title: "Close-Up Magic for Holiday Parties: The Ultimate Icebreaker | James Kenyon Magic",
   description: "Make your corporate holiday party unforgettable with close-up magic. Discover how it creates engagement, breaks the ice, and keeps employees talking long after the party ends.",
@@ -403,6 +404,7 @@ export default function CloseUpMagicHolidayParties() {
         <RelatedPosts currentSlug="close-up-magic-holiday-parties" />
       </article>
 
+      <PerformanceVideo />
       <CityFooter city="blog" />
       </main>
     </>

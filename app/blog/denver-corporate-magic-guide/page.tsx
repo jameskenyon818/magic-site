@@ -1,3 +1,4 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 export const metadata = {
   title: 'Denver Corporate Magic Guide: Mile High Business Entertainment | James Kenyon Magic',
   description: 'Ultimate guide to corporate magic events in Denver. Explore top venues from Colorado Convention Center to downtown hotels, plus insights into Denvers thriving business scene.',
@@ -421,6 +422,7 @@ export default function DenverCorporateMagicGuide() {
         <RelatedPosts currentSlug="denver-corporate-magic-guide" />
       </article>
 
+      <PerformanceVideo />
       <CityFooter city="Denver" />
       </main>
     </>

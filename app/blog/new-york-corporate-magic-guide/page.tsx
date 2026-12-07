@@ -1,3 +1,4 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 export const metadata = {
   title: 'New York Corporate Magic Guide: Wall Street to Broadway Business Events | James Kenyon Magic',
   description: 'Ultimate guide to corporate magic events in NYC. Explore premier venues from Javits Center to Manhattan hotels, plus insights into New Yorks elite business entertainment scene.',
@@ -421,6 +422,7 @@ export default function NewYorkCorporateMagicGuide() {
         <RelatedPosts currentSlug="new-york-corporate-magic-guide" />
       </article>
 
+      <PerformanceVideo />
       <CityFooter city="New York" />
       </main>
     </>
