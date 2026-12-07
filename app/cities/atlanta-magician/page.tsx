@@ -1,5 +1,4 @@
 import PerformanceVideo from '@/app/components/PerformanceVideo';
-import { ClientLogoSection } from '@/app/components/ClientLogos';
 import { SITE_URL } from '@/lib/site';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
@@ -64,7 +63,6 @@ export default function AtlantaMagicianPage() {
         <ExperienceCreatorSection />
         <TestimonialsSection />
         <FAQSection />
-        <ClientLogoSection />
         <BottomContactSection />
         
         {/* Nearby Cities Section */}

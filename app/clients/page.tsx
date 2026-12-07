@@ -1,5 +1,4 @@
 import PerformanceVideo from '@/app/components/PerformanceVideo';
-import { ClientLogoSection } from '@/app/components/ClientLogos';
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
@@ -33,7 +32,6 @@ export default function ClientsPage() {
             <Link href="/trade-show" className="text-blue-400 hover:text-blue-300 underline">Explore trade show magic</Link>
           </div>
         </div>
-        <ClientLogoSection />
         <PerformanceVideo />
         <section className="mt-12 max-w-3xl">
           <h2 className="text-2xl font-bold mb-4">Read Public Client Reviews</h2>

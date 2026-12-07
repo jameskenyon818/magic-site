@@ -1,5 +1,4 @@
 import PerformanceVideo from '@/app/components/PerformanceVideo';
-import { ClientLogoSection } from '@/app/components/ClientLogos';
 import { SITE_URL } from '@/lib/site';
 import React from 'react';
 import { Metadata } from 'next';
@@ -84,8 +83,6 @@ export default function ChicagoStageMagicPage() {
 
       <PerformanceVideo mode="autoplay" />
 
-      {/* Clients Section */}
-      <ClientLogoSection id="clients" />
 
       {/* Q&A Section */}
       <section className="py-16 px-4 bg-gray-900">

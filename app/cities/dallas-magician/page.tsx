@@ -1,5 +1,4 @@
 import PerformanceVideo from '@/app/components/PerformanceVideo';
-import { ClientLogoSection } from '@/app/components/ClientLogos';
 import { SITE_URL } from '@/lib/site';
 import Link from 'next/link';
 import QuoteForm from '../../components/QuoteForm';
@@ -55,7 +54,6 @@ export default function DallasMagicianPage() {
         <ExperienceCreatorSection />
         <DallasTestimonialsSection />
         <DallasFAQSection />
-        <ClientLogoSection />
         <BottomContactSection />
         
         {/* Nearby Cities Section */}

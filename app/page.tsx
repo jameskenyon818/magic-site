@@ -2,7 +2,6 @@ import PerformanceVideo from '@/app/components/PerformanceVideo';
 import Link from 'next/link';
 import QuoteForm from './components/QuoteForm';
 import Image from 'next/image';
-import ClientLogoGrid from './components/ClientLogos';
 import Navigation from './components/Navigation';
 import { Metadata } from 'next';
 import CityFooter from './components/CityFooter';
@@ -80,7 +79,7 @@ export default function Home() {
 
         <QuoteForm city="National" />
 
-        <PerformanceVideo mode="featured" />
+        <PerformanceVideo mode="featured" showBookingLink />
 
         {/* Performances Section */}
         <section id="performances" className="w-full bg-black py-8 sm:py-20 px-4">
@@ -255,18 +254,6 @@ export default function Home() {
                 <div className="text-gray-300 text-base">James delivers a flawless, memorable experience that exceeds expectations and achieves your event goals.</div>
               </div>
             </div>
-          </div>
-        </section>
-
-        {/* Trusted by Industry Leaders Section */}
-        <section id="clients" className="w-full bg-black py-12 sm:py-20 px-4">
-          <div className="mx-auto flex w-full max-w-[96rem] flex-col items-center">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white text-center mb-3 sm:mb-4">Trusted by industry leaders</h2>
-            <p className="text-base sm:text-lg md:text-xl text-gray-300 text-center mb-6 sm:mb-10 max-w-2xl">James has performed for some of the world&apos;s most recognizable brands and at exclusive corporate events.</p>
-            <div className="flex flex-col items-center space-y-4 mb-6 sm:mb-10 w-full">
-              <Link href="/contact" className="inline-block text-white font-semibold px-4 sm:px-6 py-2 sm:py-3 rounded-md transition-colors shadow-lg border border-white/30 hover:border-white/50 text-base sm:text-lg">Contact / Check Availability</Link>
-            </div>
-            <ClientLogoGrid />
           </div>
         </section>
 

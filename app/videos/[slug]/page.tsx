@@ -1,3 +1,4 @@
+import { ClientLogoSection } from '@/app/components/ClientLogos';
 import { PERFORMANCE_VIDEO_SRC } from '@/app/components/PerformanceVideo';
 import type { Metadata } from 'next';
 import { permanentRedirect } from 'next/navigation';
@@ -87,6 +88,9 @@ export default async function VideoPage({ params }: VideoPageProps) {
           <source src={PERFORMANCE_VIDEO_SRC} type="video/mp4" />
           Your browser does not support the video tag.
         </video>
+      </div>
+      <div className="bg-black">
+        <ClientLogoSection />
       </div>
       <p className="text-base sm:text-lg mb-4 text-gray-300 max-w-3xl mx-auto sm:mx-0">{video.description}</p>
     </div>

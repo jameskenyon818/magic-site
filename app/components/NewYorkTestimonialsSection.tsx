@@ -1,4 +1,3 @@
-import ClientLogoGrid from './ClientLogos';
 import React from 'react';
 
 const NewYorkTestimonialsSection: React.FC = () => {
@@ -25,14 +24,6 @@ const NewYorkTestimonialsSection: React.FC = () => {
           </div>
         </div>
         
-      </div>
-
-      {/* Trusted by Industry Leaders Section */}
-      <div className="mx-auto w-full max-w-[96rem] text-center">
-        <h3 className="text-2xl sm:text-3xl font-bold text-white mb-6">Trusted by industry leaders</h3>
-        <p className="text-gray-300 mb-8">James has performed for some of the world's most recognizable brands and at exclusive corporate events.</p>
-        
-        <ClientLogoGrid />
       </div>
     </section>
   );
