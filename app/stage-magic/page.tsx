@@ -22,12 +22,13 @@ export default function StageShowPage() {
     <main className="min-h-screen bg-black text-white pt-16">
       <Navigation />
       {/* Hero Section */}
-      <section className="relative h-screen bg-black md:h-[80vh] md:min-h-[600px] md:flex md:items-center md:justify-center">
+      <section className="relative flex aspect-[3/2] min-h-60 items-center justify-center overflow-hidden bg-black md:aspect-auto md:h-[80vh] md:min-h-[600px]">
         <Image
-          src="/images/image about.jpg"
-          alt="Stage magic performance"
+          src="/images/Untitled Project.jpg"
+          alt="James Kenyon performing onstage with a guest in red"
           fill
-          className="object-cover md:object-contain"
+          sizes="100vw"
+          className="object-contain"
           priority
           quality={100}
           style={{ objectPosition: 'center 30%' }}
