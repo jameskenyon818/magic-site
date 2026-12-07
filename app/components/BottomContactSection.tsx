@@ -71,7 +71,7 @@ export default function BottomContactSection() {
           </p>
           <div className="text-2xl font-bold text-white mb-8">737-235-4182</div>
           <div className="max-w-2xl mx-auto">
-            {status === 'sent' ? (
+            {status === 'sent' && (
               <p role="status" className="text-lg font-semibold text-white">
                 Thank you! Your message has been sent. I&apos;ll be in touch shortly.
               </p>
