@@ -80,10 +80,14 @@ export default async function VideoPage({ params }: VideoPageProps) {
       <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6 text-center sm:text-left">{video.title}</h1>
       <div id="performance-video" className="aspect-video w-full max-w-4xl mx-auto mb-6 sm:mb-8">
         <video
+          autoPlay
+          loop
+          muted
+          playsInline
           controls
           className="w-full h-full rounded-lg shadow-lg"
           poster="/images/hero.webp"
-          preload="metadata"
+          preload="auto"
         >
           <source src={PERFORMANCE_VIDEO_SRC} type="video/mp4" />
           Your browser does not support the video tag.
