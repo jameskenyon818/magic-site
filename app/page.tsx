@@ -79,6 +79,29 @@ export default function Home() {
 
         <QuoteForm city="National" />
 
+        {/* Video Section */}
+        <section id="performance-video" aria-label="Performance video" className="py-16 px-4">
+          <div className="max-w-6xl mx-auto">
+            <video
+              src="/videos/websitie - Made with Clipchamp.mp4"
+              autoPlay
+              loop
+              muted
+              playsInline
+              controls={false}
+              preload="auto"
+              className="w-full h-full rounded-lg shadow-lg"
+              style={{ 
+                objectFit: 'cover',
+                minHeight: '300px'
+              }}
+            >
+              <source src="/videos/websitie - Made with Clipchamp.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </section>
+
         {/* Performances Section */}
         <section id="performances" className="w-full bg-black py-8 sm:py-20 px-4">
           <div className="max-w-6xl mx-auto">
@@ -257,7 +280,7 @@ export default function Home() {
 
         {/* Trusted by Industry Leaders Section */}
         <section id="clients" className="w-full bg-black py-12 sm:py-20 px-4">
-          <div className="max-w-6xl mx-auto flex flex-col items-center">
+          <div className="mx-auto flex w-full max-w-[96rem] flex-col items-center">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white text-center mb-3 sm:mb-4">Trusted by industry leaders</h2>
             <p className="text-base sm:text-lg md:text-xl text-gray-300 text-center mb-6 sm:mb-10 max-w-2xl">James has performed for some of the world&apos;s most recognizable brands and at exclusive corporate events.</p>
             <div className="flex flex-col items-center space-y-4 mb-6 sm:mb-10 w-full">
@@ -481,29 +504,6 @@ export default function Home() {
                 <button type="submit" className="w-full text-white font-semibold px-6 py-3 rounded-lg transition-colors shadow-lg border border-white/30 hover:border-white/50 text-lg">Check Availability</button>
               </form>
             </div>
-          </div>
-        </section>
-
-        {/* Video Section */}
-        <section className="py-16 px-4">
-          <div className="max-w-6xl mx-auto">
-            <video
-              src="/videos/websitie - Made with Clipchamp.mp4"
-              autoPlay
-              loop
-              muted
-              playsInline
-              controls={false}
-              preload="auto"
-              className="w-full h-full rounded-lg shadow-lg"
-              style={{ 
-                objectFit: 'cover',
-                minHeight: '300px'
-              }}
-            >
-              <source src="/videos/websitie - Made with Clipchamp.mp4" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
           </div>
         </section>
 

@@ -18,19 +18,19 @@ export default function ClientLogoGrid() {
   return (
     <ul
       aria-label="Client logos"
-      className="mx-auto flex w-full max-w-6xl flex-wrap justify-center gap-3 rounded-2xl border border-stone-200 bg-[#f4f0e8] p-3 sm:p-6"
+      className="mx-auto flex w-full max-w-[96rem] flex-wrap justify-center gap-3 rounded-2xl border border-stone-200 bg-[#f4f0e8] p-3 sm:gap-3.5 sm:p-6"
     >
       {logos.map(({ name, file, darkOnLight }) => (
         <li
           key={file}
-          className="flex min-w-0 basis-[calc(50%_-_0.375rem)] items-center justify-center rounded-xl bg-white px-4 py-4 sm:basis-[calc(25%_-_0.5625rem)] lg:basis-[calc(16.666%_-_0.625rem)] lg:py-5"
+          className="flex min-w-0 basis-[calc(50%_-_0.375rem)] items-center justify-center rounded-xl bg-white px-4 py-4 sm:basis-[calc((100%_-_1.75rem)/3)] lg:basis-[calc((100%_-_2.625rem)/4)] lg:px-6"
         >
           <Image
             src={`/logos/${file}`}
             alt={name}
-            width={144}
-            height={64}
-            className={`h-12 w-full max-w-36 object-contain sm:h-16${darkOnLight ? ' brightness-0' : ''}`}
+            width={208}
+            height={96}
+            className={`h-16 w-full max-w-52 object-contain sm:h-20 lg:h-24${darkOnLight ? ' brightness-0' : ''}`}
           />
         </li>
       ))}
@@ -42,7 +42,7 @@ export function ClientLogoSection({ id = 'client-logos' }: { id?: string }) {
   const headingId = `${id}-heading`;
 
   return (
-    <section id={id} aria-labelledby={headingId} className="mx-auto w-full max-w-6xl px-4 py-10 sm:py-14">
+    <section id={id} aria-labelledby={headingId} className="mx-auto w-full max-w-[98rem] px-4 py-10 sm:py-14">
       <h2 id={headingId} className="mb-6 text-center text-2xl font-bold text-white sm:text-3xl">
         Selected clients
       </h2>
