@@ -1,3 +1,4 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 import { ClientLogoSection } from '@/app/components/ClientLogos';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -76,28 +77,7 @@ export default function StageShowPage() {
         </div>
       </section>
 
-      {/* Video Section */}
-      <section className="py-16 px-4">
-        <div className="max-w-6xl mx-auto">
-          <video
-            src="/videos/websitie - Made with Clipchamp.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            controls={false}
-            preload="auto"
-            className="w-full h-full rounded-lg shadow-lg"
-            style={{ 
-              objectFit: 'cover',
-              minHeight: '300px'
-            }}
-          >
-            <source src="/videos/websitie - Made with Clipchamp.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-        </div>
-      </section>
+      <PerformanceVideo mode="featured" />
 
       {/* Stage Magic Specific FAQ Section */}
       <section className="py-16 px-4">
@@ -239,4 +219,4 @@ export default function StageShowPage() {
       <CityFooter city="stage-show" />
     </main>
   );
-} 
+}

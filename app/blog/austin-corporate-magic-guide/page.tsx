@@ -1,3 +1,4 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 export const metadata = {
   title: 'Austin Corporate Magic Guide: Top Venues & Event Ideas | James Kenyon Magic',
   description: 'Discover the best Austin venues for corporate magic events, from Austin Convention Center to downtown hotels. Expert guide to planning unforgettable business entertainment in ATX.',
@@ -398,6 +399,7 @@ export default function AustinCorporateMagicGuide() {
         <RelatedPosts currentSlug="austin-corporate-magic-guide" />
       </article>
 
+      <PerformanceVideo />
       <CityFooter city="Austin" />
       </main>
     </>

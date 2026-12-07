@@ -1,3 +1,4 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 export const metadata = {
   title: 'Tampa Corporate Magic Guide: Premier Venues & Business Entertainment | James Kenyon Magic',
   description: 'Complete guide to corporate magic events in Tampa. Discover top venues from Tampa Convention Center to Westshore hotels, plus industry insights for unforgettable business entertainment.',
@@ -435,6 +436,7 @@ export default function TampaCorporateMagicGuide() {
         <RelatedPosts currentSlug="tampa-corporate-magic-guide" />
       </article>
 
+      <PerformanceVideo />
       <CityFooter city="Tampa" />
       </main>
     </>

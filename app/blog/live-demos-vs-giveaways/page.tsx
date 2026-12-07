@@ -1,3 +1,4 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 export const metadata = {
   title: "Live Demos vs Giveaways: What Actually Converts at Expos | James Kenyon Magic",
   description: "Giveaways create traffic. Live demos create appointments. Here's how to switch from trinkets to conversations that close.",
@@ -384,6 +385,7 @@ export default function LiveDemosVsGiveaways() {
             </div>
           </Prose>
         </article>
+        <PerformanceVideo />
       </main>
     </>
   );

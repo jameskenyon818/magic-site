@@ -1,3 +1,4 @@
+import { PERFORMANCE_VIDEO_SRC } from '@/app/components/PerformanceVideo';
 import type { Metadata } from 'next';
 import { permanentRedirect } from 'next/navigation';
 import { SITE_URL } from '@/lib/site';
@@ -76,18 +77,18 @@ export default async function VideoPage({ params }: VideoPageProps) {
   return (
     <div className="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
       <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6 text-center sm:text-left">{video.title}</h1>
-      <div className="aspect-video w-full max-w-4xl mx-auto mb-6 sm:mb-8">
+      <div id="performance-video" className="aspect-video w-full max-w-4xl mx-auto mb-6 sm:mb-8">
         <video
           controls
           className="w-full h-full rounded-lg shadow-lg"
           poster="/images/hero.webp"
           preload="metadata"
         >
-          <source src="/videos/websitie%20-%20Made%20with%20Clipchamp.mp4" type="video/mp4" />
+          <source src={PERFORMANCE_VIDEO_SRC} type="video/mp4" />
           Your browser does not support the video tag.
         </video>
       </div>
       <p className="text-base sm:text-lg mb-4 text-gray-300 max-w-3xl mx-auto sm:mx-0">{video.description}</p>
     </div>
   )
-} 
+}

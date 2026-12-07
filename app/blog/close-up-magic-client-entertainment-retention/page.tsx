@@ -1,3 +1,4 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 export const metadata = {
   title: "7 Ways Close-Up Magic Improves Client Entertainment and Retention | James Kenyon Magic",
   description: "Learn how close-up magic transforms client entertainment from forgettable dinners into relationship-building experiences that drive retention and referrals.",
@@ -456,6 +457,7 @@ export default function CloseUpMagicClientRetention() {
         <RelatedPosts currentSlug="close-up-magic-client-entertainment-retention" />
       </article>
 
+      <PerformanceVideo />
       <CityFooter city="blog" />
       </main>
     </>

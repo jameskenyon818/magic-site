@@ -1,3 +1,4 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 import { SITE_URL } from '@/lib/site';
 import Link from 'next/link';
 import QuoteForm from '../../components/QuoteForm';
@@ -32,6 +33,8 @@ export default function SanAntonioMagicianPage() {
       <main className="min-h-screen text-white">
         <CityHero cityName="San Antonio" heroImage="/images/hero.webp" />
         <ClientQuoteForm city="San Antonio" />
+
+        <PerformanceVideo mode="featured" />
         
         {/* San Antonio-Specific Intro Section */}
         <section className="w-full bg-black py-8 sm:py-16 px-4">
@@ -52,28 +55,7 @@ export default function SanAntonioMagicianPage() {
         <SanAntonioFAQSection />
         <BottomContactSection />
         
-        {/* Video Section */}
-        <section className="py-16 px-4">
-          <div className="max-w-6xl mx-auto">
-            <video
-              src="/videos/websitie - Made with Clipchamp.mp4"
-              autoPlay
-              loop
-              muted
-              playsInline
-              controls={false}
-              preload="auto"
-              className="w-full h-full rounded-lg shadow-lg"
-              style={{ 
-                objectFit: 'cover',
-                minHeight: '300px'
-              }}
-            >
-              <source src="/videos/websitie - Made with Clipchamp.mp4" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
-          </div>
-        </section>
+
         
         {/* Nearby Cities Section */}
         <section className="w-full bg-gray-900 py-8 px-4">
@@ -88,4 +70,4 @@ export default function SanAntonioMagicianPage() {
       </main>
     </>
   );
-} 
+}

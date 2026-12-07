@@ -1,3 +1,4 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 export const metadata = {
   title: 'Orlando Corporate Magic Guide: Theme Park Capital Business Events | James Kenyon Magic',
   description: 'Complete guide to corporate magic events in Orlando. Discover premier venues from Orange County Convention Center to Disney resorts, plus insights into Orlandos unique business landscape.',
@@ -421,6 +422,7 @@ export default function OrlandoCorporateMagicGuide() {
         <RelatedPosts currentSlug="orlando-corporate-magic-guide" />
       </article>
 
+      <PerformanceVideo />
       <CityFooter city="Orlando" />
       </main>
     </>

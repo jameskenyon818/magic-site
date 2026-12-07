@@ -1,3 +1,4 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 import { ClientLogoSection } from '@/app/components/ClientLogos';
 import React from 'react';
 import { Metadata } from 'next';
@@ -80,19 +81,7 @@ export default function AtlantaStageMagicPage() {
         </div>
       </section>
 
-      {/* Video Section */}
-      <section className="py-16 px-4">
-        <div className="max-w-6xl mx-auto">
-          <video
-            src="/videos/websitie - Made with Clipchamp.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full rounded-lg"
-          />
-        </div>
-      </section>
+      <PerformanceVideo mode="autoplay" />
 
       {/* Clients Section */}
       <ClientLogoSection id="clients" />
@@ -251,4 +240,4 @@ export default function AtlantaStageMagicPage() {
       <CityFooter city="Atlanta" />
     </main>
   );
-} 
+}

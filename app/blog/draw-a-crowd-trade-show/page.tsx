@@ -1,3 +1,4 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 export const metadata = {
   title: "How to Draw a Crowd to Your Trade Show Booth (Without Freebies) | James Kenyon Magic",
   description: "Three reliable ways to stop foot traffic, gather an audience, and turn interest into scheduled demos—no stress balls required.",
@@ -336,6 +337,7 @@ export default function DrawACrowdTradeShow() {
             </div>
           </Prose>
         </article>
+        <PerformanceVideo />
       </main>
     </>
   );

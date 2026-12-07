@@ -1,3 +1,4 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 import type { Metadata } from 'next';
 import Navigation from '@/app/components/Navigation';
 import BottomContactSection from '@/app/components/BottomContactSection';
@@ -14,6 +15,7 @@ export default function ContactPage() {
       <Navigation />
       <h1 className="sr-only">Contact James Kenyon</h1>
       <BottomContactSection />
+      <PerformanceVideo />
     </main>
   );
-} 
+}
