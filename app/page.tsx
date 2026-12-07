@@ -19,63 +19,56 @@ export default function Home() {
   return (
     <>
       <main className="min-h-screen">
-        {/* Hero Section */}
-        <div className="relative h-screen bg-black">
-          <Image
-            src="/images/edit.png"
-            alt="Hero background"
-            fill
-            sizes="100vw"
-            className="object-cover"
-            priority
-            quality={100}
-            style={{ objectPosition: 'center 30%' }}
-          />
-          {/* Dark overlay */}
-          <div className="absolute inset-0 bg-black/30" />
+        <Navigation />
+        <section aria-labelledby="home-hero-title" className="bg-black pt-16 text-white sm:pt-20">
+          <div className="mx-auto grid max-w-[96rem] lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-10 lg:px-8 lg:pt-4 lg:pb-10 xl:gap-14 xl:px-12">
+            <div className="relative aspect-[3/2] w-full overflow-hidden lg:col-start-2 lg:row-start-1 lg:rounded-2xl">
+              <Image
+                src="/images/edit.png"
+                alt="James Kenyon performing close-up magic as a guest reacts"
+                fill
+                sizes="(min-width: 1024px) 58vw, 100vw"
+                className="object-contain"
+                priority
+                quality={100}
+              />
+            </div>
 
-          {/* Navigation */}
-          <Navigation />
-
-          {/* Hero Content */}
-          <div className="relative z-10 h-[calc(100vh-4rem)] flex flex-col items-center justify-start text-white text-center px-4 sm:px-6 pt-12 sm:pt-24">
-            <div className="space-y-4 sm:space-y-6 max-w-3xl">
-              <h2 className="inline-block bg-white/10 backdrop-blur-sm px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium">
+            <div className="mx-auto max-w-2xl space-y-5 px-5 py-8 text-center sm:px-8 sm:py-10 lg:col-start-1 lg:row-start-1 lg:px-0 lg:py-8 lg:text-left">
+              <p className="inline-block rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium">
                 Corporate Magician
-              </h2>
-              <h1 className="text-2xl sm:text-4xl md:text-6xl font-bold leading-tight drop-shadow-lg">
+              </p>
+              <h1 id="home-hero-title" className="text-3xl font-bold leading-tight sm:text-4xl lg:text-[clamp(2.125rem,3.4vw,3.5rem)]">
                 Austin-Based Magician for Corporate Events & Trade Shows
               </h1>
-              <p className="text-base sm:text-xl md:text-2xl text-gray-200 drop-shadow-md mt-4 sm:mt-12">
+              <p className="text-base leading-relaxed text-gray-200 sm:text-lg">
                 Based in Austin, Texas, James Kenyon performs close-up magic, stage shows and corporate entertainment for local events and private parties. Available nationwide for <Link href="/corporate-magician" className="underline hover:text-white">corporate events</Link> and <Link href="/trade-show" className="underline hover:text-white">trade shows</Link>. Explore his <Link href="/cities/austin-magician" className="underline hover:text-white">Austin magic services</Link>.
               </p>
-              <div className="pt-6 sm:pt-8">
-                <Link 
+              <div>
+                <Link
                   href="/contact"
-                  className="inline-block text-white px-6 sm:px-8 py-3 sm:py-4 rounded-lg text-base sm:text-lg font-semibold transition-colors shadow-lg border border-white/30 hover:border-white/50"
+                  className="inline-block rounded-lg border border-white/30 px-6 py-3 text-base font-semibold text-white transition-colors hover:border-white/50 sm:px-8 sm:text-lg"
                 >
                   Check Availability
                 </Link>
               </div>
-              
-              {/* Stats */}
-              <div className="flex flex-wrap justify-center gap-4 sm:gap-8 pt-6 sm:pt-8 text-gray-200">
-                <div className="flex items-center space-x-2">
-                  <span className="text-xl sm:text-2xl">✨</span>
-                  <span className="text-sm sm:text-base">10+ Years Experience</span>
+              <div className="flex flex-wrap justify-center gap-x-5 gap-y-3 pt-2 text-gray-200 lg:justify-start">
+                <div className="flex items-center gap-2">
+                  <span className="text-xl">✨</span>
+                  <span className="text-sm">10+ Years Experience</span>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <span className="text-xl sm:text-2xl">🏢</span>
-                  <span className="text-sm sm:text-base">Fortune 500 Clients</span>
+                <div className="flex items-center gap-2">
+                  <span className="text-xl">🏢</span>
+                  <span className="text-sm">Fortune 500 Clients</span>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <span className="text-xl sm:text-2xl">🌍</span>
-                  <span className="text-sm sm:text-base">International Performer</span>
+                <div className="flex items-center gap-2">
+                  <span className="text-xl">🌍</span>
+                  <span className="text-sm">International Performer</span>
                 </div>
               </div>
             </div>
           </div>
-        </div>
+        </section>
 
         <QuoteForm city="National" />
 
