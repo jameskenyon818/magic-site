@@ -1,3 +1,4 @@
+import { ClientLogoSection } from '@/app/components/ClientLogos';
 import React from 'react';
 import { Metadata } from 'next';
 import Image from 'next/image';
@@ -7,7 +8,6 @@ import BottomContactSection from '@/app/components/BottomContactSection';
 import FAQSection from '@/app/components/FAQSection';
 import TestimonialsSection from '@/app/components/TestimonialsSection';
 import Navigation from '@/app/components/Navigation';
-import LogoCarousel from '@/app/components/LogoCarousel';
 import ClientQuoteForm from '@/app/components/ClientQuoteForm';
 
 export const metadata: Metadata = {
@@ -93,14 +93,7 @@ export default function AustinStageMagicPage() {
       </section>
 
       {/* Clients Section */}
-      <section id="clients" className="py-16 px-4 bg-gray-900">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
-            Trusted by Leading Brands
-          </h2>
-          <LogoCarousel />
-        </div>
-      </section>
+      <ClientLogoSection id="clients" />
 
       {/* Q&A Section */}
       <section className="py-16 px-4 bg-gray-900">

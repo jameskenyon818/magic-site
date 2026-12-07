@@ -1,3 +1,4 @@
+import { ClientLogoSection } from '@/app/components/ClientLogos';
 import { SITE_URL } from '@/lib/site';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -248,6 +249,7 @@ export default function LosAngelesCloseUpPage() {
         </div>
         <div className="relative z-20 min-h-screen flex items-center justify-center">
           <div className="max-w-4xl mx-auto px-4 w-full">
+            <ClientLogoSection />
             <BottomContactSection />
           </div>
         </div>
