@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Image from 'next/image';
 
 const logos = [
@@ -14,7 +15,7 @@ const logos = [
   { name: 'American Express', file: 'american-express-1.svg' },
 ];
 
-export default function ClientLogoGrid() {
+function ClientLogoGrid() {
   return (
     <ul
       aria-label="Client logos"
@@ -38,15 +39,23 @@ export default function ClientLogoGrid() {
   );
 }
 
-export function ClientLogoSection({ id = 'client-logos' }: { id?: string }) {
-  const headingId = `${id}-heading`;
-
+export function ClientLogoSection({ showBookingLink = false }: { showBookingLink?: boolean }) {
   return (
-    <section id={id} aria-labelledby={headingId} className="mx-auto w-full max-w-[98rem] px-4 py-10 sm:py-14">
-      <h2 id={headingId} className="mb-6 text-center text-2xl font-bold text-white sm:text-3xl">
-        Selected clients
+    <section id="clients" aria-labelledby="clients-heading" className="mx-auto w-full max-w-[98rem] scroll-mt-24 px-4 pt-6 pb-10 text-center sm:pt-8 sm:pb-14">
+      <h2 id="clients-heading" className="mb-6 text-2xl font-bold text-white sm:text-3xl">
+        {showBookingLink ? 'Trusted by industry leaders' : 'Selected clients'}
       </h2>
+      {showBookingLink && (
+        <p className="mx-auto mb-6 max-w-2xl text-base text-gray-300 sm:text-lg">
+          James has performed for some of the world&apos;s most recognizable brands and at exclusive corporate events.
+        </p>
+      )}
       <ClientLogoGrid />
+      {showBookingLink && (
+        <Link href="/contact" className="mt-6 inline-block rounded-md border border-white/30 px-6 py-3 font-semibold text-white transition-colors hover:border-white/50">
+          Contact / Check Availability
+        </Link>
+      )}
     </section>
   );
 }

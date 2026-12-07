@@ -1,5 +1,4 @@
 import PerformanceVideo from '@/app/components/PerformanceVideo';
-import { ClientLogoSection } from '@/app/components/ClientLogos';
 import { SITE_URL } from '@/lib/site';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -41,7 +40,7 @@ export default function LosAngelesCloseUpPage() {
       </section>
 
       {/* Bullet Points Section */}
-      <section id="clients" className="py-16 px-4 bg-black">
+      <section id="close-up-details" className="py-16 px-4 bg-black">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
             Create Unforgettable Moments in Los Angeles
@@ -238,7 +237,6 @@ export default function LosAngelesCloseUpPage() {
         </div>
         <div className="relative z-20 min-h-screen flex items-center justify-center">
           <div className="max-w-4xl mx-auto px-4 w-full">
-            <ClientLogoSection />
             <BottomContactSection />
           </div>
         </div>

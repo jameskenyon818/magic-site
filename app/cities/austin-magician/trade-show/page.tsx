@@ -1,5 +1,4 @@
 import PerformanceVideo from '@/app/components/PerformanceVideo';
-import { ClientLogoSection } from '@/app/components/ClientLogos';
 import { SITE_URL } from '@/lib/site';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -142,7 +141,6 @@ export default function AustinTradeShowPage() {
           </div>
         </div>
       </section>
-      <ClientLogoSection id="clients" />
       <section id="contact" className="relative min-h-screen">
         <div className="absolute inset-0">
           <Image

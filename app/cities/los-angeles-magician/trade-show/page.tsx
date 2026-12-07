@@ -1,5 +1,4 @@
 import PerformanceVideo from '@/app/components/PerformanceVideo';
-import { ClientLogoSection } from '@/app/components/ClientLogos';
 import { SITE_URL } from '@/lib/site';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -169,7 +168,6 @@ export default function LosAngelesTradeShowPage() {
       </section>
       <FAQSection />
       <BottomContactSection />
-      <ClientLogoSection id="clients" />
     </main>
   );
 }

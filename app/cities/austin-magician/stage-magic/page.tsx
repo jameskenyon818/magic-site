@@ -1,5 +1,4 @@
 import PerformanceVideo from '@/app/components/PerformanceVideo';
-import { ClientLogoSection } from '@/app/components/ClientLogos';
 import React from 'react';
 import { Metadata } from 'next';
 import Image from 'next/image';
@@ -81,8 +80,6 @@ export default function AustinStageMagicPage() {
 
       <PerformanceVideo mode="autoplay" />
 
-      {/* Clients Section */}
-      <ClientLogoSection id="clients" />
 
       {/* Q&A Section */}
       <section className="py-16 px-4 bg-gray-900">

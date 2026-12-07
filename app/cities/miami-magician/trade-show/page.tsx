@@ -1,5 +1,4 @@
 import PerformanceVideo from '@/app/components/PerformanceVideo';
-import { ClientLogoSection } from '@/app/components/ClientLogos';
 import { SITE_URL } from '@/lib/site';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -164,8 +163,6 @@ export default function MiamiTradeShowPage() {
         </div>
       </section>
 
-      {/* Clients Section */}
-      <ClientLogoSection id="clients" />
 
       {/* Bottom Contact Section with Full Image Background */}
       <section id="contact" className="relative min-h-screen">
