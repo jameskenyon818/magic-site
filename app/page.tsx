@@ -129,8 +129,8 @@ export default function Home() {
               <div className="flex flex-col relative h-full border-2 border-gray-700 rounded-2xl bg-black/80">
                 <div className="relative w-full aspect-square">
                   <Image
-                    src="/images/thumbtack 2.jpg"
-                    alt="Stage Show"
+                    src="/images/Untitled Project.jpg"
+                    alt="James Kenyon performing onstage with a guest in red"
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-contain"
