@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
-import ClientLogo from "./components/ClientLogo";
 import SchemaMarkup from './components/SchemaMarkup';
 import Navbar from './components/Navigation';
 
@@ -240,7 +239,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </noscript>
         <Navbar />
         <SchemaMarkup />
-        <ClientLogo />
         <main>{children}</main>
       </body>
     </html>

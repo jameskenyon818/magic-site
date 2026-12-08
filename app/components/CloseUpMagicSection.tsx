@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import SilentLoopVideo from './SilentLoopVideo';
 
 interface CloseUpMagicSectionProps {
   city: string;
@@ -62,23 +63,7 @@ export default function CloseUpMagicSection({ city }: CloseUpMagicSectionProps) 
 
             {/* Video Section */}
             <div className="max-w-6xl mx-auto">
-              <video
-                src="/videos/websitie - Made with Clipchamp.mp4"
-                autoPlay
-                loop
-                muted
-                playsInline
-                controls={false}
-                preload="auto"
-                className="w-full h-full rounded-lg shadow-lg"
-                style={{ 
-                  objectFit: 'cover',
-                  minHeight: '300px'
-                }}
-              >
-                <source src="/videos/websitie - Made with Clipchamp.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
+              <SilentLoopVideo className="block h-full min-h-[300px] w-full rounded-lg object-cover shadow-lg" />
             </div>
 
             {/* FAQ Section */}

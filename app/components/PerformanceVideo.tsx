@@ -1,6 +1,5 @@
 import { ClientLogoSection } from './ClientLogos';
-
-export const PERFORMANCE_VIDEO_SRC = '/videos/websitie%20-%20Made%20with%20Clipchamp.mp4';
+import SilentLoopVideo from './SilentLoopVideo';
 
 type Props = {
   mode?: 'on-demand' | 'autoplay' | 'featured';
@@ -22,19 +21,10 @@ export default function PerformanceVideo({ mode = 'on-demand', showBookingLink =
           {onDemand && (
             <h2 className="mb-5 text-center text-2xl font-bold text-white sm:text-3xl">Watch James perform</h2>
           )}
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            controls
-            preload="auto"
+          <SilentLoopVideo
             poster={onDemand ? '/images/hero.webp' : undefined}
             className={`block w-full rounded-lg ${onDemand ? 'aspect-video bg-black object-contain shadow-lg' : featured ? 'min-h-[300px] object-cover shadow-lg' : ''}`}
-          >
-            <source src={PERFORMANCE_VIDEO_SRC} type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
+          />
         </div>
       </section>
       <ClientLogoSection showBookingLink={showBookingLink} />
