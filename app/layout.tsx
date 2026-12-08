@@ -10,6 +10,8 @@ const inter = Inter({ subsets: ["latin"] });
 import { SITE_URL } from '@/lib/site';
 
 const siteUrl = SITE_URL;
+const leadDestination = process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_DESTINATION ?? '';
+const googleAdsId = leadDestination.match(/^(AW-\d+)\/[A-Za-z0-9_-]+$/)?.[1];
 
 export const metadata: Metadata = {
   title: "James Kenyon Magic | Magician Near Me | Corporate Magician & Entertainment",
@@ -229,6 +231,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         />
       </head>
       <body className={inter.className}>
+        {googleAdsId && (
+          <>
+            <Script id="google-ads-init" strategy="beforeInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+window.gtag('js', new Date());
+window.gtag('config', ${JSON.stringify(googleAdsId)});`}
+            </Script>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${googleAdsId}`} strategy="afterInteractive" />
+          </>
+        )}
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-T5K35DC8"

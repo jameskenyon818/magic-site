@@ -1,8 +1,57 @@
 'use client';
 
 import Image from 'next/image';
+import { useRef, useState, type FormEvent } from 'react';
+
+const leadDestination = process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_DESTINATION;
+
+type SubmissionStatus = 'idle' | 'sending' | 'sent' | 'error';
+
+function recordBookingLead() {
+  if (!leadDestination || !/^AW-\d+\/[A-Za-z0-9_-]+$/.test(leadDestination)) return;
+
+  const googleTag = (window as Window & {
+    gtag?: (command: 'event', eventName: 'conversion', parameters: { send_to: string }) => void;
+  }).gtag;
+  googleTag?.('event', 'conversion', { send_to: leadDestination });
+}
 
 export default function BottomContactSection() {
+  const [status, setStatus] = useState<SubmissionStatus>('idle');
+  const submissionLocked = useRef(false);
+
+  async function submitInquiry(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (submissionLocked.current) return;
+
+    const form = event.currentTarget;
+    submissionLocked.current = true;
+    setStatus('sending');
+
+    try {
+      const data = new FormData(form);
+      // The enhanced form displays the confirmation on this page.
+      data.delete('_next');
+      data.delete('_redirect');
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: data,
+      });
+
+      if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) {
+        throw new Error('Formspree did not confirm the submission');
+      }
+    } catch {
+      submissionLocked.current = false;
+      setStatus('error');
+      return;
+    }
+
+    setStatus('sent');
+    recordBookingLead();
+  }
+
   return (
     <>
       <section id="contact" className="relative isolate w-full overflow-hidden bg-black px-4 pb-12 pt-[max(40%,6rem)] sm:pb-20">
@@ -23,8 +72,15 @@ export default function BottomContactSection() {
           </p>
           <div className="text-2xl font-bold text-white mb-8 [-webkit-text-stroke:2px_#101010]">737-235-4182</div>
           <div className="max-w-2xl mx-auto">
-            <form 
-              className="grid grid-cols-1 md:grid-cols-2 gap-6"
+            {status === 'sent' && (
+              <p role="status" className="text-lg font-semibold text-white">
+                Thank you! Your message has been sent. I&apos;ll be in touch shortly.
+              </p>
+            )}
+            <form
+              className={status === 'sent' ? 'hidden' : 'grid grid-cols-1 md:grid-cols-2 gap-6'}
+              onSubmit={submitInquiry}
+              hidden={status === 'sent'}
               action="https://formspree.io/f/xvgagbja"
               method="POST"
             >
@@ -146,10 +202,16 @@ export default function BottomContactSection() {
               <div className="md:col-span-2 text-center">
                 <button
                   type="submit"
+                  disabled={status === 'sending'}
                   className="px-8 py-3 bg-white/10 text-white font-semibold rounded-md hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/30 focus:ring-offset-2 transition-colors border border-white/30 backdrop-blur-sm"
                 >
-                  Submit
+                  {status === 'sending' ? 'Sending…' : 'Submit'}
                 </button>
+                {status === 'error' && (
+                  <p role="alert" className="mt-3 text-sm text-white">
+                    We couldn&apos;t confirm your inquiry. Please try again or call 737-235-4182.
+                  </p>
+                )}
               </div>
             </form>
           </div>
@@ -157,4 +219,4 @@ export default function BottomContactSection() {
       </section>
     </>
   );
-} 
+}
