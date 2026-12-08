@@ -5,6 +5,8 @@ import Link from 'next/link';
 import type { FC } from 'react';
 import { usePathname } from 'next/navigation';
 
+const desktopItemClassName = 'inline-flex items-center justify-center whitespace-nowrap transition hover:text-gray-300';
+
 const Navigation: FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
   const pathname = usePathname();
@@ -64,13 +66,13 @@ const Navigation: FC = () => {
         </Link>
         
         {/* Desktop Navigation */}
-        <div className="hidden md:flex space-x-6">
-          <Link href="/" className="hover:text-gray-300 transition">Home</Link>
-          <Link href="/about" className="hover:text-gray-300 transition">About</Link>
-          <Link href="/blog" className="hover:text-gray-300 transition">Blog</Link>
-          <button onClick={() => scrollToSection('testimonials')} className="hover:text-gray-300 transition">Testimonials</button>
-          <button onClick={() => scrollToSection('clients')} className="hover:text-gray-300 transition">Clients</button>
-          <Link href="/contact" className="hover:text-gray-300 transition">Contact</Link>
+        <div className="hidden items-center gap-6 md:flex">
+          <Link href="/" className={desktopItemClassName}>Home</Link>
+          <Link href="/about" className={desktopItemClassName}>About</Link>
+          <Link href="/blog" className={desktopItemClassName}>Blog</Link>
+          <button type="button" onClick={() => scrollToSection('testimonials')} className={desktopItemClassName}>Testimonials</button>
+          <button type="button" onClick={() => scrollToSection('clients')} className={desktopItemClassName}>Clients</button>
+          <Link href="/contact" className={desktopItemClassName}>Contact</Link>
         </div>
 
         {/* Mobile Menu Button */}
