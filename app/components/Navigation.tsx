@@ -48,20 +48,21 @@ const Navigation: FC = () => {
     }, 100);
   };
 
-  // Determine if we're on a city page and get the city name
-  const isCityPage = pathname?.includes('/cities/');
-  const cityName = isCityPage ? pathname.split('/')[2]?.split('-')[0] : null;
-  const cityPath = isCityPage ? `/cities/${pathname.split('/')[2]}` : null;
+  const citySlug = pathname?.match(/^\/cities\/([^/]+)-magician(?:\/|$)/)?.[1];
+  const cityName = citySlug
+    ? citySlug.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')
+    : 'Austin';
+  const homePath = citySlug ? `/cities/${citySlug}-magician` : '/';
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-transparent text-white py-4">
       <div className="container mx-auto px-4 flex justify-between items-center">
         <Link 
-          href={cityPath || "/"} 
+          href={homePath} 
           className="hover:text-gray-300 transition"
         >
           <div className="text-lg sm:text-xl font-semibold">
-            James Kenyon | Corporate Magician
+            James Kenyon | {cityName} Magician
           </div>
         </Link>
         
