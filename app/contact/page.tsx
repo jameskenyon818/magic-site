@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen bg-black text-white">
+    <main className="min-h-screen bg-black pt-16 text-white">
       <Navigation />
       <h1 className="sr-only">Contact James Kenyon</h1>
       <BottomContactSection />

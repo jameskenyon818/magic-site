@@ -114,21 +114,15 @@ export default function CloseUpVsStageMagic() {
           </p>
 
           <div className="my-6 -mx-4 relative w-full">
-            <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-              <div 
-                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                style={{
-                  backgroundImage: "url('/images/IMG_5399.JPG')",
-                  backgroundPosition: "center center",
-                }}
+            <figure>
+              <div
+                className="aspect-video bg-cover bg-center bg-no-repeat"
+                style={{ backgroundImage: "url('/images/IMG_5399.JPG')", backgroundPosition: "center center" }}
               />
-              <div className="absolute inset-0 bg-black/50" />
-              <div className="relative z-10 flex items-center justify-center h-full">
-                <p className="text-white text-xl font-semibold text-center px-6">
-                  Close-up magic creates natural conversation and connection
-                </p>
-              </div>
-            </div>
+              <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
+                Close-up magic creates natural conversation and connection
+              </figcaption>
+            </figure>
           </div>
 
           <h3 className="text-2xl font-bold text-white mb-4">Cocktail Receptions</h3>
@@ -266,39 +260,27 @@ export default function CloseUpVsStageMagic() {
           </div>
 
           <div className="my-6 -mx-4 relative w-full">
-            <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-              <div 
-                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                style={{
-                  backgroundImage: "url('/images/IMG_5401.JPG')",
-                  backgroundPosition: "center center",
-                }}
+            <figure>
+              <div
+                className="aspect-video bg-cover bg-center bg-no-repeat"
+                style={{ backgroundImage: "url('/images/IMG_5401.JPG')", backgroundPosition: "center center" }}
               />
-              <div className="absolute inset-0 bg-black/50" />
-              <div className="relative z-10 flex items-center justify-center h-full">
-                <p className="text-white text-xl font-semibold text-center px-6">
-                  Both styles create memorable moments for your guests
-                </p>
-              </div>
-            </div>
+              <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
+                Both styles create memorable moments for your guests
+              </figcaption>
+            </figure>
           </div>
 
           <div className="my-6 -mx-4 relative w-full">
-            <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-              <div 
-                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                style={{
-                  backgroundImage: "url('/images/IMG_5403.JPG')",
-                  backgroundPosition: "center center",
-                }}
+            <figure>
+              <div
+                className="aspect-video bg-cover bg-center bg-no-repeat"
+                style={{ backgroundImage: "url('/images/IMG_5403.JPG')", backgroundPosition: "center center" }}
               />
-              <div className="absolute inset-0 bg-black/50" />
-              <div className="relative z-10 flex items-center justify-center h-full">
-                <p className="text-white text-xl font-semibold text-center px-6">
-                  Finding the perfect entertainment style for your event
-                </p>
-              </div>
-            </div>
+              <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
+                Finding the perfect entertainment style for your event
+              </figcaption>
+            </figure>
           </div>
 
           <h2 className="text-3xl font-bold text-white mb-6">Making Your Decision: Key Questions to Ask</h2>

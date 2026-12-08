@@ -5,22 +5,23 @@ import Image from 'next/image';
 export default function BottomContactSection() {
   return (
     <>
-      <section id="contact" className="w-full py-12 sm:py-20 px-4 relative">
-        <div className="absolute inset-0 z-0">
+      <section id="contact" className="relative isolate w-full overflow-hidden bg-black px-4 pb-12 pt-[max(40%,6rem)] sm:pb-20">
+        <div className="absolute inset-x-0 top-0 aspect-[3/2]">
           <Image
             src="/images/IMG_5400.JPG"
-            alt="Contact background"
+            alt="James Kenyon performing card magic for a group of guests"
             fill
-            className="object-contain sm:object-cover sm:object-top"
+            className="object-cover object-top"
+            sizes="100vw"
             priority
           />
         </div>
-        <div className="max-w-5xl mx-auto text-center relative z-10">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-3 sm:mb-4">Ready to amaze your guests?</h2>
-          <p className="text-base sm:text-lg md:text-xl text-gray-300 mb-8 sm:mb-16 max-w-2xl mx-auto">
+        <div className="relative z-10 mx-auto max-w-5xl text-center [paint-order:stroke_fill]">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-3 [-webkit-text-stroke:3px_#101010] sm:mb-4">Ready to amaze your guests?</h2>
+          <p className="text-base sm:text-lg md:text-xl text-gray-200 mb-8 sm:mb-16 max-w-2xl mx-auto [-webkit-text-stroke:2px_#101010]">
             Contact us today to check availability for your upcoming corporate event and discover how James can create an unforgettable experience.
           </p>
-          <div className="text-2xl font-bold text-white mb-8">737-235-4182</div>
+          <div className="text-2xl font-bold text-white mb-8 [-webkit-text-stroke:2px_#101010]">737-235-4182</div>
           <div className="max-w-2xl mx-auto">
             <form 
               className="grid grid-cols-1 md:grid-cols-2 gap-6"

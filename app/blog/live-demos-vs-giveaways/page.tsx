@@ -64,21 +64,15 @@ export default function LiveDemosVsGiveaways() {
             </p>
 
             <div className="my-6 -mx-4 relative w-full">
-              <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-                <div 
-                  className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                  style={{
-                    backgroundImage: "url('/images/IMG_0007.PNG')",
-                    backgroundPosition: "center center",
-                  }}
+              <figure>
+                <div
+                  className="aspect-video bg-cover bg-center bg-no-repeat"
+                  style={{ backgroundImage: "url('/images/IMG_0007.PNG')", backgroundPosition: "center center" }}
                 />
-                <div className="absolute inset-0 bg-black/50" />
-                <div className="relative z-10 flex items-center justify-center h-full">
-                  <p className="text-white text-xl font-semibold text-center px-6">
-                    High traffic, low conversion - the giveaway trap
-                  </p>
-                </div>
-              </div>
+                <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
+                  High traffic, low conversion - the giveaway trap
+                </figcaption>
+              </figure>
             </div>
 
             <div className="bg-zinc-900 rounded-xl p-6 mb-8 border border-zinc-700">
@@ -116,21 +110,15 @@ export default function LiveDemosVsGiveaways() {
             </p>
 
             <div className="my-6 -mx-4 relative w-full">
-              <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-                <div 
-                  className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                  style={{
-                    backgroundImage: "url('/images/IMG_5403.JPG')",
-                    backgroundPosition: "center center",
-                  }}
+              <figure>
+                <div
+                  className="aspect-video bg-cover bg-center bg-no-repeat"
+                  style={{ backgroundImage: "url('/images/IMG_5403.JPG')", backgroundPosition: "center center" }}
                 />
-                <div className="absolute inset-0 bg-black/50" />
-                <div className="relative z-10 flex items-center justify-center h-full">
-                  <p className="text-white text-xl font-semibold text-center px-6">
-                    Quality engagement through live demonstrations
-                  </p>
-                </div>
-              </div>
+                <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
+                  Quality engagement through live demonstrations
+                </figcaption>
+              </figure>
             </div>
 
             <div className="grid md:grid-cols-3 gap-6 mb-8">
@@ -240,21 +228,15 @@ export default function LiveDemosVsGiveaways() {
             </div>
 
             <div className="my-6 -mx-4 relative w-full">
-              <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-                <div 
-                  className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                  style={{
-                    backgroundImage: "url('/images/IMG_5399.JPG')",
-                    backgroundPosition: "center center",
-                  }}
+              <figure>
+                <div
+                  className="aspect-video bg-cover bg-center bg-no-repeat"
+                  style={{ backgroundImage: "url('/images/IMG_5399.JPG')", backgroundPosition: "center center" }}
                 />
-                <div className="absolute inset-0 bg-black/50" />
-                <div className="relative z-10 flex items-center justify-center h-full">
-                  <p className="text-white text-xl font-semibold text-center px-6">
-                    Advanced demonstration strategies for better conversion
-                  </p>
-                </div>
-              </div>
+                <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
+                  Advanced demonstration strategies for better conversion
+                </figcaption>
+              </figure>
             </div>
 
             <h2 className="text-3xl font-bold text-white mb-6">Advanced Demo Strategies</h2>
