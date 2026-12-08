@@ -78,21 +78,15 @@ export default function TampaCorporateMagicGuide() {
           </p>
 
           <div className="my-6 -mx-4 relative w-full">
-            <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-              <div 
-                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                style={{
-                  backgroundImage: "url('/images/IMG_5399.JPG')",
-                  backgroundPosition: "center center",
-                }}
+            <figure>
+              <div
+                className="aspect-video bg-cover bg-center bg-no-repeat"
+                style={{ backgroundImage: "url('/images/IMG_5399.JPG')", backgroundPosition: "center center" }}
               />
-              <div className="absolute inset-0 bg-black/50" />
-              <div className="relative z-10 flex items-center justify-center h-full">
-                <p className="text-white text-xl font-semibold text-center px-6">
-                  James Kenyon performing corporate magic in Tampa
-                </p>
-              </div>
-            </div>
+              <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
+                James Kenyon performing corporate magic in Tampa
+              </figcaption>
+            </figure>
           </div>
 
           <h2 className="text-3xl font-bold text-white mb-6">Tampa's Corporate Entertainment Revolution</h2>
@@ -108,21 +102,15 @@ export default function TampaCorporateMagicGuide() {
           </ul>
 
           <div className="my-6 -mx-4 relative w-full">
-            <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-              <div 
-                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                style={{
-                  backgroundImage: "url('/images/IMG_5400.JPG')",
-                  backgroundPosition: "center center",
-                }}
+            <figure>
+              <div
+                className="aspect-video bg-cover bg-center bg-no-repeat"
+                style={{ backgroundImage: "url('/images/IMG_5400.JPG')", backgroundPosition: "center center" }}
               />
-              <div className="absolute inset-0 bg-black/50" />
-              <div className="relative z-10 flex items-center justify-center h-full">
-                <p className="text-white text-xl font-semibold text-center px-6">
-                  Corporate magic performance at Tampa venue
-                </p>
-              </div>
-            </div>
+              <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
+                Corporate magic performance at Tampa venue
+              </figcaption>
+            </figure>
           </div>
 
           <h2 className="text-3xl font-bold text-white mb-6">Top Tampa Venues for Corporate Magic Events</h2>
@@ -325,21 +313,15 @@ export default function TampaCorporateMagicGuide() {
           </ul>
 
           <div className="my-6 -mx-4 relative w-full">
-            <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-              <div 
-                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                style={{
-                  backgroundImage: "url('/images/IMG_5401.JPG')",
-                  backgroundPosition: "center center",
-                }}
+            <figure>
+              <div
+                className="aspect-video bg-cover bg-center bg-no-repeat"
+                style={{ backgroundImage: "url('/images/IMG_5401.JPG')", backgroundPosition: "center center" }}
               />
-              <div className="absolute inset-0 bg-black/50" />
-              <div className="relative z-10 flex items-center justify-center h-full">
-                <p className="text-white text-xl font-semibold text-center px-6">
-                  Tampa corporate event with magic entertainment
-                </p>
-              </div>
-            </div>
+              <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
+                Tampa corporate event with magic entertainment
+              </figcaption>
+            </figure>
           </div>
 
           <h2 className="text-3xl font-bold text-white mb-6">Tampa Corporate Magic Success Stories</h2>

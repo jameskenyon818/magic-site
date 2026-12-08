@@ -1,3 +1,4 @@
+import PhotoHero from '@/app/components/PhotoHero';
 import PerformanceVideo from '@/app/components/PerformanceVideo';
 import Link from 'next/link';
 import QuoteForm from './components/QuoteForm';
@@ -20,42 +21,30 @@ export default function Home() {
     <>
       <main className="min-h-screen">
         <Navigation />
-        <section
-          aria-labelledby="home-hero-title"
-          className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-black px-4 pb-6 pt-[max(53svh,35vw)] text-center text-white max-sm:pt-[clamp(100vw,53svh,105vw)] sm:px-8 sm:pb-8"
+        <PhotoHero
+          src="/images/edit.png"
+          alt="James Kenyon performing close-up magic as a guest reacts"
+          labelledBy="home-hero-title"
+          fullHeight
         >
-          <div className="absolute inset-0 max-sm:max-h-[195vw]">
-            <Image
-              src="/images/edit.png"
-              alt="James Kenyon performing close-up magic as a guest reacts"
-              fill
-              sizes="100vw"
-              className="object-cover object-[53%_top] sm:object-top"
-              priority
-              quality={100}
-            />
+          <p className="inline-block rounded-full bg-black/40 px-3 py-1 text-xs font-medium sm:text-sm">
+            Austin Magician
+          </p>
+          <h1 id="home-hero-title" className="text-2xl font-bold leading-tight [-webkit-text-stroke:3px_#101010] sm:text-[clamp(2rem,3.1vw,3.5rem)]">
+            Austin-Based Magician for Corporate Events & Trade Shows
+          </h1>
+          <p className="mx-auto max-w-3xl text-sm leading-relaxed text-white [-webkit-text-stroke:2px_#101010] sm:text-base lg:text-lg">
+            Based in Austin, Texas, James Kenyon performs close-up magic, stage shows and corporate entertainment for local events and private parties. Available nationwide for <Link href="/corporate-magician" className="underline hover:text-white">corporate events</Link> and <Link href="/trade-show" className="underline hover:text-white">trade shows</Link>. Explore his <Link href="/cities/austin-magician" className="underline hover:text-white">Austin magic services</Link>.
+          </p>
+          <div>
+            <Link
+              href="/contact"
+              className="inline-block rounded-lg border border-white/50 bg-black/30 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-black/60 sm:px-8 sm:text-base"
+            >
+              Check Availability
+            </Link>
           </div>
-
-          <div className="relative mx-auto w-full max-w-6xl space-y-3 sm:space-y-4">
-            <p className="inline-block rounded-full bg-black/40 px-3 py-1 text-xs font-medium sm:text-sm">
-              Austin Magician
-            </p>
-            <h1 id="home-hero-title" className="text-2xl font-bold leading-tight [paint-order:stroke_fill] [-webkit-text-stroke:3px_#101010] sm:text-[clamp(2rem,3.1vw,3.5rem)]">
-              Austin-Based Magician for Corporate Events & Trade Shows
-            </h1>
-            <p className="mx-auto max-w-3xl text-sm leading-relaxed text-white [paint-order:stroke_fill] [-webkit-text-stroke:2px_#101010] sm:text-base lg:text-lg">
-              Based in Austin, Texas, James Kenyon performs close-up magic, stage shows and corporate entertainment for local events and private parties. Available nationwide for <Link href="/corporate-magician" className="underline hover:text-white">corporate events</Link> and <Link href="/trade-show" className="underline hover:text-white">trade shows</Link>. Explore his <Link href="/cities/austin-magician" className="underline hover:text-white">Austin magic services</Link>.
-            </p>
-            <div>
-              <Link
-                href="/contact"
-                className="inline-block rounded-lg border border-white/50 bg-black/30 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-black/60 sm:px-8 sm:text-base"
-              >
-                Check Availability
-              </Link>
-            </div>
-          </div>
-        </section>
+        </PhotoHero>
 
         <QuoteForm city="National" />
 
@@ -238,22 +227,22 @@ export default function Home() {
         </section>
 
         {/* About James Section */}
-        <section id="about" className="relative w-full min-h-[480px] bg-black py-20 flex items-center justify-center">
-          <Image
-            src="/images/image about.jpg"
-            alt="About James background"
-            fill
-            sizes="100vw"
-            className="object-contain sm:object-cover"
-            loading="lazy"
-            quality={75}
-          />
-          {/* Dark overlay */}
-          <div className="absolute inset-0 bg-black/70" />
+        <section id="about" className="relative isolate w-full overflow-hidden bg-black pt-[max(36%,6rem)]">
+          <div className="absolute inset-x-0 top-0 aspect-[3/2]">
+            <Image
+              src="/images/image about.jpg"
+              alt="About James background"
+              fill
+              sizes="100vw"
+              className="object-cover object-top"
+              loading="lazy"
+              quality={75}
+            />
+          </div>
           {/* Content */}
-          <div className="relative z-10 max-w-3xl mx-auto text-center text-white px-4 pt-80 pb-12 flex flex-col items-center">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">Not just a magician, an experience creator</h2>
-            <p className="text-xl md:text-2xl text-gray-200 mb-10">
+          <div className="relative z-10 max-w-3xl mx-auto text-center text-white px-4 pb-12 [paint-order:stroke_fill] flex flex-col items-center">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 [-webkit-text-stroke:3px_#101010]">Not just a magician, an experience creator</h2>
+            <p className="text-xl md:text-2xl text-gray-200 mb-10 [-webkit-text-stroke:2px_#101010]">
               With over a decade of experience performing for Fortune 500 companies and at prestigious events and worldwide, James Kenyon has established himself as the premier choice for corporate entertainment.<br /><br />
               Combining sophisticated sleight of hand, psychological illusions, and engaging storytelling, James creates unforgettable moments that align with your brand message and event objectives.
             </p>
@@ -392,13 +381,13 @@ export default function Home() {
         </section>
 
         {/* Contact Section (split screen) */}
-        <section id="contact" className="w-full relative py-28 px-4 min-h-[1100px] flex items-center justify-center">
-          <img src="/images/IMG_5400.JPG" alt="Contact" className="absolute inset-0 w-full h-full object-cover object-top z-0" />
+        <section id="contact" className="relative isolate w-full overflow-hidden bg-black px-4 pb-12 pt-[max(40%,6rem)] sm:pb-20">
+          <img src="/images/IMG_5400.JPG" alt="Contact" className="absolute inset-x-0 top-0 aspect-[3/2] w-full object-cover object-top" />
           <div className="relative z-20 w-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
             {/* Left: Prompt */}
-            <div className="flex flex-col items-center justify-center text-center md:text-left px-8 py-20">
-              <h2 className="text-4xl md:text-6xl font-bold text-white mb-6">Ready to amaze your guests?</h2>
-              <p className="text-2xl md:text-3xl text-gray-200 mb-10">Contact us today to check availability for your upcoming corporate event and discover how James can create an unforgettable experience.</p>
+            <div className="flex flex-col items-center justify-center text-center md:text-left px-8 py-8 [paint-order:stroke_fill]">
+              <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 [-webkit-text-stroke:3px_#101010]">Ready to amaze your guests?</h2>
+              <p className="text-2xl md:text-3xl text-gray-200 mb-10 [-webkit-text-stroke:2px_#101010]">Contact us today to check availability for your upcoming corporate event and discover how James can create an unforgettable experience.</p>
               <div className="flex items-center justify-center md:justify-start text-white text-2xl font-bold gap-4 bg-black/50 rounded-full px-8 py-4">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0-1.243 1.007-2.25 2.25-2.25h15a2.25 2.25 0 012.25 2.25v10.5a2.25 2.25 0 01-2.25 2.25h-15A2.25 2.25 0 012.25 17.25V6.75z" />

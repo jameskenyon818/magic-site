@@ -1,6 +1,6 @@
 import Navigation from './Navigation';
 import Link from 'next/link';
-import Image from 'next/image';
+import PhotoHero from './PhotoHero';
 import type { FC } from 'react';
 
 interface CityHeroProps {
@@ -28,58 +28,46 @@ const texts: { [key: string]: string } = {
 const CityHero: FC<CityHeroProps> = ({ cityName, heroImage }) => {
   const defaultText = `James Kenyon brings high-energy magic to ${cityName} corporate events, private parties, weddings, and trade shows. As ${cityName}'s most sought-after magician, he creates unforgettable experiences that leave lasting impressions. Whether you're planning an event in downtown ${cityName} or the surrounding areas, James delivers world-class entertainment that elevates any occasion. Trust ${cityName}'s premier magician to make your next event truly magical.`;
   return (
-    <div className="relative min-h-screen bg-black" style={{ 
-      backgroundImage: `url('${heroImage}')`,
-      backgroundPosition: "center top",
-      backgroundSize: "cover",
-      backgroundRepeat: "no-repeat"
-    }}>
-      {/* Dark overlay */}
-      <div className="absolute inset-0 bg-black/50" />
-
-      {/* Navigation */}
+    <>
       <Navigation />
-
-      {/* Hero Content */}
-      <div className="relative z-10 min-h-screen flex flex-col items-center justify-center text-white text-center px-4 sm:px-6 pt-20 sm:pt-24">
-        <div className="space-y-4 sm:space-y-6 max-w-3xl">
-          <Link href="/corporate-magician" className="inline-block bg-white/10 backdrop-blur-sm px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium hover:bg-white/20 transition">
-            {cityName} Magician
+      <PhotoHero
+        src={heroImage}
+        alt="James Kenyon performing close-up magic as a guest reacts"
+        labelledBy="city-hero-title"
+        fullHeight
+      >
+        <Link href="/corporate-magician" className="inline-flex items-center rounded-full bg-black/40 px-3 py-1 text-xs font-medium transition hover:bg-black/60 sm:text-sm">
+          {cityName} Magician
+        </Link>
+        <h1 id="city-hero-title" className="text-2xl font-bold leading-tight [-webkit-text-stroke:3px_#101010] sm:text-[clamp(2rem,3.1vw,3.5rem)]">
+          Hire a Corporate Magician in {cityName}
+        </h1>
+        <p className="mx-auto max-w-3xl text-sm leading-relaxed text-white [-webkit-text-stroke:2px_#101010] sm:text-base lg:text-lg">
+          {texts[cityName] || defaultText}
+        </p>
+        <div>
+          <Link href="/contact" className="inline-block rounded-lg border border-white/50 bg-black/30 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-black/60 sm:px-8 sm:text-base">
+            Check Availability
           </Link>
-          <h1 className="text-2xl sm:text-4xl md:text-6xl font-bold leading-tight drop-shadow-lg">
-            Hire a Corporate Magician in {cityName}
-          </h1>
-          <p className="text-base sm:text-xl md:text-2xl text-gray-200 drop-shadow-md mt-4 sm:mt-12">
-            {texts[cityName] || defaultText}
-          </p>
-          <div className="pt-6 sm:pt-8">
-            <Link 
-              href="/contact"
-              className="inline-block text-white px-6 sm:px-8 py-3 sm:py-4 rounded-lg text-base sm:text-lg font-semibold transition-colors shadow-lg border border-white/30 hover:border-white/50"
-            >
-              Check Availability
-            </Link>
+        </div>
+        {/* Stats */}
+        <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-white [-webkit-text-stroke:2px_#101010] sm:gap-x-6">
+          <div className="flex items-center space-x-2">
+            <span className="text-xl sm:text-2xl">✨</span>
+            <span className="text-sm sm:text-base">10+ Years Experience</span>
           </div>
-          
-          {/* Stats */}
-          <div className="flex flex-wrap justify-center gap-4 sm:gap-8 pt-6 sm:pt-8 text-gray-200">
-            <div className="flex items-center space-x-2">
-              <span className="text-xl sm:text-2xl">✨</span>
-              <span className="text-sm sm:text-base">10+ Years Experience</span>
-            </div>
-            <div className="flex items-center space-x-2">
-              <span className="text-xl sm:text-2xl">🏢</span>
-              <span className="text-sm sm:text-base">Fortune 500 Clients</span>
-            </div>
-            <div className="flex items-center space-x-2">
-              <span className="text-xl sm:text-2xl">🌍</span>
-              <span className="text-sm sm:text-base">International Performer</span>
-            </div>
+          <div className="flex items-center space-x-2">
+            <span className="text-xl sm:text-2xl">🏢</span>
+            <span className="text-sm sm:text-base">Fortune 500 Clients</span>
+          </div>
+          <div className="flex items-center space-x-2">
+            <span className="text-xl sm:text-2xl">🌍</span>
+            <span className="text-sm sm:text-base">International Performer</span>
           </div>
         </div>
-      </div>
-    </div>
+      </PhotoHero>
+    </>
   );
-}
+};
 
-export default CityHero; 
+export default CityHero;

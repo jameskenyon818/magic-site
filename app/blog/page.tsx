@@ -1,3 +1,4 @@
+import PhotoHero from '@/app/components/PhotoHero';
 import PerformanceVideo from '@/app/components/PerformanceVideo';
 import Link from "next/link";
 import { Metadata } from "next";
@@ -19,32 +20,24 @@ export default function BlogIndex() {
   const posts = blogPosts;
 
   return (
-    <main className="min-h-screen relative">
-      {/* Background Image */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: "url('/images/JamesKenyon_Magic_0092.jpg')",
-        }}
-      />
-      
-      {/* Dark Overlay */}
-      <div className="absolute inset-0 bg-black/70" />
-      
-      {/* Content */}
-      <div className="relative z-10 min-h-screen bg-transparent text-white">
-        <div className="mx-auto max-w-4xl p-6">
+    <main className="min-h-screen bg-black pt-16 text-white">
+      <PhotoHero
+        src="/images/JamesKenyon_Magic_0092.jpg"
+        alt="James Kenyon performing close-up magic for two guests"
+        labelledBy="blog-title"
+      >
+        <h1 id="blog-title" className="text-2xl font-bold leading-tight [-webkit-text-stroke:3px_#101010] sm:text-4xl lg:text-5xl">Blog</h1>
+        <p className="mx-auto max-w-3xl text-sm text-white [-webkit-text-stroke:2px_#101010] sm:text-lg">
+          Insights on trade shows, corporate events, and using magic to create engagement.
+        </p>
+      </PhotoHero>
+
+      <div className="mx-auto max-w-4xl p-6">
         <div className="mb-8">
           <Link href="/" className="text-[#b0c4de] hover:text-white transition-colors">
             ← Back to Home
           </Link>
         </div>
-        
-        <h1 className="text-4xl md:text-6xl font-bold mb-6">Blog</h1>
-        <p className="text-xl text-gray-300 mb-12">
-          Insights on trade shows, corporate events, and using magic to create engagement.
-        </p>
-        
         <div className="space-y-8">
           {posts.map((post) => (
             <article key={post.slug} className="bg-black/20 border border-zinc-700 rounded-xl p-6 hover:border-zinc-600 hover:bg-black/30 transition-all duration-300">
@@ -86,11 +79,10 @@ export default function BlogIndex() {
             <p className="text-gray-400 text-lg">No blog posts found.</p>
           </div>
         )}
-        </div>
-        
-        <PerformanceVideo />
-        <CityFooter city="blog" />
       </div>
+
+      <PerformanceVideo />
+      <CityFooter city="blog" />
     </main>
   );
 }
