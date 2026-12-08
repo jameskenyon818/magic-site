@@ -35,19 +35,15 @@ export default function Home() {
               quality={100}
             />
           </div>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,transparent_22%,rgba(0,0,0,0.22)_42%,rgba(0,0,0,0.78)_66%,rgba(0,0,0,0.92)_100%)]"
-          />
 
           <div className="relative mx-auto w-full max-w-6xl space-y-3 sm:space-y-4">
             <p className="inline-block rounded-full bg-black/40 px-3 py-1 text-xs font-medium sm:text-sm">
               Corporate Magician
             </p>
-            <h1 id="home-hero-title" className="text-2xl font-bold leading-tight drop-shadow-lg sm:text-[clamp(2rem,3.1vw,3.5rem)]">
+            <h1 id="home-hero-title" className="text-2xl font-bold leading-tight [paint-order:stroke_fill] [-webkit-text-stroke:3px_#101010] sm:text-[clamp(2rem,3.1vw,3.5rem)]">
               Austin-Based Magician for Corporate Events & Trade Shows
             </h1>
-            <p className="mx-auto max-w-3xl text-sm leading-relaxed text-white drop-shadow-md sm:text-base lg:text-lg">
+            <p className="mx-auto max-w-3xl text-sm leading-relaxed text-white [paint-order:stroke_fill] [-webkit-text-stroke:2px_#101010] sm:text-base lg:text-lg">
               Based in Austin, Texas, James Kenyon performs close-up magic, stage shows and corporate entertainment for local events and private parties. Available nationwide for <Link href="/corporate-magician" className="underline hover:text-white">corporate events</Link> and <Link href="/trade-show" className="underline hover:text-white">trade shows</Link>. Explore his <Link href="/cities/austin-magician" className="underline hover:text-white">Austin magic services</Link>.
             </p>
             <div>
@@ -57,20 +53,6 @@ export default function Home() {
               >
                 Check Availability
               </Link>
-            </div>
-            <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-gray-200 sm:gap-x-6">
-              <div className="flex items-center gap-2">
-                <span className="text-lg">✨</span>
-                <span className="text-xs sm:text-sm">10+ Years Experience</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-lg">🏢</span>
-                <span className="text-xs sm:text-sm">Fortune 500 Clients</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-lg">🌍</span>
-                <span className="text-xs sm:text-sm">International Performer</span>
-              </div>
             </div>
           </div>
         </section>
