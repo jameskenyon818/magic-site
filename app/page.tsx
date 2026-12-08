@@ -38,7 +38,7 @@ export default function Home() {
 
           <div className="relative mx-auto w-full max-w-6xl space-y-3 sm:space-y-4">
             <p className="inline-block rounded-full bg-black/40 px-3 py-1 text-xs font-medium sm:text-sm">
-              Corporate Magician
+              Austin Magician
             </p>
             <h1 id="home-hero-title" className="text-2xl font-bold leading-tight [paint-order:stroke_fill] [-webkit-text-stroke:3px_#101010] sm:text-[clamp(2rem,3.1vw,3.5rem)]">
               Austin-Based Magician for Corporate Events & Trade Shows

@@ -44,7 +44,7 @@ const CityHero: FC<CityHeroProps> = ({ cityName, heroImage }) => {
       <div className="relative z-10 min-h-screen flex flex-col items-center justify-center text-white text-center px-4 sm:px-6 pt-20 sm:pt-24">
         <div className="space-y-4 sm:space-y-6 max-w-3xl">
           <Link href="/corporate-magician" className="inline-block bg-white/10 backdrop-blur-sm px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium hover:bg-white/20 transition">
-            Corporate Magician
+            {cityName} Magician
           </Link>
           <h1 className="text-2xl sm:text-4xl md:text-6xl font-bold leading-tight drop-shadow-lg">
             Hire a Corporate Magician in {cityName}
