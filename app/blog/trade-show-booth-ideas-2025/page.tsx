@@ -1,3 +1,4 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 export const metadata = {
   title: "5 Trade Show Booth Ideas That Actually Work in 2025",
   description: "How to draw a crowd and turn passersby into leads using live magic.",
@@ -79,21 +80,15 @@ export default function TradeShowBoothIdeas2025() {
           </p>
 
           <div className="my-6 -mx-4 relative w-full">
-            <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-              <div 
-                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                style={{
-                  backgroundImage: "url('/images/IMG_5399.JPG')",
-                  backgroundPosition: "center center",
-                }}
+            <figure>
+              <div
+                className="aspect-video bg-cover bg-center bg-no-repeat"
+                style={{ backgroundImage: "url('/images/IMG_5399.JPG')", backgroundPosition: "center center" }}
               />
-              <div className="absolute inset-0 bg-black/50" />
-              <div className="relative z-10 flex items-center justify-center h-full">
-                <p className="text-white text-xl font-semibold text-center px-6">
-                  Pattern interrupt stops attendees in their tracks
-                </p>
-              </div>
-            </div>
+              <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
+                Pattern interrupt stops attendees in their tracks
+              </figcaption>
+            </figure>
           </div>
           
           <p className="text-gray-300 mb-8">
@@ -133,21 +128,15 @@ export default function TradeShowBoothIdeas2025() {
           </p>
 
           <div className="my-6 -mx-4 relative w-full">
-            <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-              <div 
-                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                style={{
-                  backgroundImage: "url('/images/IMG_5400.JPG')",
-                  backgroundPosition: "center center",
-                }}
+            <figure>
+              <div
+                className="aspect-video bg-cover bg-center bg-no-repeat"
+                style={{ backgroundImage: "url('/images/IMG_5400.JPG')", backgroundPosition: "center center" }}
               />
-              <div className="absolute inset-0 bg-black/50" />
-              <div className="relative z-10 flex items-center justify-center h-full">
-                <p className="text-white text-xl font-semibold text-center px-6">
-                  Magic creates natural social media content
-                </p>
-              </div>
-            </div>
+              <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
+                Magic creates natural social media content
+              </figcaption>
+            </figure>
           </div>
           
           <p className="text-gray-300 mb-8">
@@ -168,21 +157,15 @@ export default function TradeShowBoothIdeas2025() {
           </div>
 
           <div className="my-6 -mx-4 relative w-full">
-            <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-              <div 
-                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                style={{
-                  backgroundImage: "url('/images/IMG_5401.JPG')",
-                  backgroundPosition: "center center",
-                }}
+            <figure>
+              <div
+                className="aspect-video bg-cover bg-center bg-no-repeat"
+                style={{ backgroundImage: "url('/images/IMG_5401.JPG')", backgroundPosition: "center center" }}
               />
-              <div className="absolute inset-0 bg-black/50" />
-              <div className="relative z-10 flex items-center justify-center h-full">
-                <p className="text-white text-xl font-semibold text-center px-6">
-                  Measuring success at your trade show booth
-                </p>
-              </div>
-            </div>
+              <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
+                Measuring success at your trade show booth
+              </figcaption>
+            </figure>
           </div>
 
           <h2 className="text-3xl font-bold text-white mb-6">Measuring Success</h2>
@@ -215,6 +198,7 @@ export default function TradeShowBoothIdeas2025() {
         <RelatedPosts currentSlug="trade-show-booth-ideas-2025" />
       </article>
 
+      <PerformanceVideo />
       <CityFooter city="blog" />
       </main>
     </>

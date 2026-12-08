@@ -1,3 +1,5 @@
+import PhotoHero from '@/app/components/PhotoHero';
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 import { SITE_URL } from '@/lib/site';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -23,23 +25,14 @@ export default function NewYorkCloseUpPage() {
     <main className="min-h-screen bg-black text-white pt-16">
       <Navigation />
       {/* Hero Section */}
-      <section className="relative h-[80vh] min-h-[600px] flex items-center justify-center">
-        <Image
-          src="/images/image about.jpg"
-          alt="Close-up magic performance in New York"
-          fill
-          className="object-contain"
-          priority
-        />
-        <div className="absolute inset-0 flex flex-col items-center justify-center z-10 text-center px-4">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 drop-shadow-lg">
-            Close-Up Magic in New York
-          </h1>
-        </div>
-      </section>
+      <PhotoHero src="/images/image about.jpg" alt="Close-up magic performance in New York" labelledBy="page-hero-title">
+        <h1 id="page-hero-title" className="text-2xl font-bold leading-tight [-webkit-text-stroke:3px_#101010] sm:text-4xl lg:text-5xl">
+          Close-Up Magic in New York
+        </h1>
+      </PhotoHero>
 
       {/* Bullet Points Section */}
-      <section id="clients" className="py-16 px-4 bg-black">
+      <section id="close-up-details" className="py-16 px-4 bg-black">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
             Create Unforgettable Moments in New York
@@ -73,19 +66,7 @@ export default function NewYorkCloseUpPage() {
         </div>
       </section>
 
-      {/* Video Section */}
-      <section className="py-16 px-4">
-        <div className="max-w-6xl mx-auto">
-          <video
-            src="/videos/websitie - Made with Clipchamp.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full rounded-lg"
-          />
-        </div>
-      </section>
+      <PerformanceVideo mode="autoplay" />
 
       {/* Q&A Section */}
       <section className="py-16 px-4 bg-gray-900">
@@ -241,4 +222,4 @@ export default function NewYorkCloseUpPage() {
       </section>
     </main>
   );
-} 
+}

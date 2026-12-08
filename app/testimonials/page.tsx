@@ -1,3 +1,4 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
@@ -32,6 +33,7 @@ export default function TestimonialsPage() {
         </div>
         <p className="text-gray-300 mt-10">Planning a company event or trade show? <Link href="/corporate-magician" className="text-blue-400 hover:text-blue-300 underline">Explore corporate entertainment</Link> or <Link href="/contact" className="text-blue-400 hover:text-blue-300 underline">contact James about your event</Link>.</p>
       </div>
+      <PerformanceVideo />
     </main>
   );
 }

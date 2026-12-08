@@ -1,3 +1,4 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 export const metadata = {
   title: 'Austin Corporate Magic Guide: Top Venues & Event Ideas | James Kenyon Magic',
   description: 'Discover the best Austin venues for corporate magic events, from Austin Convention Center to downtown hotels. Expert guide to planning unforgettable business entertainment in ATX.',
@@ -76,21 +77,15 @@ export default function AustinCorporateMagicGuide() {
           </p>
 
             <div className="my-6 -mx-4 relative w-full">
-              <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-                <div 
-                  className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                  style={{
-                    backgroundImage: "url('/images/IMG_5398.JPG')",
-                    backgroundPosition: "center center",
-                  }}
+              <figure>
+                <div
+                  className="aspect-video bg-cover bg-center bg-no-repeat"
+                  style={{ backgroundImage: "url('/images/IMG_5398.JPG')", backgroundPosition: "center center" }}
                 />
-                <div className="absolute inset-0 bg-black/50" />
-                <div className="relative z-10 flex items-center justify-center h-full">
-                  <p className="text-white text-xl font-semibold text-center px-6">
-                    Creating positive emotional anchors through magic performance
-                  </p>
-                </div>
-              </div>
+                <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
+                  Creating positive emotional anchors through magic performance
+                </figcaption>
+              </figure>
             </div>
 
           <h2 className="text-3xl font-bold text-white mb-6">Why Austin Loves Corporate Magic</h2>
@@ -107,21 +102,15 @@ export default function AustinCorporateMagicGuide() {
 
 
           <div className="my-6 -mx-4 relative w-full">
-            <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-              <div 
-                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                style={{
-                  backgroundImage: "url('/images/IMG_5402.JPG')",
-                  backgroundPosition: "center center",
-                }}
+            <figure>
+              <div
+                className="aspect-video bg-cover bg-center bg-no-repeat"
+                style={{ backgroundImage: "url('/images/IMG_5402.JPG')", backgroundPosition: "center center" }}
               />
-              <div className="absolute inset-0 bg-black/50" />
-              <div className="relative z-10 flex items-center justify-center h-full">
-                <p className="text-white text-xl font-semibold text-center px-6">
-                  Corporate magic performance at Austin venue
-                </p>
-              </div>
-            </div>
+              <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
+                Corporate magic performance at Austin venue
+              </figcaption>
+            </figure>
           </div>
 
           <h2 className="text-3xl font-bold text-white mb-6">Premier Austin Venues for Corporate Magic</h2>
@@ -287,21 +276,15 @@ export default function AustinCorporateMagicGuide() {
 
 
           <div className="my-6 -mx-4 relative w-full">
-            <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-              <div 
-                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                style={{
-                  backgroundImage: "url('/images/IMG_5403.JPG')",
-                  backgroundPosition: "center center",
-                }}
+            <figure>
+              <div
+                className="aspect-video bg-cover bg-center bg-no-repeat"
+                style={{ backgroundImage: "url('/images/IMG_5403.JPG')", backgroundPosition: "center center" }}
               />
-              <div className="absolute inset-0 bg-black/50" />
-              <div className="relative z-10 flex items-center justify-center h-full">
-                <p className="text-white text-xl font-semibold text-center px-6">
-                  Austin corporate event with magic entertainment
-                </p>
-              </div>
-            </div>
+              <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
+                Austin corporate event with magic entertainment
+              </figcaption>
+            </figure>
           </div>
 
           <h2 className="text-3xl font-bold text-white mb-6">Austin Corporate Magic Success Stories</h2>
@@ -398,6 +381,7 @@ export default function AustinCorporateMagicGuide() {
         <RelatedPosts currentSlug="austin-corporate-magic-guide" />
       </article>
 
+      <PerformanceVideo />
       <CityFooter city="Austin" />
       </main>
     </>

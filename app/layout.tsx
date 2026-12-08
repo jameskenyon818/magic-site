@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
-import ClientLogo from "./components/ClientLogo";
+import { googleAdsId } from '@/lib/google-ads';
 import SchemaMarkup from './components/SchemaMarkup';
 import Navbar from './components/Navigation';
 
@@ -11,8 +11,6 @@ const inter = Inter({ subsets: ["latin"] });
 import { SITE_URL } from '@/lib/site';
 
 const siteUrl = SITE_URL;
-const leadDestination = process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_DESTINATION ?? '';
-const googleAdsId = leadDestination.match(/^(AW-\d+)\/[A-Za-z0-9_-]+$/)?.[1];
 
 export const metadata: Metadata = {
   title: "James Kenyon Magic | Magician Near Me | Corporate Magician & Entertainment",
@@ -253,7 +251,6 @@ window.gtag('config', ${JSON.stringify(googleAdsId)});`}
         </noscript>
         <Navbar />
         <SchemaMarkup />
-        <ClientLogo />
         <main>{children}</main>
       </body>
     </html>

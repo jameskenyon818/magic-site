@@ -1,3 +1,4 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 export const metadata = {
   title: "Booth Script: Turning Spectators into Scheduled Demos | James Kenyon Magic",
   description: "A simple 3-line script that moves people from 'wow' to 'let's book a time'—without feeling salesy.",
@@ -62,21 +63,15 @@ export default function BoothScriptScheduleDemos() {
             </p>
 
             <div className="my-6 -mx-4 relative w-full">
-              <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-                <div 
-                  className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                  style={{
-                    backgroundImage: "url('/images/IMG_5398.JPG')",
-                    backgroundPosition: "center center",
-                  }}
+              <figure>
+                <div
+                  className="aspect-video bg-cover bg-center bg-no-repeat"
+                  style={{ backgroundImage: "url('/images/IMG_5398.JPG')", backgroundPosition: "center center" }}
                 />
-                <div className="absolute inset-0 bg-black/50" />
-                <div className="relative z-10 flex items-center justify-center h-full">
-                  <p className="text-white text-xl font-semibold text-center px-6">
-                    Creating positive emotional anchors through magic performance
-                  </p>
-                </div>
-              </div>
+                <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
+                  Creating positive emotional anchors through magic performance
+                </figcaption>
+              </figure>
             </div>
 
             <p className="text-gray-300 mb-8">
@@ -170,21 +165,15 @@ export default function BoothScriptScheduleDemos() {
             </div>
 
             <div className="my-6 -mx-4 relative w-full">
-              <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-                <div 
-                  className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                  style={{
-                    backgroundImage: "url('/images/IMG_5400.JPG')",
-                    backgroundPosition: "center center",
-                  }}
+              <figure>
+                <div
+                  className="aspect-video bg-cover bg-center bg-no-repeat"
+                  style={{ backgroundImage: "url('/images/IMG_5400.JPG')", backgroundPosition: "center center" }}
                 />
-                <div className="absolute inset-0 bg-black/50" />
-                <div className="relative z-10 flex items-center justify-center h-full">
-                  <p className="text-white text-xl font-semibold text-center px-6">
-                    Handling objections and closing more demos
-                  </p>
-                </div>
-              </div>
+                <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
+                  Handling objections and closing more demos
+                </figcaption>
+              </figure>
             </div>
 
             <h2 className="text-3xl font-bold text-white mb-6">Common Objections and Responses</h2>
@@ -209,21 +198,15 @@ export default function BoothScriptScheduleDemos() {
             <h2 className="text-3xl font-bold text-white mb-6">Timing and Delivery Tips</h2>
             
             <div className="my-6 -mx-4 relative w-full">
-              <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-                <div 
-                  className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                  style={{
-                    backgroundImage: "url('/images/IMG_5401.JPG')",
-                    backgroundPosition: "center center",
-                  }}
+              <figure>
+                <div
+                  className="aspect-video bg-cover bg-center bg-no-repeat"
+                  style={{ backgroundImage: "url('/images/IMG_5401.JPG')", backgroundPosition: "center center" }}
                 />
-                <div className="absolute inset-0 bg-black/50" />
-                <div className="relative z-10 flex items-center justify-center h-full">
-                  <p className="text-white text-xl font-semibold text-center px-6">
-                    Perfect timing creates seamless transitions from entertainment to business
-                  </p>
-                </div>
-              </div>
+                <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
+                  Perfect timing creates seamless transitions from entertainment to business
+                </figcaption>
+              </figure>
             </div>
             
             <h3 className="text-2xl font-bold text-white mb-4">When to Deliver the Script</h3>
@@ -281,6 +264,7 @@ export default function BoothScriptScheduleDemos() {
             </div>
           </Prose>
         </article>
+        <PerformanceVideo />
       </main>
     </>
   );

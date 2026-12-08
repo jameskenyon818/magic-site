@@ -1,3 +1,4 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 export const metadata = {
   title: 'Orlando Corporate Magic Guide: Theme Park Capital Business Events | James Kenyon Magic',
   description: 'Complete guide to corporate magic events in Orlando. Discover premier venues from Orange County Convention Center to Disney resorts, plus insights into Orlandos unique business landscape.',
@@ -77,21 +78,15 @@ export default function OrlandoCorporateMagicGuide() {
           </p>
 
           <div className="my-6 -mx-4 relative w-full">
-            <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-              <div 
-                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                style={{
-                  backgroundImage: "url('/images/IMG_5401.JPG')",
-                  backgroundPosition: "center center",
-                }}
+            <figure>
+              <div
+                className="aspect-video bg-cover bg-center bg-no-repeat"
+                style={{ backgroundImage: "url('/images/IMG_5401.JPG')", backgroundPosition: "center center" }}
               />
-              <div className="absolute inset-0 bg-black/50" />
-              <div className="relative z-10 flex items-center justify-center h-full">
-                <p className="text-white text-xl font-semibold text-center px-6">
-                  James Kenyon performing corporate magic in Orlando
-                </p>
-              </div>
-            </div>
+              <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
+                James Kenyon performing corporate magic in Orlando
+              </figcaption>
+            </figure>
           </div>
 
           <h2 className="text-3xl font-bold text-white mb-6">Why Orlando is Perfect for Corporate Magic</h2>
@@ -421,6 +416,7 @@ export default function OrlandoCorporateMagicGuide() {
         <RelatedPosts currentSlug="orlando-corporate-magic-guide" />
       </article>
 
+      <PerformanceVideo />
       <CityFooter city="Orlando" />
       </main>
     </>

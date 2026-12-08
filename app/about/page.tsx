@@ -1,5 +1,6 @@
 "use client";
 
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
@@ -67,6 +68,7 @@ export default function AboutPage() {
           <a href="/#contact" className="inline-block bg-black hover:bg-gray-900 text-white font-semibold px-8 py-4 rounded-lg transition-colors shadow-lg border border-gray-700 text-lg">Contact James</a>
         </div>
       </div>
+      <PerformanceVideo />
       {/* Contact Section with background image */}
       <section
         id="contact"
@@ -139,4 +141,4 @@ export default function AboutPage() {
       <CityFooter city="about" />
     </main>
   );
-} 
+}

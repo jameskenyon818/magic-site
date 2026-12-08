@@ -1,8 +1,8 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 import { SITE_URL } from '@/lib/site';
 import Link from 'next/link';
 import QuoteForm from '../../components/QuoteForm';
 import Image from 'next/image';
-import LogoCarousel from '../../components/LogoCarousel';
 import { Metadata } from 'next';
 import CityFooter from '@/app/components/CityFooter';
 import CityHero from '@/app/components/CityHero';
@@ -31,29 +31,10 @@ export default function ChicagoMagicianPage() {
       <main className="min-h-screen text-white">
         <CityHero cityName="Chicago" heroImage="/images/hero.webp" />
         <ClientQuoteForm city="Chicago" />
+
+        <PerformanceVideo mode="featured" />
         
-        {/* Video Section */}
-        <section className="py-16 px-4">
-          <div className="max-w-6xl mx-auto">
-            <video
-              src="/videos/websitie - Made with Clipchamp.mp4"
-              autoPlay
-              loop
-              muted
-              playsInline
-              controls={false}
-              preload="auto"
-              className="w-full h-full rounded-lg shadow-lg"
-              style={{ 
-                objectFit: 'cover',
-                minHeight: '300px'
-              }}
-            >
-              <source src="/videos/websitie - Made with Clipchamp.mp4" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
-          </div>
-        </section>
+
         
         <PerformancesSection city="Chicago" />
         <BookingExperienceSection />
@@ -91,4 +72,4 @@ export default function ChicagoMagicianPage() {
       </main>
     </>
   );
-} 
+}

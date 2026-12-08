@@ -1,3 +1,4 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 import React from 'react';
 import { Metadata } from 'next';
 import Navigation from '@/app/components/Navigation';
@@ -34,6 +35,7 @@ export default function PerformancesPage() {
         </div>
         <p className="text-gray-300 mt-10">Not sure which format fits your schedule or audience? <a href="/contact" className="text-blue-400 hover:text-blue-300 underline">Ask about availability and booking options</a>.</p>
       </div>
+      <PerformanceVideo />
     </main>
   );
-} 
+}

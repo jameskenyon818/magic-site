@@ -1,3 +1,4 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 import type { Metadata } from 'next';
 import Navigation from '@/app/components/Navigation';
 import BottomContactSection from '@/app/components/BottomContactSection';
@@ -10,10 +11,11 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen bg-black text-white">
+    <main className="min-h-screen bg-black pt-16 text-white">
       <Navigation />
       <h1 className="sr-only">Contact James Kenyon</h1>
       <BottomContactSection />
+      <PerformanceVideo />
     </main>
   );
-} 
+}

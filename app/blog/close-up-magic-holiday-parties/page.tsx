@@ -1,3 +1,4 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 export const metadata = {
   title: "Close-Up Magic for Holiday Parties: The Ultimate Icebreaker | James Kenyon Magic",
   description: "Make your corporate holiday party unforgettable with close-up magic. Discover how it creates engagement, breaks the ice, and keeps employees talking long after the party ends.",
@@ -100,21 +101,15 @@ export default function CloseUpMagicHolidayParties() {
           </p>
 
           <div className="my-6 -mx-4 relative w-full">
-            <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-              <div 
-                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                style={{
-                  backgroundImage: "url('/images/IMG_5399.JPG')",
-                  backgroundPosition: "center center",
-                }}
+            <figure>
+              <div
+                className="aspect-video bg-cover bg-center bg-no-repeat"
+                style={{ backgroundImage: "url('/images/IMG_5399.JPG')", backgroundPosition: "center center" }}
               />
-              <div className="absolute inset-0 bg-black/50" />
-              <div className="relative z-10 flex items-center justify-center h-full">
-                <p className="text-white text-xl font-semibold text-center px-6">
-                  Magic creates genuine moments of shared wonder and connection
-                </p>
-              </div>
-            </div>
+              <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
+                Magic creates genuine moments of shared wonder and connection
+              </figcaption>
+            </figure>
           </div>
 
           <p className="text-gray-300 mb-8">
@@ -210,21 +205,15 @@ export default function CloseUpMagicHolidayParties() {
           </div>
 
           <div className="my-6 -mx-4 relative w-full">
-            <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-              <div 
-                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                style={{
-                  backgroundImage: "url('/images/IMG_5398.JPG')",
-                  backgroundPosition: "center center",
-                }}
+            <figure>
+              <div
+                className="aspect-video bg-cover bg-center bg-no-repeat"
+                style={{ backgroundImage: "url('/images/IMG_5398.JPG')", backgroundPosition: "center center" }}
               />
-              <div className="absolute inset-0 bg-black/50" />
-              <div className="relative z-10 flex items-center justify-center h-full">
-                <p className="text-white text-xl font-semibold text-center px-6">
-                  Planning the perfect holiday celebration with magic
-                </p>
-              </div>
-            </div>
+              <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
+                Planning the perfect holiday celebration with magic
+              </figcaption>
+            </figure>
           </div>
 
           <h2 className="text-3xl font-bold text-white mb-6">Planning the Perfect Holiday Party with Close-Up Magic</h2>
@@ -270,21 +259,15 @@ export default function CloseUpMagicHolidayParties() {
           </ul>
 
           <div className="my-6 -mx-4 relative w-full">
-            <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-              <div 
-                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                style={{
-                  backgroundImage: "url('/images/IMG_5401.JPG')",
-                  backgroundPosition: "center center",
-                }}
+            <figure>
+              <div
+                className="aspect-video bg-cover bg-center bg-no-repeat"
+                style={{ backgroundImage: "url('/images/IMG_5401.JPG')", backgroundPosition: "center center" }}
               />
-              <div className="absolute inset-0 bg-black/50" />
-              <div className="relative z-10 flex items-center justify-center h-full">
-                <p className="text-white text-xl font-semibold text-center px-6">
-                  Close-up magic adapts to any venue or party atmosphere
-                </p>
-              </div>
-            </div>
+              <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
+                Close-up magic adapts to any venue or party atmosphere
+              </figcaption>
+            </figure>
           </div>
 
           <h3 className="text-2xl font-bold text-white mb-4">Integration with Other Entertainment</h3>
@@ -403,6 +386,7 @@ export default function CloseUpMagicHolidayParties() {
         <RelatedPosts currentSlug="close-up-magic-holiday-parties" />
       </article>
 
+      <PerformanceVideo />
       <CityFooter city="blog" />
       </main>
     </>

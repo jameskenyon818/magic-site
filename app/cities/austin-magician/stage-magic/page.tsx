@@ -1,3 +1,5 @@
+import PhotoHero from '@/app/components/PhotoHero';
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 import React from 'react';
 import { Metadata } from 'next';
 import Image from 'next/image';
@@ -7,7 +9,6 @@ import BottomContactSection from '@/app/components/BottomContactSection';
 import FAQSection from '@/app/components/FAQSection';
 import TestimonialsSection from '@/app/components/TestimonialsSection';
 import Navigation from '@/app/components/Navigation';
-import LogoCarousel from '@/app/components/LogoCarousel';
 import ClientQuoteForm from '@/app/components/ClientQuoteForm';
 
 export const metadata: Metadata = {
@@ -20,28 +21,16 @@ export const metadata: Metadata = {
 
 export default function AustinStageMagicPage() {
   return (
-    <main className="min-h-screen bg-black text-white">
+    <main className="min-h-screen bg-black text-white pt-16">
       {/* Navigation */}
       <Navigation />
 
       {/* Hero Section */}
-      <section className="relative h-[80vh] min-h-[600px] flex items-center justify-center">
-        <Image
-          src="/images/Untitled Project.jpg"
-          alt="Stage magic performance in Austin"
-          fill
-          className="object-contain sm:object-cover"
-          priority
-          quality={100}
-          sizes="100vw"
-          style={{ objectPosition: 'center 30%' }}
-        />
-        <div className="absolute inset-0 flex flex-col items-center justify-center z-10 text-center px-4">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 drop-shadow-lg">
-            Stage Magic Shows in Austin
-          </h1>
-        </div>
-      </section>
+      <PhotoHero src="/images/Untitled Project.jpg" alt="Stage magic performance in Austin" labelledBy="page-hero-title">
+        <h1 id="page-hero-title" className="text-2xl font-bold leading-tight [-webkit-text-stroke:3px_#101010] sm:text-4xl lg:text-5xl">
+          Stage Magic Shows in Austin
+        </h1>
+      </PhotoHero>
 
       {/* Bullet Points Section */}
       <section className="py-16 px-4 bg-black">
@@ -78,29 +67,8 @@ export default function AustinStageMagicPage() {
         </div>
       </section>
 
-      {/* Video Section */}
-      <section className="py-16 px-4">
-        <div className="max-w-6xl mx-auto">
-          <video
-            src="/videos/websitie - Made with Clipchamp.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full rounded-lg"
-          />
-        </div>
-      </section>
+      <PerformanceVideo mode="autoplay" />
 
-      {/* Clients Section */}
-      <section id="clients" className="py-16 px-4 bg-gray-900">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
-            Trusted by Leading Brands
-          </h2>
-          <LogoCarousel />
-        </div>
-      </section>
 
       {/* Q&A Section */}
       <section className="py-16 px-4 bg-gray-900">

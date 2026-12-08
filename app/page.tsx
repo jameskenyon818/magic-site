@@ -1,7 +1,9 @@
+import PhotoHero from '@/app/components/PhotoHero';
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 import Link from 'next/link';
 import QuoteForm from './components/QuoteForm';
 import Image from 'next/image';
-import LogoCarousel from './components/LogoCarousel';
+import BookingInquiryForm from '@/app/components/BookingInquiryForm';
 import Navigation from './components/Navigation';
 import { Metadata } from 'next';
 import CityFooter from './components/CityFooter';
@@ -19,65 +21,35 @@ export default function Home() {
   return (
     <>
       <main className="min-h-screen">
-        {/* Hero Section */}
-        <div className="relative h-screen bg-black">
-          <Image
-            src="/images/edit.png"
-            alt="Hero background"
-            fill
-            sizes="100vw"
-            className="object-cover"
-            priority
-            quality={100}
-            style={{ objectPosition: 'center 30%' }}
-          />
-          {/* Dark overlay */}
-          <div className="absolute inset-0 bg-black/30" />
-
-          {/* Navigation */}
-          <Navigation />
-
-          {/* Hero Content */}
-          <div className="relative z-10 h-[calc(100vh-4rem)] flex flex-col items-center justify-start text-white text-center px-4 sm:px-6 pt-12 sm:pt-24">
-            <div className="space-y-4 sm:space-y-6 max-w-3xl">
-              <h2 className="inline-block bg-white/10 backdrop-blur-sm px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium">
-                Corporate Magician
-              </h2>
-              <h1 className="text-2xl sm:text-4xl md:text-6xl font-bold leading-tight drop-shadow-lg">
-                Austin-Based Magician for Corporate Events & Trade Shows
-              </h1>
-              <p className="text-base sm:text-xl md:text-2xl text-gray-200 drop-shadow-md mt-4 sm:mt-12">
-                Based in Austin, Texas, James Kenyon performs close-up magic, stage shows and corporate entertainment for local events and private parties. Available nationwide for <Link href="/corporate-magician" className="underline hover:text-white">corporate events</Link> and <Link href="/trade-show" className="underline hover:text-white">trade shows</Link>. Explore his <Link href="/cities/austin-magician" className="underline hover:text-white">Austin magic services</Link>.
-              </p>
-              <div className="pt-6 sm:pt-8">
-                <Link 
-                  href="/contact"
-                  className="inline-block text-white px-6 sm:px-8 py-3 sm:py-4 rounded-lg text-base sm:text-lg font-semibold transition-colors shadow-lg border border-white/30 hover:border-white/50"
-                >
-                  Check Availability
-                </Link>
-              </div>
-              
-              {/* Stats */}
-              <div className="flex flex-wrap justify-center gap-4 sm:gap-8 pt-6 sm:pt-8 text-gray-200">
-                <div className="flex items-center space-x-2">
-                  <span className="text-xl sm:text-2xl">✨</span>
-                  <span className="text-sm sm:text-base">10+ Years Experience</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <span className="text-xl sm:text-2xl">🏢</span>
-                  <span className="text-sm sm:text-base">Fortune 500 Clients</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <span className="text-xl sm:text-2xl">🌍</span>
-                  <span className="text-sm sm:text-base">International Performer</span>
-                </div>
-              </div>
-            </div>
+        <Navigation />
+        <PhotoHero
+          src="/images/edit.png"
+          alt="James Kenyon performing close-up magic as a guest reacts"
+          labelledBy="home-hero-title"
+          fullHeight
+        >
+          <p className="inline-block rounded-full bg-black/40 px-3 py-1 text-xs font-medium sm:text-sm">
+            Austin Magician
+          </p>
+          <h1 id="home-hero-title" className="text-2xl font-bold leading-tight [-webkit-text-stroke:3px_#101010] sm:text-[clamp(2rem,3.1vw,3.5rem)]">
+            Austin-Based Magician for Corporate Events & Trade Shows
+          </h1>
+          <p className="mx-auto max-w-3xl text-sm leading-relaxed text-white [-webkit-text-stroke:2px_#101010] sm:text-base lg:text-lg">
+            Based in Austin, Texas, James Kenyon performs close-up magic, stage shows and corporate entertainment for local events and private parties. Available nationwide for <Link href="/corporate-magician" className="underline hover:text-white">corporate events</Link> and <Link href="/trade-show" className="underline hover:text-white">trade shows</Link>. Explore his <Link href="/cities/austin-magician" className="underline hover:text-white">Austin magic services</Link>.
+          </p>
+          <div>
+            <Link
+              href="/contact"
+              className="inline-block rounded-lg border border-white/50 bg-black/30 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-black/60 sm:px-8 sm:text-base"
+            >
+              Check Availability
+            </Link>
           </div>
-        </div>
+        </PhotoHero>
 
         <QuoteForm city="National" />
+
+        <PerformanceVideo mode="featured" showBookingLink />
 
         {/* Performances Section */}
         <section id="performances" className="w-full bg-black py-8 sm:py-20 px-4">
@@ -127,8 +99,8 @@ export default function Home() {
               <div className="flex flex-col relative h-full border-2 border-gray-700 rounded-2xl bg-black/80">
                 <div className="relative w-full aspect-square">
                   <Image
-                    src="/images/thumbtack 2.jpg"
-                    alt="Stage Show"
+                    src="/images/Untitled Project.jpg"
+                    alt="James Kenyon performing onstage with a guest in red"
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-contain"
@@ -255,49 +227,23 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Trusted by Industry Leaders Section */}
-        <section id="clients" className="w-full bg-black py-12 sm:py-20 px-4">
-          <div className="max-w-6xl mx-auto flex flex-col items-center">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white text-center mb-3 sm:mb-4">Trusted by industry leaders</h2>
-            <p className="text-base sm:text-lg md:text-xl text-gray-300 text-center mb-6 sm:mb-10 max-w-2xl">James has performed for some of the world&apos;s most recognizable brands and at exclusive corporate events.</p>
-            <div className="flex flex-col items-center space-y-4 mb-6 sm:mb-10 w-full">
-              <Link href="/contact" className="inline-block text-white font-semibold px-4 sm:px-6 py-2 sm:py-3 rounded-md transition-colors shadow-lg border border-white/30 hover:border-white/50 text-base sm:text-lg">Contact / Check Availability</Link>
-            </div>
-            {/* Past Clients Logo Grid */}
-            <div className="bg-black p-4 sm:p-6 rounded-xl max-w-5xl mx-auto">
-              <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-4 sm:gap-0 items-center justify-center">
-                <Image src="/logos/hermes-1.svg" alt="Hermes Logo" width={160} height={80} className="h-20 w-auto object-contain mx-auto" />
-                <Image src="/logos/nike-11.svg" alt="Nike Logo" width={160} height={80} className="h-20 w-auto object-contain mx-auto" />
-                <Image src="/logos/nissan-6.svg" alt="Nissan Logo" width={160} height={80} className="h-20 w-auto object-contain mx-auto" />
-                <Image src="/logos/p-g-2.svg" alt="P&G Logo" width={160} height={80} className="h-20 w-auto object-contain mx-auto" />
-                <Image src="/logos/virgin-1.svg" alt="Virgin Logo" width={160} height={80} className="h-20 w-auto object-contain mx-auto" />
-                <Image src="/logos/hbo-max-logo-1.svg" alt="HBO Max Logo" width={160} height={80} className="h-20 w-auto object-contain mx-auto" />
-                <Image src="/logos/fox-news-channel-logo-1.svg" alt="Fox News Logo" width={160} height={80} className="h-20 w-auto object-contain mx-auto" />
-                <Image src="/logos/fedex-express-6.svg" alt="FedEx Logo" width={160} height={80} className="h-20 w-auto object-contain mx-auto" />
-                <Image src="/logos/chase.svg" alt="Chase Logo" width={160} height={80} className="h-20 w-auto object-contain mx-auto" />
-                <Image src="/logos/american-express-1.svg" alt="American Express Logo" width={160} height={80} className="h-20 w-auto object-contain mx-auto" />
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* About James Section */}
-        <section id="about" className="relative w-full min-h-[480px] bg-black py-20 flex items-center justify-center">
-          <Image
-            src="/images/image about.jpg"
-            alt="About James background"
-            fill
-            sizes="100vw"
-            className="object-contain sm:object-cover"
-            loading="lazy"
-            quality={75}
-          />
-          {/* Dark overlay */}
-          <div className="absolute inset-0 bg-black/70" />
+        <section id="about" className="relative isolate w-full overflow-hidden bg-black pt-[max(36%,6rem)]">
+          <div className="absolute inset-x-0 top-0 aspect-[3/2]">
+            <Image
+              src="/images/image about.jpg"
+              alt="About James background"
+              fill
+              sizes="100vw"
+              className="object-cover object-top"
+              loading="lazy"
+              quality={75}
+            />
+          </div>
           {/* Content */}
-          <div className="relative z-10 max-w-3xl mx-auto text-center text-white px-4 pt-80 pb-12 flex flex-col items-center">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">Not just a magician, an experience creator</h2>
-            <p className="text-xl md:text-2xl text-gray-200 mb-10">
+          <div className="relative z-10 max-w-3xl mx-auto text-center text-white px-4 pb-12 [paint-order:stroke_fill] flex flex-col items-center">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 [-webkit-text-stroke:3px_#101010]">Not just a magician, an experience creator</h2>
+            <p className="text-xl md:text-2xl text-gray-200 mb-10 [-webkit-text-stroke:2px_#101010]">
               With over a decade of experience performing for Fortune 500 companies and at prestigious events and worldwide, James Kenyon has established himself as the premier choice for corporate entertainment.<br /><br />
               Combining sophisticated sleight of hand, psychological illusions, and engaging storytelling, James creates unforgettable moments that align with your brand message and event objectives.
             </p>
@@ -436,13 +382,13 @@ export default function Home() {
         </section>
 
         {/* Contact Section (split screen) */}
-        <section id="contact" className="w-full relative py-28 px-4 min-h-[1100px] flex items-center justify-center">
-          <img src="/images/IMG_5400.JPG" alt="Contact" className="absolute inset-0 w-full h-full object-cover object-top z-0" />
+        <section id="contact" className="relative isolate w-full overflow-hidden bg-black px-4 pb-12 pt-[max(40%,6rem)] sm:pb-20">
+          <img src="/images/IMG_5400.JPG" alt="Contact" className="absolute inset-x-0 top-0 aspect-[3/2] w-full object-cover object-top" />
           <div className="relative z-20 w-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
             {/* Left: Prompt */}
-            <div className="flex flex-col items-center justify-center text-center md:text-left px-8 py-20">
-              <h2 className="text-4xl md:text-6xl font-bold text-white mb-6">Ready to amaze your guests?</h2>
-              <p className="text-2xl md:text-3xl text-gray-200 mb-10">Contact us today to check availability for your upcoming corporate event and discover how James can create an unforgettable experience.</p>
+            <div className="flex flex-col items-center justify-center text-center md:text-left px-8 py-8 [paint-order:stroke_fill]">
+              <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 [-webkit-text-stroke:3px_#101010]">Ready to amaze your guests?</h2>
+              <p className="text-2xl md:text-3xl text-gray-200 mb-10 [-webkit-text-stroke:2px_#101010]">Contact us today to check availability for your upcoming corporate event and discover how James can create an unforgettable experience.</p>
               <div className="flex items-center justify-center md:justify-start text-white text-2xl font-bold gap-4 bg-black/50 rounded-full px-8 py-4">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0-1.243 1.007-2.25 2.25-2.25h15a2.25 2.25 0 012.25 2.25v10.5a2.25 2.25 0 01-2.25 2.25h-15A2.25 2.25 0 012.25 17.25V6.75z" />
@@ -453,7 +399,7 @@ export default function Home() {
             </div>
             {/* Right: Contact Form */}
             <div className="backdrop-blur-sm rounded-2xl p-8 md:p-12 flex flex-col justify-center">
-              <form action="https://formspree.io/f/xvgagbja" method="POST" className="space-y-6 border border-white/10 rounded-2xl p-10 w-full max-w-lg mx-auto">
+              <BookingInquiryForm action="https://formspree.io/f/xvgagbja" className="space-y-6 border border-white/10 rounded-2xl p-10 w-full max-w-lg mx-auto">
                 <input type="hidden" name="_redirect" value="https://www.jameskenyonmagic.com/thank-you" />
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <input type="text" name="name" placeholder="Name *" required className="bg-zinc-900 text-white rounded-lg p-3 border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-blue-500" />
@@ -493,31 +439,8 @@ export default function Home() {
                 </div>
                 <textarea name="message" placeholder="Additional Details" rows={4} className="bg-zinc-900 text-white rounded-lg p-3 border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full"></textarea>
                 <button type="submit" className="w-full text-white font-semibold px-6 py-3 rounded-lg transition-colors shadow-lg border border-white/30 hover:border-white/50 text-lg">Check Availability</button>
-              </form>
+              </BookingInquiryForm>
             </div>
-          </div>
-        </section>
-
-        {/* Video Section */}
-        <section className="py-16 px-4">
-          <div className="max-w-6xl mx-auto">
-            <video
-              src="/videos/websitie - Made with Clipchamp.mp4"
-              autoPlay
-              loop
-              muted
-              playsInline
-              controls={false}
-              preload="auto"
-              className="w-full h-full rounded-lg shadow-lg"
-              style={{ 
-                objectFit: 'cover',
-                minHeight: '300px'
-              }}
-            >
-              <source src="/videos/websitie - Made with Clipchamp.mp4" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
           </div>
         </section>
 

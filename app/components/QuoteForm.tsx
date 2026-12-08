@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import ThankYouModal from './ThankYouModal';
+import { recordBookingLead } from '@/lib/google-ads';
 
 interface QuoteFormProps {
   city: string;
@@ -10,6 +11,7 @@ interface QuoteFormProps {
 
 export default function QuoteForm({ city }: QuoteFormProps) {
   const pathname = usePathname();
+  const submitting = useRef(false);
   const [isThankYouOpen, setIsThankYouOpen] = useState(false);
   const [sourcePage, setSourcePage] = useState('');
 
@@ -30,7 +32,8 @@ export default function QuoteForm({ city }: QuoteFormProps) {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const form = e.target as HTMLFormElement;
+    if (submitting.current) return;
+    const form = e.currentTarget;
     const data = new FormData(form);
 
     // Add city to form data
@@ -52,6 +55,7 @@ export default function QuoteForm({ city }: QuoteFormProps) {
       return;
     }
 
+    submitting.current = true;
     try {
       const response = await fetch('https://formspree.io/f/xvgagbja', {
         method: 'POST',
@@ -61,14 +65,17 @@ export default function QuoteForm({ city }: QuoteFormProps) {
         }
       });
 
-      if (response.ok) {
+      if (response.ok && response.headers.get('content-type')?.includes('application/json')) {
         setIsThankYouOpen(true);
+        recordBookingLead();
         form.reset();
       } else {
         alert('Something went wrong. Please try again.');
       }
     } catch {
       alert('Something went wrong. Please try again.');
+    } finally {
+      submitting.current = false;
     }
   };
 

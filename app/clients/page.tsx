@@ -1,3 +1,4 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
@@ -31,6 +32,7 @@ export default function ClientsPage() {
             <Link href="/trade-show" className="text-blue-400 hover:text-blue-300 underline">Explore trade show magic</Link>
           </div>
         </div>
+        <PerformanceVideo />
         <section className="mt-12 max-w-3xl">
           <h2 className="text-2xl font-bold mb-4">Read Public Client Reviews</h2>
           <p className="text-gray-300">See independently published feedback on <a href="https://www.weddingwire.com/biz/james-kenyon-magic/02b20e40501cae03.html" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 underline">WeddingWire reviews</a> and <a href="https://www.theknot.com/marketplace/james-kenyon-magic-austin-tx-2060188" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 underline">The Knot reviews</a>. For details about an event similar to yours, <Link href="/contact" className="text-blue-400 hover:text-blue-300 underline">request availability and a quote</Link>.</p>

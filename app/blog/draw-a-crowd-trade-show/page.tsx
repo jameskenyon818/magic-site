@@ -1,3 +1,4 @@
+import PerformanceVideo from '@/app/components/PerformanceVideo';
 export const metadata = {
   title: "How to Draw a Crowd to Your Trade Show Booth (Without Freebies) | James Kenyon Magic",
   description: "Three reliable ways to stop foot traffic, gather an audience, and turn interest into scheduled demos—no stress balls required.",
@@ -62,21 +63,15 @@ export default function DrawACrowdTradeShow() {
             </p>
 
             <div className="my-6 -mx-4 relative w-full">
-              <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-                <div 
-                  className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                  style={{
-                    backgroundImage: "url('/images/IMG_0006.PNG')",
-                    backgroundPosition: "center center",
-                  }}
+              <figure>
+                <div
+                  className="aspect-video bg-cover bg-center bg-no-repeat"
+                  style={{ backgroundImage: "url('/images/IMG_0006.PNG')", backgroundPosition: "center center" }}
                 />
-                <div className="absolute inset-0 bg-black/50" />
-                <div className="relative z-10 flex items-center justify-center h-full">
-                  <p className="text-white text-xl font-semibold text-center px-6">
-                    Giveaways attract collectors, not qualified prospects
-                  </p>
-                </div>
-              </div>
+                <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
+                  Giveaways attract collectors, not qualified prospects
+                </figcaption>
+              </figure>
             </div>
             
             <ul className="text-gray-300 space-y-2 mb-8">
@@ -135,21 +130,15 @@ export default function DrawACrowdTradeShow() {
             </p>
 
             <div className="my-6 -mx-4 relative w-full">
-              <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-                <div 
-                  className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                  style={{
-                    backgroundImage: "url('/images/IMG_5402.JPG')",
-                    backgroundPosition: "center center",
-                  }}
+              <figure>
+                <div
+                  className="aspect-video bg-cover bg-center bg-no-repeat"
+                  style={{ backgroundImage: "url('/images/IMG_5402.JPG')", backgroundPosition: "center center" }}
                 />
-                <div className="absolute inset-0 bg-black/50" />
-                <div className="relative z-10 flex items-center justify-center h-full">
-                  <p className="text-white text-xl font-semibold text-center px-6">
-                    Visual moments that create instant social media buzz
-                  </p>
-                </div>
-              </div>
+                <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
+                  Visual moments that create instant social media buzz
+                </figcaption>
+              </figure>
             </div>
 
             <div className="bg-zinc-900 rounded-xl p-6 mb-8 border border-zinc-700">
@@ -217,21 +206,15 @@ export default function DrawACrowdTradeShow() {
             </div>
 
             <div className="my-6 -mx-4 relative w-full">
-              <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
-                <div 
-                  className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                  style={{
-                    backgroundImage: "url('/images/IMG_5398.JPG')",
-                    backgroundPosition: "center center",
-                  }}
+              <figure>
+                <div
+                  className="aspect-video bg-cover bg-center bg-no-repeat"
+                  style={{ backgroundImage: "url('/images/IMG_5398.JPG')", backgroundPosition: "center center" }}
                 />
-                <div className="absolute inset-0 bg-black/50" />
-                <div className="relative z-10 flex items-center justify-center h-full">
-                  <p className="text-white text-xl font-semibold text-center px-6">
-                    Advanced strategies for crowd formation success
-                  </p>
-                </div>
-              </div>
+                <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
+                  Advanced strategies for crowd formation success
+                </figcaption>
+              </figure>
             </div>
 
             <h2 className="text-3xl font-bold text-white mb-6">Advanced Crowd Formation Techniques</h2>
@@ -336,6 +319,7 @@ export default function DrawACrowdTradeShow() {
             </div>
           </Prose>
         </article>
+        <PerformanceVideo />
       </main>
     </>
   );
