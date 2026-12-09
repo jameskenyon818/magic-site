@@ -39,7 +39,7 @@ export default function HeroSection({
           {ctaText}
         </Link>
       </div>
-      <div id="clients" className="relative z-10"><ClientLogoMarquee /></div>
+      <div id="clients-hero" className="relative z-10"><ClientLogoMarquee /></div>
     </section>
   );
 } 
