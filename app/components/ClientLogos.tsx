@@ -17,7 +17,7 @@ const logos = [
 
 export function ClientLogoMarquee() {
   return (
-    <div className="client-logo-marquee relative w-full overflow-hidden bg-white/85 py-1 backdrop-blur-sm sm:py-2">
+    <div className="client-logo-marquee relative w-full overflow-hidden bg-transparent py-1 sm:py-2">
       <style>{`
         @keyframes client-logo-scroll {
           from { transform: translateX(0); }
