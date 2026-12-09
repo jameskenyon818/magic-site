@@ -15,9 +15,9 @@ const logos = [
   { name: 'American Express', file: 'american-express-1.svg' },
 ];
 
-function ClientLogoMarquee() {
+export function ClientLogoMarquee() {
   return (
-    <div className="client-logo-marquee relative w-full overflow-hidden py-5 sm:py-7">
+    <div className="client-logo-marquee relative w-full overflow-hidden bg-white/85 py-1 backdrop-blur-sm sm:py-2">
       <style>{`
         @keyframes client-logo-scroll {
           from { transform: translateX(0); }
@@ -40,14 +40,14 @@ function ClientLogoMarquee() {
             aria-hidden={copy === 1 ? true : undefined}
             className={`flex shrink-0 items-center ${copy === 0 ? 'client-logo-original' : 'client-logo-copy'}`}
           >
-            {logos.map(({ name, file }) => (
+            {logos.map(({ name, file, darkOnLight }) => (
               <li key={file} className="flex h-20 w-40 shrink-0 items-center justify-center px-5 sm:h-24 sm:w-56 sm:px-8">
                 <Image
                   src={`/logos/${file}`}
                   alt={copy === 0 ? name : ''}
                   width={208}
                   height={96}
-                  className="h-12 w-full object-contain brightness-0 invert sm:h-16"
+                  className={`h-12 w-full object-contain sm:h-16${darkOnLight ? " brightness-0" : ""}`}
                 />
               </li>
             ))}
