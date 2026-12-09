@@ -24,6 +24,7 @@ export function ClientLogoMarquee() {
           to { transform: translateX(-50%); }
         }
         .client-logo-track { animation: client-logo-scroll 38s linear infinite; }
+        body:has(#clients-hero) #clients .client-logo-marquee { display: none; }
         .client-logo-marquee:hover .client-logo-track,
         .client-logo-marquee:focus-within .client-logo-track { animation-play-state: paused; }
         @media (prefers-reduced-motion: reduce) {
