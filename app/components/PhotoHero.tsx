@@ -28,7 +28,7 @@ export default function PhotoHero({ src, alt, labelledBy, fullHeight = false, ch
       <div className="relative mx-auto w-full max-w-6xl space-y-3 [paint-order:stroke_fill] sm:space-y-4">
         {children}
       </div>
-      <div id="clients" className="relative z-10 -mx-4 mt-5 sm:mt-7 sm:-mx-8">
+      <div id="clients-hero" className="relative z-10 -mx-4 mt-5 sm:mt-7 sm:-mx-8">
         <ClientLogoMarquee />
       </div>
     </section>
