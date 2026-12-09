@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { ClientLogoMarquee } from './ClientLogos';
 import Link from 'next/link';
 
 interface HeroSectionProps {
@@ -17,7 +18,7 @@ export default function HeroSection({
   ctaLink,
 }: HeroSectionProps) {
   return (
-    <section className="relative h-screen">
+    <section className="relative flex min-h-screen flex-col overflow-hidden">
       <div className="absolute inset-0 z-0">
         <Image
           src={backgroundImage}
@@ -28,7 +29,7 @@ export default function HeroSection({
         />
         <div className="absolute inset-0 bg-black/50" />
       </div>
-      <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-4">
         <h1 className="text-4xl md:text-6xl font-bold mb-4 text-white">{title}</h1>
         <p className="text-xl md:text-2xl text-gray-300 mb-8">{subtitle}</p>
         <Link
@@ -38,6 +39,7 @@ export default function HeroSection({
           {ctaText}
         </Link>
       </div>
+      <div id="clients-hero" className="relative z-10"><ClientLogoMarquee /></div>
     </section>
   );
 } 

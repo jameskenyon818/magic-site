@@ -15,27 +15,48 @@ const logos = [
   { name: 'American Express', file: 'american-express-1.svg' },
 ];
 
-function ClientLogoGrid() {
+export function ClientLogoMarquee() {
   return (
-    <ul
-      aria-label="Client logos"
-      className="mx-auto flex w-full max-w-[96rem] flex-wrap justify-center gap-3 rounded-2xl border border-stone-200 bg-[#f4f0e8] p-3 sm:gap-3.5 sm:p-6"
-    >
-      {logos.map(({ name, file, darkOnLight }) => (
-        <li
-          key={file}
-          className="flex min-w-0 basis-[calc(50%_-_0.375rem)] items-center justify-center rounded-xl bg-white px-4 py-4 sm:basis-[calc((100%_-_1.75rem)/3)] lg:basis-[calc((100%_-_2.625rem)/4)] lg:min-h-[128px] lg:px-6"
-        >
-          <Image
-            src={`/logos/${file}`}
-            alt={name}
-            width={208}
-            height={96}
-            className={`h-16 w-full max-w-52 object-contain sm:h-20 lg:min-h-[96px]${darkOnLight ? ' brightness-0' : ''}`}
-          />
-        </li>
-      ))}
-    </ul>
+    <div className="client-logo-marquee relative w-full overflow-hidden bg-transparent py-1 sm:py-2">
+      <style>{`
+        @keyframes client-logo-scroll {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+        .client-logo-track { animation: client-logo-scroll 38s linear infinite; }
+        body:has(#clients-hero) #clients .client-logo-marquee { display: none; }
+        .client-logo-marquee:hover .client-logo-track,
+        .client-logo-marquee:focus-within .client-logo-track { animation-play-state: paused; }
+        @media (prefers-reduced-motion: reduce) {
+          .client-logo-track { animation: none; width: 100%; }
+          .client-logo-copy { display: none !important; }
+          .client-logo-original { flex-wrap: wrap; justify-content: center; width: 100%; }
+        }
+      `}</style>
+      <div className="client-logo-track flex w-max">
+        {[0, 1].map((copy) => (
+          <ul
+            key={copy}
+            aria-label={copy === 0 ? 'Client logos' : undefined}
+            aria-hidden={copy === 1 ? true : undefined}
+            className={`flex shrink-0 items-center ${copy === 0 ? 'client-logo-original' : 'client-logo-copy'}`}
+          >
+            {logos.map(({ name, file, darkOnLight }) => (
+              <li key={file} className="flex h-20 w-40 shrink-0 items-center justify-center px-5 sm:h-24 sm:w-56 sm:px-8">
+                <Image
+                  src={`/logos/${file}`}
+                  alt={copy === 0 ? name : ''}
+                  width={208}
+                  height={96}
+                  className={`h-12 w-full object-contain sm:h-16${darkOnLight ? " brightness-0" : ""}`}
+                  style={{ filter: `${darkOnLight ? "brightness(0) " : ""}drop-shadow(0 0 1px rgba(255,255,255,0.95)) drop-shadow(0 0 2px rgba(255,255,255,0.7)) drop-shadow(0 1px 2px rgba(0,0,0,0.65))` }}
+                />
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -50,7 +71,7 @@ export function ClientLogoSection({ showBookingLink = false }: { showBookingLink
           James has performed for some of the world&apos;s most recognizable brands and at exclusive corporate events.
         </p>
       )}
-      <ClientLogoGrid />
+      <ClientLogoMarquee />
       {showBookingLink && (
         <Link href="/contact" className="mt-6 inline-block rounded-md border border-white/30 px-6 py-3 font-semibold text-white transition-colors hover:border-white/50">
           Contact / Check Availability
