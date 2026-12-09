@@ -49,6 +49,7 @@ export function ClientLogoMarquee() {
                   width={208}
                   height={96}
                   className={`h-12 w-full object-contain sm:h-16${darkOnLight ? " brightness-0" : ""}`}
+                  style={{ filter: `${darkOnLight ? "brightness(0) " : ""}drop-shadow(0 0 1px rgba(255,255,255,0.95)) drop-shadow(0 0 2px rgba(255,255,255,0.7)) drop-shadow(0 1px 2px rgba(0,0,0,0.65))` }}
                 />
               </li>
             ))}
