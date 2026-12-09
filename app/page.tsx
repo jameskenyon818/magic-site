@@ -34,7 +34,7 @@ export default function Home() {
             Austin-Based Magician for Corporate Events & Trade Shows
           </h1>
           <p className="mx-auto max-w-3xl text-sm leading-relaxed text-white [-webkit-text-stroke:2px_#101010] sm:text-base lg:text-lg">
-            Based in Austin, Texas, James Kenyon performs close-up magic, stage shows and corporate entertainment for local events and private parties. Available nationwide for <Link href="/corporate-magician" className="underline hover:text-white">corporate events</Link> and <Link href="/trade-show" className="underline hover:text-white">trade shows</Link>. Explore his <Link href="/cities/austin-magician" className="underline hover:text-white">Austin magic services</Link>.
+            Based in Austin, Texas, James Kenyon performs close-up magic, stage shows and corporate entertainment for local events and private parties. Available nationwide for corporate events and trade shows. Explore his Austin magic services.
           </p>
           <div>
             <Link
