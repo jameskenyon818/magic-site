@@ -41,7 +41,7 @@ const Navigation: FC = () => {
   const homePath = citySlug ? `/cities/${citySlug}-magician` : '/';
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-transparent py-3 text-white [text-shadow:0_1px_3px_rgba(0,0,0,.8)]">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-transparent py-3 text-white">
       <div className="container mx-auto flex items-center justify-between gap-4 px-4">
         <Link 
           href={homePath} 
@@ -59,7 +59,7 @@ const Navigation: FC = () => {
           <Link href="/blog" className={desktopItemClassName}>Blog</Link>
           <Link href="/#testimonials" onClick={event => navigateToSection(event, 'testimonials')} className={desktopItemClassName}>Testimonials</Link>
           <Link href="/#clients-hero" onClick={event => navigateToSection(event, 'clients')} className={desktopItemClassName}>Clients</Link>
-          <ContactJames label="Contact James" className={`${desktopItemClassName} rounded-full px-4 py-2 [text-shadow:none]`} />
+          <ContactJames label="Contact James" className={`${desktopItemClassName} rounded-full px-4 py-2`} />
         </div>
 
         {/* Mobile Menu Button */}
