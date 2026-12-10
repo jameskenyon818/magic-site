@@ -3,51 +3,35 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { ContactJames } from './BookingInquiry';
-import type { FC } from 'react';
+import type { FC, MouseEvent } from 'react';
 import { usePathname } from 'next/navigation';
 
 const desktopItemClassName = 'inline-flex items-center justify-center whitespace-nowrap font-semibold text-white transition hover:text-neutral-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white';
+
+const mobileItemClassName = 'py-2 text-left text-white transition hover:text-gray-300';
 
 const Navigation: FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
   const pathname = usePathname();
 
-  const scrollToSection = (sectionId: string) => {
-    // Close mobile menu first
+  function navigateToSection(event: MouseEvent<HTMLAnchorElement>, section: 'testimonials' | 'clients') {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     setIsMenuOpen(false);
-    
-    // Wait a moment for menu to close, then scroll
-    setTimeout(() => {
-      const element = document.getElementById(sectionId);
-      if (element) {
-        // Scroll to the element with offset for fixed header
-        const headerHeight = 80; // Approximate header height
-        const elementPosition = element.offsetTop - headerHeight;
-        window.scrollTo({
-          top: elementPosition,
-          behavior: 'smooth'
-        });
-      } else {
-        // If section doesn't exist on current page, navigate to main page with hash
-        if (pathname !== '/') {
-          window.location.href = `/#${sectionId}`;
-        } else {
-          // If on main page but section still not found, try again after a short delay
-          setTimeout(() => {
-            const retryElement = document.getElementById(sectionId);
-            if (retryElement) {
-              const headerHeight = 80;
-              const elementPosition = retryElement.offsetTop - headerHeight;
-              window.scrollTo({
-                top: elementPosition,
-                behavior: 'smooth'
-              });
-            }
-          }, 100);
-        }
-      }
-    }, 100);
-  };
+
+    const target = section === 'clients'
+      ? document.getElementById('clients-hero') ?? document.querySelector('#clients .client-logo-marquee')
+      : document.getElementById('testimonials');
+
+    if (!target) return;
+    event.preventDefault();
+
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+    if (section === 'clients') {
+      target.scrollIntoView({ behavior, block: 'center' });
+    } else {
+      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 80, behavior });
+    }
+  }
 
   const citySlug = pathname?.match(/^\/cities\/([^/]+)-magician(?:\/|$)/)?.[1];
   const cityName = citySlug
@@ -72,8 +56,8 @@ const Navigation: FC = () => {
           <Link href="/" className={desktopItemClassName}>Home</Link>
           <Link href="/about" className={desktopItemClassName}>About</Link>
           <Link href="/blog" className={desktopItemClassName}>Blog</Link>
-          <button type="button" onClick={() => scrollToSection('testimonials')} className={desktopItemClassName}>Testimonials</button>
-          <button type="button" onClick={() => scrollToSection('clients')} className={desktopItemClassName}>Clients</button>
+          <Link href="/#testimonials" onClick={event => navigateToSection(event, 'testimonials')} className={desktopItemClassName}>Testimonials</Link>
+          <Link href="/#clients-hero" onClick={event => navigateToSection(event, 'clients')} className={desktopItemClassName}>Clients</Link>
           <ContactJames label="Contact James" className={`${desktopItemClassName} rounded-full px-4 py-2 [text-shadow:none]`} />
         </div>
 
@@ -114,37 +98,27 @@ const Navigation: FC = () => {
           <div className="container mx-auto px-4 py-6 flex flex-col space-y-3">
             <Link
               href="/"
-              className="hover:text-gray-300 transition py-2"
+              className={mobileItemClassName}
               onClick={() => setIsMenuOpen(false)}
             >
               Home
             </Link>
             <Link
               href="/about"
-              className="hover:text-gray-300 transition py-2"
+              className={mobileItemClassName}
               onClick={() => setIsMenuOpen(false)}
             >
               About
             </Link>
             <Link
               href="/blog"
-              className="hover:text-gray-300 transition py-2"
+              className={mobileItemClassName}
               onClick={() => setIsMenuOpen(false)}
             >
               Blog
             </Link>
-            <button
-              onClick={() => scrollToSection('testimonials')}
-              className="hover:text-gray-300 transition py-2 text-left"
-            >
-              Testimonials
-            </button>
-            <button
-              onClick={() => scrollToSection('clients')}
-              className="hover:text-gray-300 transition py-2 text-left"
-            >
-              Clients
-            </button>
+            <Link href="/#testimonials" onClick={event => navigateToSection(event, 'testimonials')} className={mobileItemClassName}>Testimonials</Link>
+            <Link href="/#clients-hero" onClick={event => navigateToSection(event, 'clients')} className={mobileItemClassName}>Clients</Link>
             <ContactJames label="Contact James" onClick={() => setIsMenuOpen(false)} className="rounded-lg px-4 py-2 text-left font-semibold" />
           </div>
         </div>

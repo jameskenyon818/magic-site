@@ -32,7 +32,7 @@ export default function PhotoHero({ src, alt, labelledBy, fullHeight = false, sh
         )}
         {children}
       </div>
-      <div id="clients-hero" className="relative z-10 -mx-4 mt-5 sm:mt-7 sm:-mx-8">
+      <div id="clients-hero" className="scroll-mt-[calc(50svh-2rem)] relative z-10 -mx-4 mt-5 sm:mt-7 sm:-mx-8">
         <ClientLogoMarquee />
       </div>
     </section>
