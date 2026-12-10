@@ -56,7 +56,7 @@ const Navigation: FC = () => {
   const homePath = citySlug ? `/cities/${citySlug}-magician` : '/';
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-transparent py-3 text-white backdrop-blur-[2px] [text-shadow:0_1px_3px_rgba(0,0,0,.8)]">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-transparent py-3 text-white [text-shadow:0_1px_3px_rgba(0,0,0,.8)]">
       <div className="container mx-auto flex items-center justify-between gap-4 px-4">
         <Link 
           href={homePath} 
