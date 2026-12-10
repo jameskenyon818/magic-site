@@ -94,7 +94,7 @@ export default function BottomContactSection() {
     if (!isLastStep) {
       event.preventDefault();
       const field = form.elements.namedItem(questions[step]?.name);
-      if (field && 'reportValidity' in field && field.reportValidity()) {
+      if (field && typeof (field as HTMLInputElement).reportValidity === 'function' && (field as HTMLInputElement).reportValidity()) {
         setStep(step + 1);
       }
       return;
@@ -102,7 +102,7 @@ export default function BottomContactSection() {
 
     const invalidStep = questions.findIndex(({ name }) => {
       const field = form.elements.namedItem(name);
-      return field && 'checkValidity' in field && !field.checkValidity();
+      return field && typeof (field as HTMLInputElement).checkValidity === 'function' && !(field as HTMLInputElement).checkValidity();
     });
     if (invalidStep >= 0) {
       event.preventDefault();
