@@ -27,7 +27,8 @@ const Navigation: FC = () => {
 
     const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
     if (section === 'clients') {
-      target.scrollIntoView({ behavior, block: 'center' });
+      const bounds = target.getBoundingClientRect();
+      window.scrollTo({ top: window.scrollY + bounds.top + (bounds.height - window.innerHeight) / 2, behavior });
     } else {
       window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 80, behavior });
     }
