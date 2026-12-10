@@ -102,6 +102,9 @@ export function OpenInquiryOnArrival() {
 
 export default function BookingInquiryProvider({ children }: { children: ReactNode }) {
   const [step, setStep] = useState(0);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionError, setSubmissionError] = useState('');
+  const submissionInFlight = useRef(false);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [dates, setDates] = useState<string[]>([]);
   const [source, setSource] = useState({ city: '', page: '', landing: '', referrer: '' });
@@ -142,11 +145,48 @@ export default function BookingInquiryProvider({ children }: { children: ReactNo
     setAnswers(previous => ({ ...previous, [name]: value }));
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (submissionInFlight.current) return;
+
     if (!isLastStep) {
-      event.preventDefault();
       setStep(step + 1);
+      return;
     }
+
+    const form = event.currentTarget;
+    submissionInFlight.current = true;
+    setIsSubmitting(true);
+    setSubmissionError('');
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      if (!response.ok) throw new Error('Formspree rejected the inquiry');
+    } catch {
+      submissionInFlight.current = false;
+      setIsSubmitting(false);
+      setSubmissionError('Your inquiry couldn’t be sent. Please try again or call 737-235-4182.');
+      return;
+    }
+
+    let navigated = false;
+    function finish() {
+      if (navigated) return;
+      navigated = true;
+      window.location.assign('/thank-you');
+    }
+
+    window.setTimeout(finish, 1200);
+    const tagWindow = window as Window & { dataLayer?: Array<Record<string, unknown>> };
+    (tagWindow.dataLayer ??= []).push({
+      event: 'inquiry_submitted',
+      eventCallback: finish,
+      eventTimeout: 1000,
+    });
   }
 
   return (
@@ -158,8 +198,6 @@ export default function BookingInquiryProvider({ children }: { children: ReactNo
         className="fixed inset-0 z-50 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-black p-0 text-white backdrop:bg-black"
       >
         <form action="https://formspree.io/f/xvgagbja" method="POST" onSubmit={handleSubmit} className="relative z-10 flex min-h-dvh flex-col">
-          <input type="hidden" name="_redirect" value="https://www.jameskenyonmagic.com/thank-you" />
-          <input type="hidden" name="_next" value="https://www.jameskenyonmagic.com/thank-you" />
           {source.city && <input type="hidden" name="city" value={source.city} />}
           <input type="hidden" name="Source Page" value={source.page} />
           <input type="hidden" name="Landing Page" value={source.landing} />
@@ -226,10 +264,11 @@ export default function BookingInquiryProvider({ children }: { children: ReactNo
               <textarea aria-labelledby="inquiry-question" className={fieldClass} name="additionalDetails" rows={4} value={answers.additionalDetails ?? ''} onChange={event => answer('additionalDetails', event.target.value)} placeholder="Tell me a little about what you have in mind (optional)" />
             )}
           </motion.div>
+          {submissionError && <p role="alert" className="mx-auto mb-4 w-full max-w-4xl px-5 text-white sm:px-10">{submissionError}</p>}
           <footer className="mx-auto flex w-full max-w-4xl items-center justify-between gap-4 px-5 pb-6 sm:px-10 sm:pb-10">
-            <button type="button" className={outlineClass} onClick={() => step === 0 ? dialog.current?.close() : setStep(step - 1)}>Back</button>
-            <button type="submit" className={outlineClass + ' px-6 py-3'}>
-              {isLastStep ? 'Send inquiry' : current.choices ? (answers[current.name] ? 'Continue' : 'Skip') : 'Continue'}
+            <button type="button" disabled={isSubmitting} className={outlineClass} onClick={() => step === 0 ? dialog.current?.close() : setStep(step - 1)}>Back</button>
+            <button type="submit" disabled={isSubmitting} className={outlineClass + ' px-6 py-3'}>
+              {isSubmitting ? 'Sending…' : isLastStep ? 'Send inquiry' : current.choices ? (answers[current.name] ? 'Continue' : 'Skip') : 'Continue'}
             </button>
           </footer>
         </form>
