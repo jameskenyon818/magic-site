@@ -49,7 +49,7 @@ function EventCalendar({ dates, onChange }: { dates: string[]; onChange: (dates:
       </button>
       <div className="rounded-2xl border border-white/20 bg-black/65 p-3 sm:p-5">
         <div className="mb-3 flex items-center justify-between">
-          <button type="button" aria-label="Previous month" className={outlineClass} disabled={dateKey(new Date(year, monthNumber + 1, 0)) <= today} onClick={() => setMonth(new Date(year, monthNumber - 1, 1))}>‹</button>
+          <button type="button" aria-label="Previous month" className={outlineClass} disabled={dateKey(first).slice(0, 7) <= today.slice(0, 7)} onClick={() => setMonth(new Date(year, monthNumber - 1, 1))}>‹</button>
           <p aria-live="polite" className="font-semibold">{monthFormatter.format(first)}</p>
           <button type="button" aria-label="Next month" className={outlineClass} onClick={() => setMonth(new Date(year, monthNumber + 1, 1))}>›</button>
         </div>
