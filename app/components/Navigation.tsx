@@ -74,7 +74,7 @@ const Navigation: FC = () => {
           <Link href="/blog" className={desktopItemClassName}>Blog</Link>
           <button type="button" onClick={() => scrollToSection('testimonials')} className={desktopItemClassName}>Testimonials</button>
           <button type="button" onClick={() => scrollToSection('clients')} className={desktopItemClassName}>Clients</button>
-          <ContactJames className={desktopItemClassName} />
+          <ContactJames label="Contact James" className={desktopItemClassName} />
         </div>
 
         {/* Mobile Menu Button */}
@@ -145,7 +145,7 @@ const Navigation: FC = () => {
             >
               Clients
             </button>
-            <ContactJames onClick={() => setIsMenuOpen(false)} className="hover:text-gray-300 transition py-2 text-left" />
+            <ContactJames label="Contact James" onClick={() => setIsMenuOpen(false)} className="hover:text-gray-300 transition py-2 text-left" />
           </div>
         </div>
     </nav>

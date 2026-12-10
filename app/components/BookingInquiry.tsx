@@ -5,8 +5,8 @@ import { motion } from 'framer-motion';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 
 const steps = [
-  { title: 'What are you celebrating?', name: 'eventType', choices: ['Corporate Function', 'Trade Show', 'Company Party', 'Private Party', 'Gala', 'Private Dinner', 'Holiday Event', 'Awards Ceremony', 'Team-Building Event', 'VIP Client Event', 'Conference Afterparty', 'Charity Event', 'Other'] },
-  { title: 'How many guests are you expecting?', name: 'guestCount', choices: ['1–25', '26–50', '51–100', '100+', 'Not sure yet'] },
+  { title: 'What type of event are you planning?', name: 'eventType', choices: ['Corporate Function', 'Trade Show', 'Company Party', 'Private Party', 'Gala', 'Private Dinner', 'Holiday Event', 'Awards Ceremony', 'Team-Building Event', 'VIP Client Event', 'Conference Afterparty', 'Charity Event', 'Other'] },
+  { title: 'How many guests are you expecting?', name: 'guestCount', choices: ['Under 100', '100 to 500', '500 to 1,000', '1,000+'] },
   { title: 'When is your event?', name: 'eventDate' },
   { title: 'What time should the magic start?', name: 'eventTime', choices: ['Morning', 'Afternoon', 'Evening', 'Not sure yet'] },
   { title: 'Where is the event?', name: 'eventLocation' },
@@ -83,14 +83,14 @@ function EventCalendar({ dates, onChange }: { dates: string[]; onChange: (dates:
 
 const InquiryContext = createContext<(city?: string) => void>(() => {});
 
-export function ContactJames({ className, city, onClick }: { className?: string; city?: string; onClick?: () => void }) {
+export function ContactJames({ className, city, onClick, label = 'Start my inquiry' }: { className?: string; city?: string; onClick?: () => void; label?: string }) {
   const openInquiry = useContext(InquiryContext);
   return (
     <button type="button" className={className ?? primaryClass} onClick={() => {
       onClick?.();
       openInquiry(city);
     }}>
-      Contact James
+      {label}
     </button>
   );
 }
