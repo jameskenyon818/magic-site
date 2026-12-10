@@ -2,6 +2,7 @@ import PerformanceVideo from '@/app/components/PerformanceVideo';
 import type { Metadata } from 'next';
 import Navigation from '@/app/components/Navigation';
 import BottomContactSection from '@/app/components/BottomContactSection';
+import { OpenInquiryOnArrival } from '@/app/components/BookingInquiry';
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://www.jameskenyonmagic.com/contact' },
@@ -14,6 +15,7 @@ export default function ContactPage() {
     <main className="min-h-screen bg-black pt-16 text-white">
       <Navigation />
       <h1 className="sr-only">Contact James Kenyon</h1>
+      <OpenInquiryOnArrival />
       <BottomContactSection />
       <PerformanceVideo />
     </main>

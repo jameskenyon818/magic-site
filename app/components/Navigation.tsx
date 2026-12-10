@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { ContactJames } from './BookingInquiry';
 import type { FC } from 'react';
 import { usePathname } from 'next/navigation';
 
@@ -73,7 +74,7 @@ const Navigation: FC = () => {
           <Link href="/blog" className={desktopItemClassName}>Blog</Link>
           <button type="button" onClick={() => scrollToSection('testimonials')} className={desktopItemClassName}>Testimonials</button>
           <button type="button" onClick={() => scrollToSection('clients')} className={desktopItemClassName}>Clients</button>
-          <Link href="/contact" className={desktopItemClassName}>Contact</Link>
+          <ContactJames className={desktopItemClassName} />
         </div>
 
         {/* Mobile Menu Button */}
@@ -144,12 +145,7 @@ const Navigation: FC = () => {
             >
               Clients
             </button>
-            <Link
-              href="/contact"
-              className="hover:text-gray-300 transition py-2 text-left block"
-            >
-              Contact
-            </Link>
+            <ContactJames onClick={() => setIsMenuOpen(false)} className="hover:text-gray-300 transition py-2 text-left" />
           </div>
         </div>
     </nav>

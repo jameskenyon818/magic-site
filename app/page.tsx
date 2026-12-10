@@ -1,7 +1,7 @@
 import PhotoHero from '@/app/components/PhotoHero';
 import PerformanceVideo from '@/app/components/PerformanceVideo';
 import Link from 'next/link';
-import QuoteForm from './components/QuoteForm';
+import { ContactJames } from './components/BookingInquiry';
 import Image from 'next/image';
 import Navigation from './components/Navigation';
 import { Metadata } from 'next';
@@ -37,16 +37,9 @@ export default function Home() {
             Based in Austin, Texas, James Kenyon performs close-up magic, stage shows and corporate entertainment for local events and private parties. Available nationwide for corporate events and trade shows. Explore his Austin magic services.
           </p>
           <div>
-            <Link
-              href="/contact"
-              className="inline-block rounded-lg border border-white/50 bg-black/30 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-black/60 sm:px-8 sm:text-base"
-            >
-              Check Availability
-            </Link>
+            <ContactJames city="National" className="inline-block rounded-lg border border-white/50 bg-black/30 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-black/60 sm:px-8 sm:text-base" />
           </div>
         </PhotoHero>
-
-        <QuoteForm city="National" />
 
         <PerformanceVideo mode="featured" showBookingLink />
 
@@ -165,7 +158,7 @@ export default function Home() {
         {/* Seamless Booking Experience Section */}
         <section className="w-full bg-black py-12 sm:py-20 px-4">
           <div className="max-w-5xl mx-auto text-center">
-            <Link href="/contact" className="inline-block text-white font-semibold px-4 sm:px-6 py-2 sm:py-3 rounded-md transition-colors shadow-lg border border-white/30 hover:border-white/50 text-base sm:text-lg mb-6 sm:mb-8">Check Availability</Link>
+            <ContactJames city="National" className="inline-block text-white font-semibold px-4 sm:px-6 py-2 sm:py-3 rounded-md transition-colors shadow-lg border border-white/30 hover:border-white/50 text-base sm:text-lg mb-6 sm:mb-8" />
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-3 sm:mb-4">A seamless booking experience</h2>
             <p className="text-base sm:text-lg md:text-xl text-gray-300 mb-8 sm:mb-16 max-w-2xl mx-auto">From initial inquiry to post-event follow-up, we ensure a professional and straightforward process. Whether you're planning a corporate event in <Link href="/cities/austin-magician" className="text-blue-400 hover:text-blue-300 underline">Austin</Link> or need a <Link href="/trade-show" className="text-blue-400 hover:text-blue-300 underline">trade show magician</Link> for your next exhibition, we make booking simple.</p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
@@ -342,7 +335,7 @@ export default function Home() {
         {/* FAQ Section */}
         <section className="w-full bg-black py-20 px-4">
           <div className="max-w-3xl mx-auto text-center">
-                              <Link href="/contact" className="inline-block text-white font-semibold px-6 py-3 rounded-md transition-colors shadow-lg border border-white/30 hover:border-white/50 text-lg mb-8">Contact / Check Availability</Link>
+                              <ContactJames city="National" className="inline-block text-white font-semibold px-6 py-3 rounded-md transition-colors shadow-lg border border-white/30 hover:border-white/50 text-lg mb-8" />
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Common questions about booking</h2>
             <p className="text-lg md:text-xl text-gray-300 mb-12">Find answers to frequently asked questions about James's performances and booking process.</p>
             <div className="space-y-6">
@@ -396,49 +389,8 @@ export default function Home() {
                 737-235-4182
               </div>
             </div>
-            {/* Right: Contact Form */}
-            <div className="backdrop-blur-sm rounded-2xl p-8 md:p-12 flex flex-col justify-center">
-              <form action="https://formspree.io/f/xvgagbja" method="POST" className="space-y-6 border border-white/10 rounded-2xl p-10 w-full max-w-lg mx-auto">
-                <input type="hidden" name="_redirect" value="https://www.jameskenyonmagic.com/thank-you" />
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <input type="text" name="name" placeholder="Name *" required className="bg-zinc-900 text-white rounded-lg p-3 border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                  <input type="text" name="company" placeholder="Company" className="bg-zinc-900 text-white rounded-lg p-3 border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                  <input type="email" name="email" placeholder="Email *" required className="bg-zinc-900 text-white rounded-lg p-3 border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                  <input type="tel" name="phone" placeholder="Phone *" required className="bg-zinc-900 text-white rounded-lg p-3 border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                  <input type="date" name="eventDate" placeholder="Event Date" required className="bg-zinc-900 text-white rounded-lg p-3 border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                  <select name="eventType" required className="bg-zinc-900 text-white rounded-lg p-3 border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <option value="">Event Type</option>
-                    <option>Trade Show</option>
-                    <option>Corporate Function</option>
-                    <option>Gala</option>
-                    <option>Product Launch</option>
-                    <option>Conference</option>
-                    <option>Holiday Party</option>
-                    <option>VIP Dinner</option>
-                    <option>Fundraiser</option>
-                    <option>Employee Appreciation</option>
-                    <option>Private Party</option>
-                  </select>
-                  <select name="budget" required className="bg-zinc-900 text-white rounded-lg p-3 border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <option value="">Budget Range</option>
-                    <option>$1,000–$2,500</option>
-                    <option>$2,500–$5,000</option>
-                    <option>$5,000–$7,500</option>
-                    <option>$7,500+</option>
-                  </select>
-                  <select name="guests" className="bg-zinc-900 text-white rounded-lg p-3 border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <option value="">Number of Guests</option>
-                    <option>1-25</option>
-                    <option>26-50</option>
-                    <option>51-100</option>
-                    <option>101-250</option>
-                    <option>251-500</option>
-                    <option>500+</option>
-                  </select>
-                </div>
-                <textarea name="message" placeholder="Additional Details" rows={4} className="bg-zinc-900 text-white rounded-lg p-3 border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full"></textarea>
-                <button type="submit" className="w-full text-white font-semibold px-6 py-3 rounded-lg transition-colors shadow-lg border border-white/30 hover:border-white/50 text-lg">Check Availability</button>
-              </form>
+            <div className="flex items-center justify-center">
+              <ContactJames city="National" />
             </div>
           </div>
         </section>

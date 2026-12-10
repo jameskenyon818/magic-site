@@ -4,6 +4,7 @@ import "./globals.css";
 import Script from "next/script";
 import SchemaMarkup from './components/SchemaMarkup';
 import Navbar from './components/Navigation';
+import BookingInquiryProvider from './components/BookingInquiry';
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -237,9 +238,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             style={{ display: "none", visibility: "hidden" }}
           />
         </noscript>
-        <Navbar />
-        <SchemaMarkup />
-        <main>{children}</main>
+        <BookingInquiryProvider>
+          <Navbar />
+          <SchemaMarkup />
+          <main>{children}</main>
+        </BookingInquiryProvider>
       </body>
     </html>
   );
