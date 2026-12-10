@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { ContactJames } from './BookingInquiry';
 import Image from 'next/image';
 
 const logos = [
@@ -73,9 +73,7 @@ export function ClientLogoSection({ showBookingLink = false }: { showBookingLink
       )}
       <ClientLogoMarquee />
       {showBookingLink && (
-        <Link href="/contact" className="mt-6 inline-block rounded-md border border-white/30 px-6 py-3 font-semibold text-white transition-colors hover:border-white/50">
-          Contact / Check Availability
-        </Link>
+        <ContactJames className="mt-6 inline-block rounded-md border border-white/30 px-6 py-3 font-semibold text-white transition-colors hover:border-white/50" />
       )}
     </section>
   );

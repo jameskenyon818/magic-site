@@ -1,5 +1,6 @@
 import Navigation from './Navigation';
 import Link from 'next/link';
+import { ContactJames } from './BookingInquiry';
 import PhotoHero from './PhotoHero';
 import type { FC } from 'react';
 
@@ -46,9 +47,7 @@ const CityHero: FC<CityHeroProps> = ({ cityName, heroImage }) => {
           {texts[cityName] || defaultText}
         </p>
         <div>
-          <Link href="/contact" className="inline-block rounded-lg border border-white/50 bg-black/30 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-black/60 sm:px-8 sm:text-base">
-            Check Availability
-          </Link>
+          <ContactJames className="inline-block rounded-lg border border-white/50 bg-black/30 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-black/60 sm:px-8 sm:text-base" />
         </div>
         {/* Stats */}
         <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-white [-webkit-text-stroke:2px_#101010] sm:gap-x-6">

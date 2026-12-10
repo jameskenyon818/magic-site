@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ContactJames } from './BookingInquiry';
 
 const cities = [
   { name: 'Austin', path: '/cities/austin-magician' },
@@ -25,7 +26,7 @@ export default function Footer() {
         <Link href="/" className="text-gray-300 hover:text-white transition-colors mx-2">Home</Link>
         <Link href="/about" className="text-gray-300 hover:text-white transition-colors mx-2">About</Link>
         <Link href="/blog" className="text-gray-300 hover:text-white transition-colors mx-2">Blog</Link>
-        <Link href="/contact" className="text-gray-300 hover:text-white transition-colors mx-2">Contact</Link>
+        <ContactJames className="text-gray-300 hover:text-white transition-colors mx-2" />
       </div>
       
       <p className="mb-2">
