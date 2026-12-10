@@ -160,7 +160,7 @@ export default function BookingInquiryProvider({ children }: { children: ReactNo
       >
         <div aria-hidden="true" className="pointer-events-none fixed inset-0">
           <Image src="/images/IMG_5400.JPG" alt="" fill className="object-cover object-center opacity-30" sizes="100vw" />
-          <div className="absolute inset-0 bg-gradient-to-br from-violet-950/80 via-neutral-950/65 to-black/95" />
+          <div className="absolute inset-0 bg-gradient-to-br from-neutral-900/85 via-neutral-950/65 to-black/95" />
         </div>
         <form action="https://formspree.io/f/xvgagbja" method="POST" onSubmit={handleSubmit} className="relative z-10 flex min-h-dvh flex-col">
           <input type="hidden" name="_redirect" value="https://www.jameskenyonmagic.com/thank-you" />
