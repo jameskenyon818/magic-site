@@ -7,7 +7,7 @@ const steps = [
   { title: 'What type of event are you planning?', name: 'eventType', choices: ['Corporate Function', 'Trade Show', 'Company Party', 'Private Party', 'Gala', 'Private Dinner', 'Holiday Event', 'Awards Ceremony', 'Team-Building Event', 'VIP Client Event', 'Conference Afterparty', 'Charity Event', 'Other'] },
   { title: 'How many guests are you expecting?', name: 'guestCount', choices: ['Under 100', '100 to 500', '500 to 1,000', '1,000+'] },
   { title: 'When is your event?', name: 'eventDate' },
-  { title: 'What time should the magic start?', name: 'eventTime', choices: ['Morning', 'Afternoon', 'Evening', 'Not sure yet'] },
+  { title: 'Roughly what time is the event?', name: 'eventTime', choices: ['Morning', 'Afternoon', 'Evening', 'Not sure yet'] },
   { title: 'Where is the event?', name: 'eventLocation' },
   { title: 'What’s your entertainment budget?', name: 'budgetRange', choices: ['$1,000 – $2,500', '$2,500 – $5,000', '$5,000 – $7,500', 'Over $7,500', 'Still deciding'] },
   { title: 'How can I reach you?', name: 'contact' },
@@ -184,6 +184,7 @@ export default function BookingInquiryProvider({ children }: { children: ReactNo
           >
             <p className="mb-3 text-sm font-medium text-white">Question {step + 1} of {steps.length}</p>
             <h2 id="inquiry-question" ref={heading} tabIndex={-1} className="mb-6 text-3xl font-semibold tracking-tight sm:text-5xl">{current.title}</h2>
+            {current.name === 'eventTime' && <p className="mb-4 text-white">A rough idea is fine.</p>}
             {current.choices && (
               <div className="grid gap-2 sm:grid-cols-2">
                 {current.choices.map(choice => (
