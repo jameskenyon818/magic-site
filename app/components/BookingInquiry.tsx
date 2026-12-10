@@ -171,7 +171,16 @@ export default function BookingInquiryProvider({ children }: { children: ReactNo
 
           <header className="flex items-center gap-4 border-b border-white/15 px-5 py-4 sm:gap-8 sm:px-10 sm:py-6">
             <span className="shrink-0 text-sm font-semibold sm:text-base">James Kenyon</span>
-            <progress aria-label="Inquiry progress" value={step + 1} max={steps.length} className="h-1 min-w-0 flex-1 accent-white" />
+            <div
+              role="progressbar"
+              aria-label="Inquiry progress"
+              aria-valuemin={0}
+              aria-valuemax={steps.length}
+              aria-valuenow={step + 1}
+              className="h-1 min-w-0 flex-1 overflow-hidden rounded-full bg-neutral-700"
+            >
+              <div aria-hidden="true" className="h-full bg-white" style={{ width: `${((step + 1) / steps.length) * 100}%` }} />
+            </div>
             <button type="button" aria-label="Close inquiry" className={outlineClass} onClick={() => dialog.current?.close()}>Close</button>
           </header>
 
