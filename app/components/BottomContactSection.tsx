@@ -1,206 +1,204 @@
 'use client';
 
 import Image from 'next/image';
+import { motion } from 'framer-motion';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 
-type Question = {
-  name: string;
-  label: string;
-  type: 'select' | 'date' | 'text' | 'email' | 'tel' | 'textarea';
-  placeholder?: string;
-  options?: string[];
-  autoComplete?: string;
-  required?: boolean;
-};
-
-const questions: Question[] = [
-  {
-    name: "eventType",
-    label: "What kind of event are you planning?",
-    type: "select",
-    placeholder: "Select an event type",
-    options: ["Trade Show","Corporate Function","Gala","Company Party","Private Dinner","Holiday Event","Awards Ceremony","Team-Building Event","VIP Client Event","Conference Afterparty","Private Party","Charity Event","Other"],
-  },
-  {
-    name: "eventDate",
-    label: "When is your event?",
-    type: "date",
-  },
-  {
-    name: "guestCount",
-    label: "How many guests are you expecting?",
-    type: "select",
-    placeholder: "Select a guest count",
-    options: ["1–25","26–50","51–100","100+"],
-  },
-  {
-    name: "budgetRange",
-    label: "What’s your entertainment budget?",
-    type: "select",
-    placeholder: "Select a budget range",
-    options: ["$1,000 – $2,500","$2,500 – $5,000","$5,000 – $7,500","Over $7,500","Still deciding"],
-  },
-  {
-    name: "name",
-    label: "What’s your name?",
-    type: "text",
-    autoComplete: "name",
-    required: true,
-  },
-  {
-    name: "company",
-    label: "What company or organization is hosting?",
-    type: "text",
-    autoComplete: "organization",
-  },
-  {
-    name: "email",
-    label: "What email should I reply to?",
-    type: "email",
-    autoComplete: "email",
-    required: true,
-  },
-  {
-    name: "phone",
-    label: "What’s the best phone number to reach you?",
-    type: "tel",
-    autoComplete: "tel",
-    required: true,
-  },
-  {
-    name: "additionalDetails",
-    label: "Anything else I should know about your event?",
-    type: "textarea",
-  },
+const steps = [
+  { title: 'What are you celebrating?', name: 'eventType', choices: ['Corporate Function', 'Trade Show', 'Company Party', 'Private Party', 'Gala', 'Private Dinner', 'Holiday Event', 'Awards Ceremony', 'Team-Building Event', 'VIP Client Event', 'Conference Afterparty', 'Charity Event', 'Other'] },
+  { title: 'How many guests are you expecting?', name: 'guestCount', choices: ['1–25', '26–50', '51–100', '100+', 'Not sure yet'] },
+  { title: 'When is your event?', name: 'eventDate' },
+  { title: 'What time should the magic start?', name: 'eventTime', choices: ['Morning', 'Afternoon', 'Evening', 'Not sure yet'] },
+  { title: 'Where is the event?', name: 'eventLocation' },
+  { title: 'What’s your entertainment budget?', name: 'budgetRange', choices: ['$1,000 – $2,500', '$2,500 – $5,000', '$5,000 – $7,500', 'Over $7,500', 'Still deciding'] },
+  { title: 'How can I reach you?', name: 'contact' },
+  { title: 'Anything else I should know?', name: 'additionalDetails' },
 ];
 
-const inputClass = 'w-full rounded-md border border-white/30 bg-neutral-900 px-3 py-3 text-white [color-scheme:dark] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
-const buttonClass = 'rounded-md bg-white px-5 py-3 font-semibold text-black hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white';
+const contactFields = [
+  { name: 'name', label: 'Name', type: 'text', autoComplete: 'name', required: true },
+  { name: 'company', label: 'Company (optional)', type: 'text', autoComplete: 'organization', required: false },
+  { name: 'email', label: 'Email', type: 'email', autoComplete: 'email', required: true },
+  { name: 'phone', label: 'Phone', type: 'tel', autoComplete: 'tel', required: true },
+];
+
+const fieldClass = 'w-full rounded-xl border border-white/30 bg-black/70 px-4 py-3 text-base text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-200';
+const primaryClass = 'rounded-full bg-violet-200 px-6 py-3 font-semibold text-violet-950 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white disabled:opacity-50';
+const outlineClass = 'rounded-full border border-white/35 px-4 py-2 text-sm font-medium hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-35';
+const dateFormatter = new Intl.DateTimeFormat('en-US', { dateStyle: 'full' });
+const monthFormatter = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' });
+
+function dateKey(date: Date) {
+  return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
+}
+
+function EventCalendar({ dates, onChange }: { dates: string[]; onChange: (dates: string[]) => void }) {
+  const [month, setMonth] = useState(() => new Date());
+  const year = month.getFullYear();
+  const monthNumber = month.getMonth();
+  const today = dateKey(new Date());
+  const first = new Date(year, monthNumber, 1);
+  const length = new Date(year, monthNumber + 1, 0).getDate();
+  const undecided = dates.includes('Date TBD');
+
+  return (
+    <div className="max-w-md">
+      <p className="mb-4 text-neutral-200">Pick every date you’re considering.</p>
+      <button type="button" className={outlineClass + ' mb-4 aria-pressed:bg-violet-200 aria-pressed:text-violet-950'} aria-pressed={undecided} onClick={() => onChange(undecided ? [] : ['Date TBD'])}>
+        Date TBD
+      </button>
+      <div className="rounded-2xl border border-white/20 bg-black/65 p-3 sm:p-5">
+        <div className="mb-3 flex items-center justify-between">
+          <button type="button" aria-label="Previous month" className={outlineClass} disabled={dateKey(new Date(year, monthNumber + 1, 0)) <= today} onClick={() => setMonth(new Date(year, monthNumber - 1, 1))}>‹</button>
+          <p aria-live="polite" className="font-semibold">{monthFormatter.format(first)}</p>
+          <button type="button" aria-label="Next month" className={outlineClass} onClick={() => setMonth(new Date(year, monthNumber + 1, 1))}>›</button>
+        </div>
+        <div className="grid grid-cols-7 gap-1 text-center">
+          {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map(day => <span key={day} className="py-1 text-xs text-neutral-300">{day}</span>)}
+          {Array.from({ length: first.getDay() }, (_, index) => <span key={`blank-${index}`} />)}
+          {Array.from({ length }, (_, index) => {
+            const day = new Date(year, monthNumber, index + 1);
+            const key = dateKey(day);
+            const selected = dates.includes(key);
+            return (
+              <button
+                key={key}
+                type="button"
+                aria-label={dateFormatter.format(day)}
+                aria-pressed={selected}
+                disabled={key < today}
+                className="min-h-9 rounded-lg hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white disabled:opacity-30 aria-pressed:bg-violet-200 aria-pressed:text-violet-950"
+                onClick={() => onChange(selected ? dates.filter(date => date !== key) : [...dates.filter(date => date !== 'Date TBD'), key].sort())}
+              >
+                {index + 1}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      {dates.length > 0 && <p className="mt-3 text-sm text-violet-100" aria-live="polite">{undecided ? 'Date TBD' : dates.map(date => dateFormatter.format(new Date(date + 'T12:00'))).join(' · ')}</p>}
+    </div>
+  );
+}
 
 export default function BottomContactSection() {
-  const [step, setStep] = useState(-1);
+  const [step, setStep] = useState(0);
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [dates, setDates] = useState<string[]>([]);
+  const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const startButton = useRef<HTMLButtonElement>(null);
-  const started = useRef(false);
-  const isLastStep = step === questions.length - 1;
+  const current = steps[step];
+  const isLastStep = step === steps.length - 1;
 
   useEffect(() => {
-    if (step >= 0) heading.current?.focus();
-    else if (started.current) startButton.current?.focus();
+    if (dialog.current?.open) {
+      dialog.current.scrollTop = 0;
+      heading.current?.focus({ preventScroll: true });
+    }
   }, [step]);
 
+  function answer(name: string, value: string) {
+    setAnswers(previous => ({ ...previous, [name]: value }));
+  }
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    const form = event.currentTarget;
     if (!isLastStep) {
       event.preventDefault();
-      const field = form.elements.namedItem(questions[step]?.name);
-      if (field && typeof (field as HTMLInputElement).reportValidity === 'function' && (field as HTMLInputElement).reportValidity()) {
-        setStep(step + 1);
-      }
-      return;
-    }
-
-    const invalidStep = questions.findIndex(({ name }) => {
-      const field = form.elements.namedItem(name);
-      return field && typeof (field as HTMLInputElement).checkValidity === 'function' && !(field as HTMLInputElement).checkValidity();
-    });
-    if (invalidStep >= 0) {
-      event.preventDefault();
-      setStep(invalidStep);
+      setStep(step + 1);
     }
   }
 
   return (
     <section id="contact" className="relative isolate w-full overflow-hidden bg-black px-4 pb-12 pt-[max(40%,6rem)] sm:pb-20">
       <div className="absolute inset-x-0 top-0 aspect-[3/2]">
-        <Image
-          src="/images/IMG_5400.JPG"
-          alt="James Kenyon performing card magic for a group of guests"
-          fill
-          className="object-cover object-top"
-          sizes="100vw"
-          priority
-        />
+        <Image src="/images/IMG_5400.JPG" alt="James Kenyon performing card magic for a group of guests" fill className="object-cover object-top" sizes="100vw" priority />
       </div>
-      <div className="relative mx-auto max-w-xl rounded-2xl border border-white/20 bg-neutral-950/95 p-6 text-white shadow-xl sm:p-10">
-        <div hidden={step >= 0} className="text-center">
-          <h2 className="text-3xl font-bold sm:text-4xl">Check availability for your event</h2>
-          <p className="mt-3 text-neutral-300">Tell me a little about what you’re planning, and I’ll get back to you about your date.</p>
-          <button
-            ref={startButton}
-            type="button"
-            className={`mt-6 ${buttonClass}`}
-            onClick={() => {
-              started.current = true;
-              setStep(0);
-            }}
-          >
-            Start inquiry
-          </button>
-          <a href="tel:+17372354182" className="mt-5 block text-sm text-neutral-300 underline underline-offset-4">737-235-4182</a>
-        </div>
+      <div className="relative mx-auto max-w-xl rounded-2xl border border-white/20 bg-neutral-950/95 p-6 text-center text-white sm:p-10">
+        <h2 className="text-3xl font-bold sm:text-4xl">Check availability for your event</h2>
+        <p className="mt-3 text-neutral-300">Tell me what you’re planning, and I’ll get back to you about your date.</p>
+        <button ref={startButton} type="button" className={`mt-6 ${primaryClass}`} onClick={() => {
+          dialog.current?.showModal();
+          heading.current?.focus();
+        }}>
+          Start inquiry
+        </button>
+        <a href="tel:+17372354182" className="mt-5 block text-sm text-neutral-300 underline underline-offset-4">737-235-4182</a>
+      </div>
 
-        <form
-          hidden={step < 0}
-          action="https://formspree.io/f/xvgagbja"
-          method="POST"
-          noValidate
-          onSubmit={handleSubmit}
-        >
+      <dialog
+        ref={dialog}
+        aria-labelledby="inquiry-question"
+        className="fixed inset-0 z-50 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-neutral-950 p-0 text-white backdrop:bg-black"
+        onClose={() => startButton.current?.focus()}
+      >
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0">
+          <Image src="/images/IMG_5400.JPG" alt="" fill className="object-cover object-center opacity-30" sizes="100vw" />
+          <div className="absolute inset-0 bg-gradient-to-br from-violet-950/80 via-neutral-950/65 to-black/95" />
+        </div>
+        <form action="https://formspree.io/f/xvgagbja" method="POST" onSubmit={handleSubmit} className="relative z-10 flex min-h-dvh flex-col">
           <input type="hidden" name="_redirect" value="https://www.jameskenyonmagic.com/thank-you" />
           <input type="hidden" name="_next" value="https://www.jameskenyonmagic.com/thank-you" />
+          <input type="hidden" name="eventDate" value={dates.join(', ')} />
+          {Object.entries(answers).filter(([name]) => name !== current.name && (current.name !== 'contact' || !contactFields.some(field => field.name === name))).map(([name, value]) => (
+            <input key={name} type="hidden" name={name} value={value} />
+          ))}
 
-          <p className="mb-2 text-sm text-neutral-300">Question {step + 1} of {questions.length}</p>
-          <progress
-            aria-label="Inquiry progress"
-            value={step + 1}
-            max={questions.length}
-            className="mb-6 h-1.5 w-full accent-white"
-          />
+          <header className="flex items-center gap-4 border-b border-white/15 px-5 py-4 sm:gap-8 sm:px-10 sm:py-6">
+            <span className="shrink-0 text-sm font-semibold sm:text-base">James Kenyon</span>
+            <progress aria-label="Inquiry progress" value={step + 1} max={steps.length} className="h-1 min-w-0 flex-1 accent-violet-200" />
+            <button type="button" aria-label="Close inquiry" className={outlineClass} onClick={() => dialog.current?.close()}>Close</button>
+          </header>
 
-          {questions.map((question, index) => {
-            const id = `inquiry-${question.name}`;
-            const field = {
-              id,
-              name: question.name,
-              required: question.required,
-              className: inputClass,
-            };
-
-            return (
-              <div key={question.name} hidden={step !== index}>
-                <h2 ref={step === index ? heading : null} tabIndex={-1} className="mb-4 text-2xl font-semibold sm:text-3xl">
-                  <label htmlFor={id}>{question.label}</label>
-                </h2>
-                {!question.required && <p className="mb-2 text-sm text-neutral-300">Optional</p>}
-                {question.type === 'select' ? (
-                  <select {...field} defaultValue="">
-                    <option value="">{question.placeholder}</option>
-                    {question.options?.map(option => <option key={option} value={option}>{option}</option>)}
-                  </select>
-                ) : question.type === 'textarea' ? (
-                  <textarea {...field} rows={4} />
-                ) : (
-                  <input {...field} type={question.type} autoComplete={question.autoComplete} />
-                )}
+          <motion.div
+            key={step}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2 }}
+            className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center px-5 py-8 motion-reduce:!transform-none motion-reduce:!opacity-100 sm:px-10 sm:py-12"
+          >
+            <p className="mb-3 text-sm font-medium text-violet-200">Question {step + 1} of {steps.length}</p>
+            <h2 id="inquiry-question" ref={heading} tabIndex={-1} className="mb-6 text-3xl font-semibold tracking-tight sm:text-5xl">{current.title}</h2>
+            {current.choices && (
+              <div className="grid gap-2 sm:grid-cols-2">
+                {current.choices.map(choice => (
+                  <button key={choice} type="button" aria-pressed={answers[current.name] === choice}
+                    className="flex items-center justify-between gap-3 rounded-xl border border-white/25 bg-black/55 px-4 py-3 text-left font-medium hover:border-violet-200 hover:bg-violet-900/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-pressed:border-violet-200 aria-pressed:bg-violet-900/80"
+                    onClick={() => {
+                      answer(current.name, choice);
+                      setStep(step + 1);
+                    }}>
+                    {choice}<span aria-hidden="true" className="text-violet-200">→</span>
+                  </button>
+                ))}
               </div>
-            );
-          })}
-
-          <div className="mt-6 flex items-center justify-between gap-4">
-            <button
-              type="button"
-              className="rounded-md px-3 py-3 font-semibold text-neutral-200 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white"
-              onClick={() => setStep(step - 1)}
-            >
-              Back
+            )}
+            {current.name === 'eventDate' && <EventCalendar dates={dates} onChange={setDates} />}
+            {current.name === 'eventLocation' && (
+              <input aria-labelledby="inquiry-question" className={fieldClass} name="eventLocation" value={answers.eventLocation ?? ''} onChange={event => answer('eventLocation', event.target.value)} placeholder="City and venue, if you know them" />
+            )}
+            {current.name === 'contact' && (
+              <div className="grid gap-4 sm:grid-cols-2">
+                {contactFields.map(field => (
+                  <label className="grid gap-2 text-sm" key={field.name}>
+                    {field.label}
+                    <input className={fieldClass} name={field.name} type={field.type} autoComplete={field.autoComplete} required={field.required} value={answers[field.name] ?? ''} onChange={event => answer(field.name, event.target.value)} />
+                  </label>
+                ))}
+              </div>
+            )}
+            {current.name === 'additionalDetails' && (
+              <textarea aria-labelledby="inquiry-question" className={fieldClass} name="additionalDetails" rows={4} value={answers.additionalDetails ?? ''} onChange={event => answer('additionalDetails', event.target.value)} placeholder="Tell me a little about what you have in mind (optional)" />
+            )}
+          </motion.div>
+          <footer className="mx-auto flex w-full max-w-4xl items-center justify-between gap-4 px-5 pb-6 sm:px-10 sm:pb-10">
+            <button type="button" className={outlineClass} onClick={() => step === 0 ? dialog.current?.close() : setStep(step - 1)}>Back</button>
+            <button type="submit" className={primaryClass}>
+              {isLastStep ? 'Send inquiry' : current.choices ? (answers[current.name] ? 'Continue' : 'Skip') : 'Continue'}
             </button>
-            <button type="submit" className={buttonClass}>
-              {isLastStep ? 'Send inquiry' : 'Continue'}
-            </button>
-          </div>
+          </footer>
         </form>
-      </div>
+      </dialog>
     </section>
   );
 }
