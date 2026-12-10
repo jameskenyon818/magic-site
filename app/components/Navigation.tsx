@@ -95,7 +95,7 @@ const Navigation: FC = () => {
       </div>
 
       {/* Mobile Navigation Menu */}
-      <div className={`md:hidden absolute top-full left-0 right-0 bg-black/95 backdrop-blur-sm shadow-lg border-t border-white/10 transition-all duration-300 ${isMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}>
+      <div className={`md:hidden absolute top-full left-0 right-0 bg-transparent transition-opacity duration-300 ${isMenuOpen ? 'opacity-100 pointer-events-auto' : 'invisible opacity-0 pointer-events-none'}`}>
           <div className="container mx-auto px-4 py-6 flex flex-col space-y-3">
             <Link
               href="/"
