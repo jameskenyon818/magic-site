@@ -6,7 +6,7 @@ import { ContactJames } from './BookingInquiry';
 import type { FC } from 'react';
 import { usePathname } from 'next/navigation';
 
-const desktopItemClassName = 'inline-flex items-center justify-center whitespace-nowrap transition hover:text-gray-300';
+const desktopItemClassName = 'inline-flex items-center justify-center whitespace-nowrap font-semibold text-white transition hover:text-neutral-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white';
 
 const Navigation: FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
@@ -56,25 +56,25 @@ const Navigation: FC = () => {
   const homePath = citySlug ? `/cities/${citySlug}-magician` : '/';
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-transparent text-white py-4">
-      <div className="container mx-auto px-4 flex justify-between items-center">
+    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/15 bg-neutral-950/95 py-3 text-white shadow-md backdrop-blur-md">
+      <div className="container mx-auto flex items-center justify-between gap-4 px-4">
         <Link 
           href={homePath} 
           className="hover:text-gray-300 transition"
         >
-          <div className="text-lg sm:text-xl font-semibold">
+          <div className="text-base font-bold leading-tight sm:text-xl">
             James Kenyon | {cityName} Magician
           </div>
         </Link>
         
         {/* Desktop Navigation */}
-        <div className="hidden items-center gap-6 md:flex">
+        <div className="hidden items-center gap-3 text-[15px] md:flex lg:gap-6">
           <Link href="/" className={desktopItemClassName}>Home</Link>
           <Link href="/about" className={desktopItemClassName}>About</Link>
           <Link href="/blog" className={desktopItemClassName}>Blog</Link>
           <button type="button" onClick={() => scrollToSection('testimonials')} className={desktopItemClassName}>Testimonials</button>
           <button type="button" onClick={() => scrollToSection('clients')} className={desktopItemClassName}>Clients</button>
-          <ContactJames label="Contact James" className={desktopItemClassName} />
+          <ContactJames label="Contact James" className={`${desktopItemClassName} rounded-full px-4 py-2`} />
         </div>
 
         {/* Mobile Menu Button */}
@@ -145,7 +145,7 @@ const Navigation: FC = () => {
             >
               Clients
             </button>
-            <ContactJames label="Contact James" onClick={() => setIsMenuOpen(false)} className="hover:text-gray-300 transition py-2 text-left" />
+            <ContactJames label="Contact James" onClick={() => setIsMenuOpen(false)} className="rounded-lg px-4 py-2 text-left font-semibold" />
           </div>
         </div>
     </nav>
