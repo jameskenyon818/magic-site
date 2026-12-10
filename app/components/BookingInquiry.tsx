@@ -23,8 +23,8 @@ const contactFields = [
 ];
 
 const fieldClass = 'w-full rounded-xl border border-white/30 bg-black/70 px-4 py-3 text-base text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-200';
-const primaryClass = 'rounded-full bg-violet-200 px-6 py-3 font-semibold text-violet-950 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white disabled:opacity-50';
-const outlineClass = 'rounded-full border border-white/35 px-4 py-2 text-sm font-medium hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-35';
+const primaryClass = 'rounded-full bg-white px-6 py-3 font-semibold text-black hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white disabled:opacity-50';
+const outlineClass = 'rounded-full border border-white/35 bg-white px-4 py-2 text-sm font-medium text-black hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-35';
 const dateFormatter = new Intl.DateTimeFormat('en-US', { dateStyle: 'full' });
 const monthFormatter = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' });
 
@@ -44,7 +44,7 @@ function EventCalendar({ dates, onChange }: { dates: string[]; onChange: (dates:
   return (
     <div className="max-w-md">
       <p className="mb-4 text-neutral-200">Pick every date you’re considering.</p>
-      <button type="button" className={outlineClass + ' mb-4 aria-pressed:bg-violet-200 aria-pressed:text-violet-950'} aria-pressed={undecided} onClick={() => onChange(undecided ? [] : ['Date TBD'])}>
+      <button type="button" className={outlineClass + ' mb-4 aria-pressed:bg-neutral-300 aria-pressed:ring-2 aria-pressed:ring-white'} aria-pressed={undecided} onClick={() => onChange(undecided ? [] : ['Date TBD'])}>
         Date TBD
       </button>
       <div className="rounded-2xl border border-white/20 bg-black/65 p-3 sm:p-5">
@@ -67,7 +67,7 @@ function EventCalendar({ dates, onChange }: { dates: string[]; onChange: (dates:
                 aria-label={dateFormatter.format(day)}
                 aria-pressed={selected}
                 disabled={key < today}
-                className="min-h-9 rounded-lg hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white disabled:opacity-30 aria-pressed:bg-violet-200 aria-pressed:text-violet-950"
+                className="min-h-9 rounded-lg bg-white text-black hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-white disabled:opacity-30 aria-pressed:bg-neutral-300 aria-pressed:ring-2 aria-pressed:ring-white"
                 onClick={() => onChange(selected ? dates.filter(date => date !== key) : [...dates.filter(date => date !== 'Date TBD'), key].sort())}
               >
                 {index + 1}
@@ -83,10 +83,10 @@ function EventCalendar({ dates, onChange }: { dates: string[]; onChange: (dates:
 
 const InquiryContext = createContext<(city?: string) => void>(() => {});
 
-export function ContactJames({ className, city, onClick, label = 'Start my inquiry' }: { className?: string; city?: string; onClick?: () => void; label?: string }) {
+export function ContactJames({ className, city, onClick, label = 'Start My Inquiry' }: { className?: string; city?: string; onClick?: () => void; label?: string }) {
   const openInquiry = useContext(InquiryContext);
   return (
-    <button type="button" className={className ?? primaryClass} onClick={() => {
+    <button type="button" className={className ? `${className} bg-white! text-black! hover:bg-neutral-200!` : primaryClass} onClick={() => {
       onClick?.();
       openInquiry(city);
     }}>
@@ -193,12 +193,12 @@ export default function BookingInquiryProvider({ children }: { children: ReactNo
               <div className="grid gap-2 sm:grid-cols-2">
                 {current.choices.map(choice => (
                   <button key={choice} type="button" aria-pressed={answers[current.name] === choice}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-white/25 bg-black/55 px-4 py-3 text-left font-medium hover:border-violet-200 hover:bg-violet-900/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-pressed:border-violet-200 aria-pressed:bg-violet-900/80"
+                    className="flex items-center justify-between gap-3 rounded-xl border border-white/25 bg-white px-4 py-3 text-left font-medium text-black hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-pressed:border-white aria-pressed:bg-neutral-300"
                     onClick={() => {
                       answer(current.name, choice);
                       setStep(step + 1);
                     }}>
-                    {choice}<span aria-hidden="true" className="text-violet-200">→</span>
+                    {choice}<span aria-hidden="true" className="text-black">→</span>
                   </button>
                 ))}
               </div>

@@ -22,6 +22,7 @@ export default function Home() {
       <main className="min-h-screen">
         <Navigation />
         <PhotoHero
+          shadeCopy
           src="/images/edit.png"
           alt="James Kenyon performing close-up magic as a guest reacts"
           labelledBy="home-hero-title"
