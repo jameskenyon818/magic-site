@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 
@@ -22,9 +21,9 @@ const contactFields = [
   { name: 'phone', label: 'Phone', type: 'tel', autoComplete: 'tel', required: true },
 ];
 
-const fieldClass = 'w-full rounded-xl border border-white/30 bg-black/70 px-4 py-3 text-base text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-200';
+const fieldClass = 'w-full rounded-xl border border-white/30 bg-black px-4 py-3 text-base text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
 const primaryClass = 'rounded-full bg-white px-6 py-3 font-semibold text-black hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white disabled:opacity-50';
-const outlineClass = 'rounded-full border border-white/35 bg-white px-4 py-2 text-sm font-medium text-black hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-35';
+const outlineClass = 'rounded-full border border-white/35 bg-black px-4 py-2 text-sm font-medium text-white hover:bg-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-35';
 const dateFormatter = new Intl.DateTimeFormat('en-US', { dateStyle: 'full' });
 const monthFormatter = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' });
 
@@ -44,10 +43,10 @@ function EventCalendar({ dates, onChange }: { dates: string[]; onChange: (dates:
   return (
     <div className="max-w-md">
       <p className="mb-4 text-neutral-200">Pick every date you’re considering.</p>
-      <button type="button" className={outlineClass + ' mb-4 aria-pressed:bg-neutral-300 aria-pressed:ring-2 aria-pressed:ring-white'} aria-pressed={undecided} onClick={() => onChange(undecided ? [] : ['Date TBD'])}>
+      <button type="button" className={outlineClass + ' mb-4 aria-pressed:bg-neutral-800 aria-pressed:ring-2 aria-pressed:ring-white'} aria-pressed={undecided} onClick={() => onChange(undecided ? [] : ['Date TBD'])}>
         Date TBD
       </button>
-      <div className="rounded-2xl border border-white/20 bg-black/65 p-3 sm:p-5">
+      <div className="rounded-2xl border border-white/20 bg-black p-3 sm:p-5">
         <div className="mb-3 flex items-center justify-between">
           <button type="button" aria-label="Previous month" className={outlineClass} disabled={dateKey(first).slice(0, 7) <= today.slice(0, 7)} onClick={() => setMonth(new Date(year, monthNumber - 1, 1))}>‹</button>
           <p aria-live="polite" className="font-semibold">{monthFormatter.format(first)}</p>
@@ -67,7 +66,7 @@ function EventCalendar({ dates, onChange }: { dates: string[]; onChange: (dates:
                 aria-label={dateFormatter.format(day)}
                 aria-pressed={selected}
                 disabled={key < today}
-                className="min-h-9 rounded-lg bg-white text-black hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-white disabled:opacity-30 aria-pressed:bg-neutral-300 aria-pressed:ring-2 aria-pressed:ring-white"
+                className="min-h-9 rounded-lg bg-black text-white hover:bg-neutral-900 focus-visible:outline-2 focus-visible:outline-white disabled:opacity-30 aria-pressed:bg-neutral-800 aria-pressed:ring-2 aria-pressed:ring-white"
                 onClick={() => onChange(selected ? dates.filter(date => date !== key) : [...dates.filter(date => date !== 'Date TBD'), key].sort())}
               >
                 {index + 1}
@@ -76,7 +75,7 @@ function EventCalendar({ dates, onChange }: { dates: string[]; onChange: (dates:
           })}
         </div>
       </div>
-      {dates.length > 0 && <p className="mt-3 text-sm text-violet-100" aria-live="polite">{undecided ? 'Date TBD' : dates.map(date => dateFormatter.format(new Date(date + 'T12:00'))).join(' · ')}</p>}
+      {dates.length > 0 && <p className="mt-3 text-sm text-white" aria-live="polite">{undecided ? 'Date TBD' : dates.map(date => dateFormatter.format(new Date(date + 'T12:00'))).join(' · ')}</p>}
     </div>
   );
 }
@@ -156,12 +155,8 @@ export default function BookingInquiryProvider({ children }: { children: ReactNo
       <dialog
         ref={dialog}
         aria-labelledby="inquiry-question"
-        className="fixed inset-0 z-50 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-neutral-950 p-0 text-white backdrop:bg-black"
+        className="fixed inset-0 z-50 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-black p-0 text-white backdrop:bg-black"
       >
-        <div aria-hidden="true" className="pointer-events-none fixed inset-0">
-          <Image src="/images/IMG_5400.JPG" alt="" fill className="object-cover object-center opacity-30" sizes="100vw" />
-          <div className="absolute inset-0 bg-gradient-to-br from-neutral-900/85 via-neutral-950/65 to-black/95" />
-        </div>
         <form action="https://formspree.io/f/xvgagbja" method="POST" onSubmit={handleSubmit} className="relative z-10 flex min-h-dvh flex-col">
           <input type="hidden" name="_redirect" value="https://www.jameskenyonmagic.com/thank-you" />
           <input type="hidden" name="_next" value="https://www.jameskenyonmagic.com/thank-you" />
@@ -176,7 +171,7 @@ export default function BookingInquiryProvider({ children }: { children: ReactNo
 
           <header className="flex items-center gap-4 border-b border-white/15 px-5 py-4 sm:gap-8 sm:px-10 sm:py-6">
             <span className="shrink-0 text-sm font-semibold sm:text-base">James Kenyon</span>
-            <progress aria-label="Inquiry progress" value={step + 1} max={steps.length} className="h-1 min-w-0 flex-1 accent-violet-200" />
+            <progress aria-label="Inquiry progress" value={step + 1} max={steps.length} className="h-1 min-w-0 flex-1 accent-white" />
             <button type="button" aria-label="Close inquiry" className={outlineClass} onClick={() => dialog.current?.close()}>Close</button>
           </header>
 
@@ -187,18 +182,18 @@ export default function BookingInquiryProvider({ children }: { children: ReactNo
             transition={{ duration: 0.2 }}
             className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center px-5 py-8 motion-reduce:!transform-none motion-reduce:!opacity-100 sm:px-10 sm:py-12"
           >
-            <p className="mb-3 text-sm font-medium text-violet-200">Question {step + 1} of {steps.length}</p>
+            <p className="mb-3 text-sm font-medium text-white">Question {step + 1} of {steps.length}</p>
             <h2 id="inquiry-question" ref={heading} tabIndex={-1} className="mb-6 text-3xl font-semibold tracking-tight sm:text-5xl">{current.title}</h2>
             {current.choices && (
               <div className="grid gap-2 sm:grid-cols-2">
                 {current.choices.map(choice => (
                   <button key={choice} type="button" aria-pressed={answers[current.name] === choice}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-white/25 bg-white px-4 py-3 text-left font-medium text-black hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-pressed:border-white aria-pressed:bg-neutral-300"
+                    className="flex items-center justify-between gap-3 rounded-xl border border-white/35 bg-black px-4 py-3 text-left font-medium text-white hover:bg-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-pressed:border-white aria-pressed:bg-neutral-800"
                     onClick={() => {
                       answer(current.name, choice);
                       setStep(step + 1);
                     }}>
-                    {choice}<span aria-hidden="true" className="text-black">→</span>
+                    {choice}<span aria-hidden="true" className="text-white">→</span>
                   </button>
                 ))}
               </div>
@@ -223,7 +218,7 @@ export default function BookingInquiryProvider({ children }: { children: ReactNo
           </motion.div>
           <footer className="mx-auto flex w-full max-w-4xl items-center justify-between gap-4 px-5 pb-6 sm:px-10 sm:pb-10">
             <button type="button" className={outlineClass} onClick={() => step === 0 ? dialog.current?.close() : setStep(step - 1)}>Back</button>
-            <button type="submit" className={primaryClass}>
+            <button type="submit" className={outlineClass + ' px-6 py-3'}>
               {isLastStep ? 'Send inquiry' : current.choices ? (answers[current.name] ? 'Continue' : 'Skip') : 'Continue'}
             </button>
           </footer>
