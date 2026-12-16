@@ -8,10 +8,11 @@ type Props = {
   labelledBy: string;
   fullHeight?: boolean;
   shadeCopy?: boolean;
+  showClientLogos?: boolean;
   children: ReactNode;
 };
 
-export default function PhotoHero({ src, alt, labelledBy, fullHeight = false, shadeCopy = false, children }: Props) {
+export default function PhotoHero({ src, alt, labelledBy, fullHeight = false, shadeCopy = false, showClientLogos = true, children }: Props) {
   const layout = fullHeight
     ? 'min-h-[100svh] pb-6 pt-[max(53svh,35vw)] max-sm:pt-[clamp(100vw,53svh,105vw)] sm:px-8 sm:pb-8'
     : 'min-h-[66vw] pb-5 pt-[38vw] md:min-h-[min(80svh,57vw)] md:pb-10';
@@ -32,9 +33,9 @@ export default function PhotoHero({ src, alt, labelledBy, fullHeight = false, sh
         )}
         {children}
       </div>
-      <div id="clients-hero" className="scroll-mt-[calc(50svh-2rem)] relative z-10 -mx-4 mt-5 sm:mt-7 sm:-mx-8">
+      {showClientLogos && <div id="clients-hero" className="scroll-mt-[calc(50svh-2rem)] relative z-10 -mx-4 mt-5 sm:mt-7 sm:-mx-8">
         <ClientLogoMarquee />
-      </div>
+      </div>}
     </section>
   );
 }

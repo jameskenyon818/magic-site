@@ -13,6 +13,7 @@ const mobileItemClassName = 'py-2 text-left text-white transition hover:text-gra
 const Navigation: FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
   const pathname = usePathname();
+  if (pathname === '/austin-event-magician') return null;
 
   function navigateToSection(event: MouseEvent<HTMLAnchorElement>, section: 'testimonials' | 'clients') {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
