@@ -1,6 +1,7 @@
-import PhotoHero from '@/app/components/PhotoHero';
+import { ClientLogoMarquee } from './components/ClientLogos';
 import PerformanceVideo from '@/app/components/PerformanceVideo';
 import Link from 'next/link';
+import HomepageContactForm from './components/HomepageContactForm';
 import { ContactJames } from './components/BookingInquiry';
 import Image from 'next/image';
 import Navigation from './components/Navigation';
@@ -21,26 +22,34 @@ export default function Home() {
     <>
       <main className="min-h-screen">
         <Navigation />
-        <PhotoHero
-          shadeCopy
-          src="/images/edit.png"
-          alt="James Kenyon performing close-up magic as a guest reacts"
-          labelledBy="home-hero-title"
-          fullHeight
-        >
-          <p className="inline-block rounded-full bg-black/40 px-3 py-1 text-xs font-medium sm:text-sm">
-            Austin Magician
-          </p>
-          <h1 id="home-hero-title" className="text-2xl font-bold leading-tight sm:text-[clamp(2rem,3.1vw,3.5rem)]">
-            Austin-Based Magician for Corporate Events & Trade Shows
-          </h1>
-          <p className="mx-auto max-w-3xl text-sm leading-relaxed text-white [-webkit-text-stroke:2px_#101010] sm:text-base lg:text-lg">
-            Break the ice with close-up magic or bring the whole room together with an interactive stage show. Available nationwide.
-          </p>
-          <div>
-            <ContactJames city="National" className="inline-block rounded-lg border border-white/50 bg-black/30 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-black/60 sm:px-8 sm:text-base" />
+        <section aria-labelledby="home-hero-title" className="bg-black px-4 pb-6 pt-20 text-white sm:px-8 sm:pt-24">
+          <div className="mx-auto max-w-7xl">
+            <h1 id="home-hero-title" className="max-w-5xl text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
+              Austin-Based Magician for Corporate Events &amp; Trade Shows
+            </h1>
+            <p className="mb-5 mt-3 max-w-3xl text-sm leading-relaxed text-neutral-300 sm:text-lg">
+              Break the ice with close-up magic or bring the whole room together with an interactive stage show. Available nationwide.
+            </p>
+            <div className="grid items-start gap-5 lg:grid-cols-[1.3fr_1fr] lg:gap-8">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-black lg:aspect-[4/3]">
+                <Image
+                  src="/images/edit.png"
+                  alt="James Kenyon performing close-up magic with playing cards as a guest reacts"
+                  fill
+                  sizes="(min-width: 1024px) 56vw, 100vw"
+                  className="object-contain object-top"
+                  preload
+                />
+              </div>
+              <div id="contact" className="min-w-0 scroll-mt-20">
+                <HomepageContactForm />
+              </div>
+            </div>
+            <div id="clients-hero" className="mt-5 scroll-mt-20 border-y border-white/15 bg-neutral-950 sm:mt-7">
+              <ClientLogoMarquee />
+            </div>
           </div>
-        </PhotoHero>
+        </section>
 
         <PerformanceVideo mode="featured" showBookingLink />
 
@@ -375,7 +384,7 @@ export default function Home() {
         </section>
 
         {/* Contact Section (split screen) */}
-        <section id="contact" className="relative isolate w-full overflow-hidden bg-black px-4 pb-12 pt-[max(40%,6rem)] sm:pb-20">
+        <section className="relative isolate w-full overflow-hidden bg-black px-4 pb-12 pt-[max(40%,6rem)] sm:pb-20">
           <img src="/images/IMG_5400.JPG" alt="Contact" className="absolute inset-x-0 top-0 aspect-[3/2] w-full object-cover object-top" />
           <div className="relative z-20 w-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
             {/* Left: Prompt */}
@@ -391,7 +400,7 @@ export default function Home() {
               </div>
             </div>
             <div className="flex items-center justify-center">
-              <ContactJames city="National" />
+              <ContactJames city="National" label="Check Availability" />
             </div>
           </div>
         </section>

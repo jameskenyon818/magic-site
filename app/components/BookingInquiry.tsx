@@ -1,5 +1,6 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 
@@ -84,6 +85,14 @@ const InquiryContext = createContext<(city?: string) => void>(() => {});
 
 export function ContactJames({ className, city, onClick, label = 'Start My Inquiry' }: { className?: string; city?: string; onClick?: () => void; label?: string }) {
   const openInquiry = useContext(InquiryContext);
+  const pathname = usePathname();
+  if (pathname === '/') {
+    return (
+      <a href="#contact" className={className ? `${className} bg-white! text-black! hover:bg-neutral-200!` : primaryClass} onClick={onClick}>
+        {label}
+      </a>
+    );
+  }
   return (
     <button type="button" className={className ? `${className} bg-white! text-black! hover:bg-neutral-200!` : primaryClass} onClick={() => {
       onClick?.();
