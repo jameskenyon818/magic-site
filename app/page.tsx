@@ -1,6 +1,7 @@
 import PhotoHero from '@/app/components/PhotoHero';
 import PerformanceVideo from '@/app/components/PerformanceVideo';
 import Link from 'next/link';
+import HomepageContactForm from './components/HomepageContactForm';
 import { ContactJames } from './components/BookingInquiry';
 import Image from 'next/image';
 import Navigation from './components/Navigation';
@@ -375,7 +376,7 @@ export default function Home() {
         </section>
 
         {/* Contact Section (split screen) */}
-        <section id="contact" className="relative isolate w-full overflow-hidden bg-black px-4 pb-12 pt-[max(40%,6rem)] sm:pb-20">
+        <section id="contact" className="scroll-mt-20 relative isolate w-full overflow-hidden bg-black px-4 pb-12 pt-[max(40%,6rem)] sm:pb-20">
           <img src="/images/IMG_5400.JPG" alt="Contact" className="absolute inset-x-0 top-0 aspect-[3/2] w-full object-cover object-top" />
           <div className="relative z-20 w-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
             {/* Left: Prompt */}
@@ -391,7 +392,7 @@ export default function Home() {
               </div>
             </div>
             <div className="flex items-center justify-center">
-              <ContactJames city="National" />
+              <HomepageContactForm />
             </div>
           </div>
         </section>
