@@ -1,8 +1,7 @@
-import { ClientLogoMarquee } from './components/ClientLogos';
+import PhotoHero from '@/app/components/PhotoHero';
 import PerformanceVideo from '@/app/components/PerformanceVideo';
 import Link from 'next/link';
 import HomepageContactForm from './components/HomepageContactForm';
-import { ContactJames } from './components/BookingInquiry';
 import Image from 'next/image';
 import Navigation from './components/Navigation';
 import { Metadata } from 'next';
@@ -22,33 +21,25 @@ export default function Home() {
     <>
       <main className="min-h-screen">
         <Navigation />
-        <section aria-labelledby="home-hero-title" className="bg-black px-4 pb-6 pt-20 text-white sm:px-8 sm:pt-24">
-          <div className="mx-auto max-w-7xl">
-            <h1 id="home-hero-title" className="max-w-5xl text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
-              Austin-Based Magician for Corporate Events &amp; Trade Shows
-            </h1>
-            <p className="mb-5 mt-3 max-w-3xl text-sm leading-relaxed text-neutral-300 sm:text-lg">
-              Break the ice with close-up magic or bring the whole room together with an interactive stage show. Available nationwide.
-            </p>
-            <div className="grid items-start gap-5 lg:grid-cols-[1.3fr_1fr] lg:gap-8">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-black lg:aspect-[4/3]">
-                <Image
-                  src="/images/edit.png"
-                  alt="James Kenyon performing close-up magic with playing cards as a guest reacts"
-                  fill
-                  sizes="(min-width: 1024px) 56vw, 100vw"
-                  className="object-contain object-top"
-                  preload
-                />
-              </div>
-              <div id="contact" className="min-w-0 scroll-mt-20">
-                <HomepageContactForm />
-              </div>
-            </div>
-            <div id="clients-hero" className="mt-5 scroll-mt-20 border-y border-white/15 bg-neutral-950 sm:mt-7">
-              <ClientLogoMarquee />
-            </div>
-          </div>
+        <PhotoHero
+          src="/images/edit.png"
+          alt="James Kenyon performing close-up magic as a guest reacts"
+          labelledBy="home-hero-title"
+          fullHeight
+        >
+          <p className="inline-block rounded-full bg-black/40 px-3 py-1 text-xs font-medium sm:text-sm">
+            Austin Magician
+          </p>
+          <h1 id="home-hero-title" className="text-2xl font-bold leading-tight [-webkit-text-stroke:3px_#101010] sm:text-[clamp(2rem,3.1vw,3.5rem)]">
+            Austin-Based Magician for Corporate Events & Trade Shows
+          </h1>
+          <p className="mx-auto max-w-3xl text-sm leading-relaxed text-white [-webkit-text-stroke:2px_#101010] sm:text-base lg:text-lg">
+            Based in Austin, Texas, James Kenyon performs close-up magic, stage shows and corporate entertainment for local events and private parties. Available nationwide for corporate events and trade shows. Explore his Austin magic services.
+          </p>
+        </PhotoHero>
+
+        <section id="contact" className="mx-auto max-w-2xl scroll-mt-20 px-4 py-10">
+          <HomepageContactForm />
         </section>
 
         <PerformanceVideo mode="featured" showBookingLink />
@@ -168,7 +159,6 @@ export default function Home() {
         {/* Seamless Booking Experience Section */}
         <section className="w-full bg-black py-12 sm:py-20 px-4">
           <div className="max-w-5xl mx-auto text-center">
-            <ContactJames city="National" className="inline-block text-white font-semibold px-4 sm:px-6 py-2 sm:py-3 rounded-md transition-colors shadow-lg border border-white/30 hover:border-white/50 text-base sm:text-lg mb-6 sm:mb-8" />
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-3 sm:mb-4">A seamless booking experience</h2>
             <p className="text-base sm:text-lg md:text-xl text-gray-300 mb-8 sm:mb-16 max-w-2xl mx-auto">From initial inquiry to post-event follow-up, we ensure a professional and straightforward process. Whether you're planning a corporate event in <Link href="/cities/austin-magician" className="text-blue-400 hover:text-blue-300 underline">Austin</Link> or need a <Link href="/trade-show" className="text-blue-400 hover:text-blue-300 underline">trade show magician</Link> for your next exhibition, we make booking simple.</p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
@@ -345,7 +335,6 @@ export default function Home() {
         {/* FAQ Section */}
         <section className="w-full bg-black py-20 px-4">
           <div className="max-w-3xl mx-auto text-center">
-                              <ContactJames city="National" className="inline-block text-white font-semibold px-6 py-3 rounded-md transition-colors shadow-lg border border-white/30 hover:border-white/50 text-lg mb-8" />
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Common questions about booking</h2>
             <p className="text-lg md:text-xl text-gray-300 mb-12">Find answers to frequently asked questions about James's performances and booking process.</p>
             <div className="space-y-6">
@@ -399,8 +388,9 @@ export default function Home() {
                 737-235-4182
               </div>
             </div>
-            <div className="flex items-center justify-center">
-              <ContactJames city="National" label="Check Availability" />
+            {/* Right: Contact Form */}
+            <div className="backdrop-blur-sm rounded-2xl p-8 md:p-12 flex flex-col justify-center">
+              <HomepageContactForm />
             </div>
           </div>
         </section>
