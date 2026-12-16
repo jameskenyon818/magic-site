@@ -47,8 +47,8 @@ export default function HomepageContactForm() {
   }
 
   return (
-    <form action="https://formspree.io/f/xvgagbja" method="POST" onSubmit={submit} aria-labelledby="homepage-form-title" className="w-full space-y-3 rounded-xl border border-white/20 bg-neutral-900 p-4 text-white sm:p-5 [color-scheme:dark]">
-      <h2 id="homepage-form-title" className="text-xl font-semibold sm:text-2xl">Check Availability</h2>
+    <form action="https://formspree.io/f/xvgagbja" method="POST" onSubmit={submit} aria-label="Check Availability" className="w-full space-y-3 rounded-xl border border-white/20 bg-neutral-900 p-4 text-white sm:p-5 [color-scheme:dark]">
+      <h2 className="text-xl font-semibold sm:text-2xl">Check Availability</h2>
                 <div className="grid grid-cols-2 gap-x-3 gap-y-2">
                   <label className="block min-w-0 text-xs font-medium text-neutral-200">
                     Name
