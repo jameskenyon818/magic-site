@@ -57,24 +57,20 @@ export default function InquiryForm({ placement }: { placement: 'top' | 'bottom'
         <label className="text-sm font-medium">Name
           <input name="name" autoComplete="name" required className={inputClass} />
         </label>
-        <label className="text-sm font-medium">Email
-          <input name="email" type="email" autoComplete="email" required className={inputClass} />
+        <label className="text-sm font-medium">Phone number
+          <input name="phone" type="tel" autoComplete="tel" required className={inputClass} />
         </label>
-        <label className="text-sm font-medium">Event type
-          <select name="eventType" defaultValue="" required className={inputClass}>
-            <option value="" disabled>Select an event type</option>
-            <option>Corporate event</option>
-            <option>Private party</option>
-            <option>Trade show</option>
-            <option>Wedding</option>
-            <option>Other</option>
+        <label className="text-sm font-medium">Date of event
+          <input name="eventDate" type="date" required className={inputClass} />
+        </label>
+        <label className="text-sm font-medium">Price range
+          <select name="budget" defaultValue="" required className={inputClass}>
+            <option value="" disabled>Select a price range</option>
+            <option>$1,000–$2,500</option>
+            <option>$2,500–$5,000</option>
+            <option>$5,000–$10,000</option>
+            <option>$10,000+</option>
           </select>
-        </label>
-        <label className="text-sm font-medium">Event date (optional)
-          <input name="eventDate" type="date" className={inputClass} />
-        </label>
-        <label className="text-sm font-medium sm:col-span-2">Event details (optional)
-          <textarea name="details" rows={2} placeholder="Venue, guest count, or anything helpful" className={inputClass} />
         </label>
       </div>
       {error && <p role="alert" className="mt-3 text-sm text-red-300">{error}</p>}
