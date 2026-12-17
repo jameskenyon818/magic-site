@@ -9,19 +9,23 @@ const reviews = [
   },
   {
     "name": "Leif Parcell",
-    "quote": "James is incredible! I can’t even explain any of it… is magic real!? I’ve been questioning my entire existence since hiring him for our…"
+    "quote": "I’ve been questioning my entire existence since hiring him for our holiday party. Nobody has stopped talking about it."
   },
   {
     "name": "vernon goler",
     "quote": "We hired james for our end of year retreat. Phenomenal! He worked the crowd and hit everyone. Definitely bringing him back next year!"
   },
   {
-    "name": "B Cocherl",
-    "quote": "Makes magic real. Incredible magician. Hired for my birthday even and best money ever spent."
+    "name": "Siro Rajnath",
+    "quote": "He was sooooooo amazingly deceptive at my birthday party!! Money well spent!!"
   },
   {
-    "name": "Grant Pollet",
-    "quote": "James is an incredibly talented magician! I always love seeing him perform."
+    "name": "Grant Jenkins",
+    "quote": "Saw James at an event, he absolutely blew us away!"
+  },
+  {
+    "name": "Andrea C",
+    "quote": "I had the pleasure of seeing him perform at our Christmas party, and I was absolutely mind-blown!"
   }
 ];
 const reviewsUrl = "https://maps.google.com/maps?cid=9891378986188568815";
