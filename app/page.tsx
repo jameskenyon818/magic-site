@@ -1,6 +1,7 @@
 import PhotoHero from '@/app/components/PhotoHero';
 import PerformanceVideo from '@/app/components/PerformanceVideo';
 import Link from 'next/link';
+import GoogleReviews from './components/GoogleReviews';
 import HomepageContactForm from './components/HomepageContactForm';
 import Image from 'next/image';
 import Navigation from './components/Navigation';
@@ -155,6 +156,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <GoogleReviews />
 
         {/* Seamless Booking Experience Section */}
         <section className="w-full bg-black py-12 sm:py-20 px-4">
