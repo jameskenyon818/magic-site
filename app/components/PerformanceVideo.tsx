@@ -4,9 +4,10 @@ import SilentLoopVideo from './SilentLoopVideo';
 type Props = {
   mode?: 'on-demand' | 'autoplay' | 'featured';
   showBookingLink?: boolean;
+  showClientSection?: boolean;
 };
 
-export default function PerformanceVideo({ mode = 'on-demand', showBookingLink = false }: Props) {
+export default function PerformanceVideo({ mode = 'on-demand', showBookingLink = false, showClientSection = true }: Props) {
   const onDemand = mode === 'on-demand';
   const featured = mode === 'featured';
 
@@ -27,7 +28,7 @@ export default function PerformanceVideo({ mode = 'on-demand', showBookingLink =
           />
         </div>
       </section>
-      <ClientLogoSection showBookingLink={showBookingLink} />
+      {showClientSection && <ClientLogoSection showBookingLink={showBookingLink} />}
     </>
   );
 }

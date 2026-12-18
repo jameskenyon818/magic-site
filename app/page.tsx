@@ -43,7 +43,7 @@ export default function Home() {
           <HomepageContactForm />
         </section>
 
-        <PerformanceVideo mode="featured" showBookingLink />
+        <PerformanceVideo mode="featured" showClientSection={false} />
 
         {/* Performances Section */}
         <section id="performances" className="w-full bg-black py-8 sm:py-20 px-4">
