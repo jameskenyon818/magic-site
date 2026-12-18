@@ -6,7 +6,7 @@ import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import CityFooter from '@/app/components/CityFooter';
-import BottomContactSection from '@/app/components/BottomContactSection';
+import { ServiceBottomContactSection } from '@/app/components/BottomContactSection';
 import FAQSection from '@/app/components/FAQSection';
 import TestimonialsSection from '@/app/components/TestimonialsSection';
 import Navigation from '@/app/components/Navigation';
@@ -223,7 +223,7 @@ export default function OrlandoStageMagicPage() {
       </section>
 
       {/* Bottom Contact Section */}
-      <BottomContactSection />
+      <ServiceBottomContactSection city="Orlando" />
 
       <CityFooter city="Orlando" />
     </main>

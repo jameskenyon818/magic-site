@@ -2,9 +2,8 @@ import PhotoHero from '@/app/components/PhotoHero';
 import PerformanceVideo from '@/app/components/PerformanceVideo';
 import { SITE_URL } from '@/lib/site';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Metadata } from 'next';
-import BottomContactSection from '@/app/components/BottomContactSection';
+import { ServiceBottomContactSection } from '@/app/components/BottomContactSection';
 import FAQSection from '@/app/components/FAQSection';
 import TestimonialsSection from '@/app/components/TestimonialsSection';
 import Navigation from '@/app/components/Navigation';
@@ -134,25 +133,6 @@ export default function LosAngelesTradeShowPage() {
         </div>
       </section>
 
-      {/* Bottom Contact Section with Full Image Background */}
-      <section className="relative min-h-screen">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/img-5400.webp"
-            alt="James Kenyon performing card magic for a group of guests"
-            fill
-            sizes="100vw"
-            className="object-cover"
-            loading="lazy"
-          />
-        </div>
-        <div className="relative z-20 min-h-screen flex items-center justify-center">
-          <div className="max-w-4xl mx-auto px-4 w-full">
-            <BottomContactSection />
-          </div>
-        </div>
-      </section>
-
       <section id="testimonials" className="py-16 px-4">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">What Our Clients Say</h2>
@@ -160,7 +140,7 @@ export default function LosAngelesTradeShowPage() {
         </div>
       </section>
       <FAQSection />
-      <BottomContactSection />
+      <ServiceBottomContactSection city="Los Angeles" />
     </main>
   );
 }

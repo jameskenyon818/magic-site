@@ -2,7 +2,7 @@
 
 import { useRef, useState, type FormEvent } from 'react';
 
-export default function HomepageContactForm() {
+export default function HomepageContactForm({ city = "National", heading = "Check Availability", description }: { city?: string; heading?: string; description?: string }) {
   const busy = useRef(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -13,7 +13,7 @@ export default function HomepageContactForm() {
 
     const form = event.currentTarget;
     const data = new FormData(form);
-    data.set('city', 'National');
+    data.set('city', city);
     data.set('Source Page', window.location.pathname);
     data.set('Landing Page', window.location.href);
     if (document.referrer) data.set('Referrer Page', document.referrer);
@@ -48,7 +48,8 @@ export default function HomepageContactForm() {
 
   return (
     <form action="https://formspree.io/f/xvgagbja" method="POST" onSubmit={submit} aria-label="Check Availability" className="w-full space-y-4 rounded-xl border border-white/20 bg-neutral-900 p-5 text-white sm:p-6 [color-scheme:dark]">
-      <h2 className="text-2xl font-semibold sm:text-3xl">Check Availability</h2>
+      <h2 className="text-2xl font-semibold sm:text-3xl">{heading}</h2>
+      {description && <p className="text-sm leading-relaxed text-neutral-300 sm:text-base">{description}</p>}
                 <div className="grid grid-cols-2 gap-x-3 gap-y-3 sm:gap-x-4">
                   <label className="block min-w-0 text-sm font-medium text-neutral-200">
                     Name

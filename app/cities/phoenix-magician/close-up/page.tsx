@@ -4,7 +4,7 @@ import { SITE_URL } from '@/lib/site';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Metadata } from 'next';
-import BottomContactSection from '@/app/components/BottomContactSection';
+import { ServiceBottomContactSection } from '@/app/components/BottomContactSection';
 import FAQSection from '@/app/components/FAQSection';
 import TestimonialsSection from '@/app/components/TestimonialsSection';
 import Navigation from '@/app/components/Navigation';
@@ -217,9 +217,7 @@ export default function PhoenixCloseUpPage() {
       </section>
 
       {/* Bottom Contact Section */}
-      <section id="contact">
-        <BottomContactSection />
-      </section>
+      <ServiceBottomContactSection city="Phoenix" />
     </main>
   );
 }

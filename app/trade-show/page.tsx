@@ -1,9 +1,8 @@
 import PhotoHero from '@/app/components/PhotoHero';
 import PerformanceVideo from '@/app/components/PerformanceVideo';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Metadata } from 'next';
-import BottomContactSection from '@/app/components/BottomContactSection';
+import { ServiceBottomContactSection } from '@/app/components/BottomContactSection';
 import FAQSection from '@/app/components/FAQSection';
 import TestimonialsSection from '@/app/components/TestimonialsSection';
 import Navigation from '@/app/components/Navigation';
@@ -192,23 +191,8 @@ export default function TradeShowPage() {
         </div>
       </section>
 
-      {/* Bottom Contact Section with Full Image Background */}
-      <section className="relative min-h-screen">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/jameskenyon-magic-0092.webp"
-            alt="Trade show magic performance"
-            fill sizes="100vw"
-            className="object-cover"
-            loading="lazy"
-          />
-        </div>
-        <div className="relative z-20 min-h-screen flex items-center justify-center">
-          <div className="max-w-4xl mx-auto px-4 w-full">
-            <BottomContactSection />
-          </div>
-        </div>
-      </section>
+      {/* Bottom Contact Section */}
+      <ServiceBottomContactSection imageSrc="/images/jameskenyon-magic-0092.webp" imageAlt="James Kenyon performing close-up magic for two guests" />
       <CityFooter city="trade-show" />
     </main>
   );
