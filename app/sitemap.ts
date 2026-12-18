@@ -5,7 +5,7 @@ import { SITE_URL } from '../lib/site';
 export const dynamic = 'force-static';
 
 const landing = ['/', '/about', '/blog', '/clients', '/close-up', '/contact',
-  '/corporate-magician', '/performances', '/stage-magic', '/testimonials', '/trade-show'];
+  '/corporate-magician', '/faq', '/performances', '/stage-magic', '/testimonials', '/trade-show'];
 const cities = ['atlanta', 'austin', 'chicago', 'dallas', 'denver', 'houston', 'los-angeles',
   'miami', 'new-york', 'orlando', 'phoenix', 'san-antonio', 'san-diego', 'tampa'];
 
