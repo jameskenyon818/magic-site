@@ -7,6 +7,7 @@ import Image from 'next/image';
 import { ContactJames } from './components/BookingInquiry';
 import { Metadata } from 'next';
 import CityFooter from './components/CityFooter';
+import { customerTestimonials, customerReviewsUrl } from '@/lib/google-testimonials';
 
 export const metadata: Metadata = {
   title: 'Austin Magician | Corporate & Private Events | James Kenyon',
@@ -288,55 +289,26 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Testimonials Section */}
-        <section id="testimonials" className="w-full bg-black py-20 px-4">
+        {/* Testimonials Section */ }
+        <section id="testimonials" className="w-full bg-black py-12 sm:py-20 px-4">
           <div className="max-w-7xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-center text-white mb-12">
-              Don't take our word for it — hear what <span className="text-[#b0c4de]">event planners and executives</span> say about James's performances
+            <h2 className="text-3xl md:text-4xl font-bold text-center text-white mb-8">
+              What clients and guests say
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {/* Testimonial 1 */}
-              <div className="bg-black rounded-xl border border-gray-800 shadow-lg p-8 flex flex-col items-center text-center">
-                <div className="flex mb-4">{Array(5).fill(0).map((_, i) => (<span key={i} className="text-white text-xl">★</span>))}</div>
-                <p className="italic text-white mb-6">"James's performance was the highlight of our annual conference. His ability to engage our audience and incorporate our brand messaging was exceptional."</p>
-                <div className="font-bold text-white">Aiden Nakamura</div>
-                <div className="text-gray-400 text-sm">Event Director, Pinnacle Solutions</div>
-              </div>
-              {/* Testimonial 2 */}
-              <div className="bg-black rounded-xl border border-gray-800 shadow-lg p-8 flex flex-col items-center text-center">
-                <div className="flex mb-4">{Array(5).fill(0).map((_, i) => (<span key={i} className="text-white text-xl">★</span>))}</div>
-                <p className="italic text-white mb-6">"We've hired many entertainers over the years, but none have delivered the level of sophistication and audience engagement that James provided."</p>
-                <div className="font-bold text-white">Leila Patel</div>
-                <div className="text-gray-400 text-sm">Marketing Manager, Horizon Media Group</div>
-              </div>
-              {/* Testimonial 3 */}
-              <div className="bg-black rounded-xl border border-gray-800 shadow-lg p-8 flex flex-col items-center text-center">
-                <div className="flex mb-4">{Array(5).fill(0).map((_, i) => (<span key={i} className="text-white text-xl">★</span>))}</div>
-                <p className="italic text-white mb-6">"James seamlessly incorporated our product messaging into his performance, making it both entertaining and impactful for our sales conference."</p>
-                <div className="font-bold text-white">Marcus Chen</div>
-                <div className="text-gray-400 text-sm">Chief Marketing Officer, Lakefront Partners</div>
-              </div>
-              {/* Testimonial 4 */}
-              <div className="bg-black rounded-xl border border-gray-800 shadow-lg p-8 flex flex-col items-center text-center">
-                <div className="flex mb-4">{Array(5).fill(0).map((_, i) => (<span key={i} className="text-white text-xl">★</span>))}</div>
-                <p className="italic text-white mb-6">"Our trade show booth saw 45% more traffic when James was performing. His ability to attract and engage potential clients was remarkable."</p>
-                <div className="font-bold text-white">Sophia Rodriguez</div>
-                <div className="text-gray-400 text-sm">Event Manager</div>
-              </div>
-              {/* Testimonial 5 */}
-              <div className="bg-black rounded-xl border border-gray-800 shadow-lg p-8 flex flex-col items-center text-center">
-                <div className="flex mb-4">{Array(5).fill(0).map((_, i) => (<span key={i} className="text-white text-xl">★</span>))}</div>
-                <p className="italic text-white mb-6">"James's virtual show for our remote team was exactly what we needed. Interactive, engaging, and it brought everyone together despite the distance."</p>
-                <div className="font-bold text-white">Jamal Washington</div>
-                <div className="text-gray-400 text-sm">HR Director</div>
-              </div>
-              {/* Testimonial 6 */}
-              <div className="bg-black rounded-xl border border-gray-800 shadow-lg p-8 flex flex-col items-center text-center">
-                <div className="flex mb-4">{Array(5).fill(0).map((_, i) => (<span key={i} className="text-white text-xl">★</span>))}</div>
-                <p className="italic text-white mb-6">"The level of professionalism from initial contact to post-event follow-up was exceptional. James and his team are true professionals."</p>
-                <div className="font-bold text-white">Olivia Nguyen</div>
-                <div className="text-gray-400 text-sm">Events Coordinator</div>
-              </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+              {customerTestimonials.map(({ name, quote }) => (
+                <figure key={name} className="bg-black rounded-xl border border-gray-800 shadow-lg p-6 flex flex-col items-center text-center">
+                  <span role="img" aria-label="5 out of 5 stars" className="text-white text-xl tracking-wider mb-3">★★★★★</span>
+                  <blockquote className="italic text-white mb-4">&ldquo;{quote}&rdquo;</blockquote>
+                  <figcaption className="mt-auto">
+                    <div className="font-bold text-white">{name}</div>
+                    <div className="text-gray-400 text-sm">Google review</div>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+            <div className="mt-6 text-center">
+              <a href={customerReviewsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center font-semibold text-white underline underline-offset-4 hover:text-gray-300">Read all Google reviews</a>
             </div>
           </div>
         </section>
