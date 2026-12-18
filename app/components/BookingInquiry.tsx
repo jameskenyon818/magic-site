@@ -83,10 +83,10 @@ function EventCalendar({ dates, onChange }: { dates: string[]; onChange: (dates:
 
 const InquiryContext = createContext<(city?: string) => void>(() => {});
 
-export function ContactJames({ className, city, onClick, label = 'Start My Inquiry' }: { className?: string; city?: string; onClick?: () => void; label?: string }) {
+export function ContactJames({ className, city, onClick, label = 'Start My Inquiry', allowOnHomepage = false }: { className?: string; city?: string; onClick?: () => void; label?: string; allowOnHomepage?: boolean }) {
   const openInquiry = useContext(InquiryContext);
   const pathname = usePathname();
-  if (pathname === '/') return null;
+  if (pathname === '/' && !allowOnHomepage) return null;
   return (
     <button type="button" className={className ? `${className} bg-white! text-black! hover:bg-neutral-200!` : primaryClass} onClick={() => {
       onClick?.();

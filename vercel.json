@@ -384,11 +384,6 @@
       "permanent": true
     },
     {
-      "source": "/faq",
-      "destination": "/",
-      "permanent": true
-    },
-    {
       "source": "/reviews",
       "destination": "/testimonials",
       "permanent": true

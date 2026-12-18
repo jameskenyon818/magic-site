@@ -4,7 +4,7 @@ import Link from 'next/link';
 import GoogleReviews from './components/GoogleReviews';
 import HomepageContactForm from './components/HomepageContactForm';
 import Image from 'next/image';
-import Navigation from './components/Navigation';
+import { ContactJames } from './components/BookingInquiry';
 import { Metadata } from 'next';
 import CityFooter from './components/CityFooter';
 
@@ -21,7 +21,6 @@ export default function Home() {
   return (
     <>
       <main className="min-h-screen">
-        <Navigation />
         <PhotoHero
           src="/images/homepage-hero.webp"
           alt="James Kenyon performing close-up magic as a guest reacts"
@@ -154,6 +153,9 @@ export default function Home() {
                 </div>
               </div>
             </div>
+            <div className="mt-8 text-center">
+              <ContactJames allowOnHomepage label="Contact James" className="inline-flex items-center justify-center rounded-full px-8 py-3 font-semibold shadow-lg transition-colors" />
+            </div>
           </div>
         </section>
 
@@ -243,6 +245,9 @@ export default function Home() {
               With over a decade of experience performing for Fortune 500 companies and at prestigious events and worldwide, James Kenyon has established himself as the premier choice for corporate entertainment.<br /><br />
               Combining sophisticated sleight of hand, psychological illusions, and engaging storytelling, James creates unforgettable moments that align with your brand message and event objectives.
             </p>
+            <div className="mb-8 [paint-order:normal] [-webkit-text-stroke:0]">
+              <ContactJames allowOnHomepage label="Contact James" className="inline-flex items-center justify-center rounded-full px-8 py-3 font-semibold shadow-lg transition-colors" />
+            </div>
             <ul className="space-y-6 mb-8 w-full flex flex-col items-center">
               <li className="flex items-start space-x-4">
                 <span className="text-2xl">🏆</span>
