@@ -23,22 +23,20 @@ export default function ThankYouPage() {
         </p>
       </header>
 
-      <section aria-label="See James in action" className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-5 px-4 md:grid-cols-2 md:gap-6">
-        <div>
-          <h2 className="mb-3 text-lg font-semibold">Watch my show reel</h2>
-          <div className="aspect-video overflow-hidden rounded-2xl border border-white/15 bg-neutral-950">
-            <SilentLoopVideo className="block h-full w-full object-contain" />
-          </div>
-        </div>
-        <div>
-          <h2 className="mb-3 text-lg font-semibold">A glimpse of past events</h2>
-          <ThankYouPhotoReel />
+      <section aria-label="James Kenyon show reel" className="mx-auto w-full max-w-7xl px-3 sm:px-6">
+        <div className="aspect-video overflow-hidden rounded-2xl border border-white/15 bg-neutral-950">
+          <SilentLoopVideo className="block h-full w-full object-contain" />
         </div>
       </section>
 
       <section aria-labelledby="thank-you-clients" className="mx-auto mt-12 w-full max-w-6xl overflow-hidden pb-8 text-center sm:mt-14">
         <h2 id="thank-you-clients" className="mb-4 px-4 text-2xl font-semibold">Trusted by industry leaders</h2>
         <ClientLogoMarquee />
+      </section>
+
+      <section aria-labelledby="thank-you-photos" className="mx-auto mb-12 w-full max-w-4xl px-4 sm:mb-14">
+        <h2 id="thank-you-photos" className="mb-4 text-center text-2xl font-semibold">A glimpse of past events</h2>
+        <ThankYouPhotoReel />
       </section>
 
       <GoogleReviews />

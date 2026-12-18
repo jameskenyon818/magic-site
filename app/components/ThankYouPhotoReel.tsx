@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const photos = [
   { src: '/images/homepage-hero.webp', alt: 'James Kenyon performing close-up magic as a guest reacts' },
@@ -16,33 +16,53 @@ const photos = [
 export default function ThankYouPhotoReel() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [nearViewport, setNearViewport] = useState(false);
+  const reelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const reel = reelRef.current;
+    if (!reel) return;
+    if (!('IntersectionObserver' in window)) {
+      setNearViewport(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      setNearViewport(entry.isIntersecting);
+    }, { rootMargin: '200px 0px' });
+    observer.observe(reel);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!nearViewport || paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const interval = window.setInterval(() => {
       setIndex(current => (current + 1) % photos.length);
     }, 3000);
     return () => window.clearInterval(interval);
-  }, [paused]);
+  }, [nearViewport, paused]);
 
   function move(offset: number) {
     setIndex(current => (current + offset + photos.length) % photos.length);
   }
 
   return (
-    <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-neutral-950">
-      {photos.map((photo, i) => (
+    <div ref={reelRef} className="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-neutral-950">
+      {photos.map((photo, i) => {
+        const next = (index + 1) % photos.length;
+        const previous = (index - 1 + photos.length) % photos.length;
+        if (i !== index && (!nearViewport || (i !== next && i !== previous))) return null;
+        return (
         <Image
           key={photo.src}
           src={photo.src}
           alt={i === index ? photo.alt : ''}
           aria-hidden={i !== index}
           fill
-          sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1152px) 50vw, 544px"
-          loading={i === 0 ? 'eager' : 'lazy'}
+          sizes="(max-width: 896px) calc(100vw - 32px), 864px"
+          loading={nearViewport ? 'eager' : 'lazy'}
           className={`object-cover transition-opacity duration-500 motion-reduce:transition-none ${i === index ? 'opacity-100' : 'opacity-0'}`}
         />
-      ))}
+      ); })}
       <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-black/85 to-transparent p-3 pt-10">
         <button type="button" aria-label="Previous photo" onClick={() => move(-1)} className="flex h-10 w-10 items-center justify-center rounded-full border border-white/50 bg-black/60 text-2xl text-white hover:bg-black">‹</button>
         <div className="flex items-center gap-2" aria-label={`Photo ${index + 1} of ${photos.length}`}>
