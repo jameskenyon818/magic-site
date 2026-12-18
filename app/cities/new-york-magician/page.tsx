@@ -4,7 +4,6 @@ import Link from 'next/link';
 import QuoteForm from '../../components/QuoteForm';
 import Image from 'next/image';
 import { Metadata } from 'next';
-import Head from 'next/head';
 import CityFooter from '@/app/components/CityFooter';
 import CityHero from '@/app/components/CityHero';
 import PerformancesSection from '@/app/components/PerformancesSection';
@@ -32,9 +31,6 @@ export const metadata: Metadata = {
 export default function NewYorkMagicianPage() {
   return (
     <>
-      <Head>
-        <link rel="preload" as="image" href="/images/hero.webp" type="image/webp" />
-      </Head>
       <main className="min-h-screen text-white">
         <CityHero cityName="New York" heroImage="/images/hero.webp" />
         <ClientQuoteForm city="New York" />

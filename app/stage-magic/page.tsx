@@ -193,7 +193,7 @@ export default function StageShowPage() {
             alt="Stage magic performance"
             fill
             className="object-cover"
-            priority
+            loading="lazy"
           />
         </div>
         <div className="relative z-20 min-h-screen flex items-center justify-center">

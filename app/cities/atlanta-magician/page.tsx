@@ -3,7 +3,6 @@ import { SITE_URL } from '@/lib/site';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
-import Head from 'next/head';
 import { Metadata } from 'next';
 import CityFooter from '@/app/components/CityFooter';
 import CityHero from '@/app/components/CityHero';
@@ -34,9 +33,6 @@ export const metadata: Metadata = {
 export default function AtlantaMagicianPage() {
   return (
     <>
-      <Head>
-        <link rel="preload" as="image" href="/images/hero.webp" type="image/webp" />
-      </Head>
       <AtlantaStructuredData />
       <main className="min-h-screen text-white">
         <CityHero cityName="Atlanta" heroImage="/images/hero.webp" />

@@ -14,7 +14,7 @@ export const metadata = {
     type: 'article',
     images: [
       {
-        url: "/images/IMG_5400.JPG",
+        url: "/images/img-5400-og.jpg",
         width: 1200,
         height: 630,
         alt: "James Kenyon Magic - Denver Corporate Magic Events",
@@ -40,7 +40,7 @@ export default function DenverCorporateMagicGuide() {
         slug="denver-corporate-magic-guide"
         datePublished="2019-05-10"
         dateModified="2019-05-10"
-        image="/images/IMG_5400.JPG"
+        image="/images/img-5400-og.jpg"
       />
       <BreadcrumbSchema
         title="Denver Corporate Magic Guide: Mile High Business Entertainment"
@@ -81,7 +81,7 @@ export default function DenverCorporateMagicGuide() {
             <figure>
               <div
                 className="aspect-video bg-cover bg-center bg-no-repeat"
-                style={{ backgroundImage: "url('/images/IMG_5400.JPG')", backgroundPosition: "center center" }}
+                style={{ backgroundImage: "url('/images/img-5400.webp')", backgroundPosition: "center center" }}
               />
               <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
                 James Kenyon performing corporate magic in Denver

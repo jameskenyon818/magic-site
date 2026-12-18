@@ -168,7 +168,7 @@ export default function BoothScriptScheduleDemos() {
               <figure>
                 <div
                   className="aspect-video bg-cover bg-center bg-no-repeat"
-                  style={{ backgroundImage: "url('/images/IMG_5400.JPG')", backgroundPosition: "center center" }}
+                  style={{ backgroundImage: "url('/images/img-5400.webp')", backgroundPosition: "center center" }}
                 />
                 <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
                   Handling objections and closing more demos

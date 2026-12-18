@@ -5,7 +5,7 @@ export default function BottomContactSection() {
   return (
     <section id="contact" className="relative isolate w-full overflow-hidden bg-black px-4 pb-12 pt-[max(40%,6rem)] sm:pb-20">
       <div className="absolute inset-x-0 top-0 aspect-[3/2]">
-        <Image src="/images/IMG_5400.JPG" alt="James Kenyon performing card magic for a group of guests" fill className="object-cover object-top" sizes="100vw" priority />
+        <Image src="/images/img-5400.webp" alt="James Kenyon performing card magic for a group of guests" fill className="object-cover object-top" sizes="100vw" loading="lazy" />
       </div>
       <div className="relative mx-auto max-w-xl rounded-2xl border border-white/20 bg-neutral-950/95 p-6 text-center text-white sm:p-10">
         <h2 className="text-3xl font-bold sm:text-4xl">Check availability for your event</h2>

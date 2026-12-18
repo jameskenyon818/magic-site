@@ -91,7 +91,7 @@ export default function LosAngelesStageMagicPage() {
             alt="Stage magic background"
             fill
             className="object-cover"
-            priority
+            loading="lazy"
           />
         </div>
         <div className="max-w-4xl mx-auto relative z-10">

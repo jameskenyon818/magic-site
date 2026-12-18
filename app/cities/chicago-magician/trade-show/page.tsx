@@ -138,11 +138,12 @@ export default function ChicagoTradeShowPage() {
       <section className="relative min-h-screen">
         <div className="absolute inset-0">
           <Image
-            src="/images/IMG_5400.JPG"
-            alt="Trade show magic performance"
+            src="/images/img-5400.webp"
+            alt="James Kenyon performing card magic for a group of guests"
             fill
+            sizes="100vw"
             className="object-cover"
-            priority
+            loading="lazy"
           />
         </div>
         <div className="relative z-20 min-h-screen flex items-center justify-center">

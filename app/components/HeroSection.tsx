@@ -25,7 +25,7 @@ export default function HeroSection({
           alt={title}
           fill
           className="object-cover"
-          priority
+          loading="eager"
         />
         <div className="absolute inset-0 bg-black/50" />
       </div>

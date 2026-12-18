@@ -86,7 +86,7 @@ export default function SanAntonioCloseUpPage() {
             alt="Close-up magic background"
             fill
             className="object-contain"
-            priority
+            loading="lazy"
           />
         </div>
         <div className="max-w-4xl mx-auto relative z-10">

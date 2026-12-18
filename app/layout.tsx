@@ -41,9 +41,9 @@ export const metadata: Metadata = {
         alt: 'James Kenyon performing stage magic',
       },
       {
-        url: 'https://www.jameskenyonmagic.com/images/IMG_5400.JPG',
+        url: 'https://www.jameskenyonmagic.com/images/img-5400-og.jpg',
         width: 1200,
-        height: 800,
+        height: 630,
         alt: 'James Kenyon close-up magic performance',
       },
     ],
@@ -205,7 +205,7 @@ export default function RootLayout({
               "image": [
                 "https://www.jameskenyonmagic.com/images/hero.webp",
                 "https://www.jameskenyonmagic.com/images/Untitled Project.jpg",
-                "https://www.jameskenyonmagic.com/images/IMG_5400.JPG"
+                "https://www.jameskenyonmagic.com/images/img-5400-og.jpg"
               ],
               "description": "Professional corporate magician James Kenyon specializes in trade shows, corporate events, and private parties.",
               "sameAs": [

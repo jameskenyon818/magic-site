@@ -200,7 +200,7 @@ export default function TradeShowPage() {
             alt="Trade show magic performance"
             fill
             className="object-cover"
-            priority
+            loading="lazy"
           />
         </div>
         <div className="relative z-20 min-h-screen flex items-center justify-center">

@@ -377,7 +377,7 @@ export default function Home() {
 
         {/* Contact Section (split screen) */}
         <section className="relative isolate w-full overflow-hidden bg-black px-4 pb-12 pt-[max(40%,6rem)] sm:pb-20">
-          <img src="/images/IMG_5400.JPG" alt="Contact" className="absolute inset-x-0 top-0 aspect-[3/2] w-full object-cover object-top" />
+          <Image src="/images/img-5400.webp" alt="James Kenyon performing card magic for a group of guests" width={1920} height={1281} sizes="100vw" loading="lazy" className="absolute inset-x-0 top-0 aspect-[3/2] w-full object-cover object-top" />
           <div className="relative z-20 w-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
             {/* Left: Prompt */}
             <div className="flex flex-col items-center justify-center text-center md:text-left px-8 py-8 [paint-order:stroke_fill]">

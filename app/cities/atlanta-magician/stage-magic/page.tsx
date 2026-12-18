@@ -86,11 +86,12 @@ export default function AtlantaStageMagicPage() {
       <section className="py-16 px-4 relative">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/IMG_5400.JPG"
-            alt="Stage magic background"
+            src="/images/img-5400.webp"
+            alt="James Kenyon performing card magic for a group of guests"
             fill
+            sizes="100vw"
             className="object-cover"
-            priority
+            loading="lazy"
           />
         </div>
         <div className="max-w-4xl mx-auto relative z-10">

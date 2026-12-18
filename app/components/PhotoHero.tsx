@@ -24,7 +24,7 @@ export default function PhotoHero({ src, alt, labelledBy, fullHeight = false, sh
       className={`relative isolate flex flex-col justify-end overflow-hidden bg-black px-4 text-center text-white ${layout}`}
     >
       <div className={photoFrame}>
-        <Image src={src} alt={alt} fill sizes="100vw" className={photoPosition} priority quality={100} />
+        <Image src={src} alt={alt} fill sizes="100vw" className={photoPosition} priority={src === "/images/edit.png"} loading={src === "/images/edit.png" ? undefined : "eager"} quality={100} />
       </div>
       <div className="relative isolate mx-auto w-full max-w-6xl space-y-3 [paint-order:stroke_fill] sm:space-y-4">
         {shadeCopy && (
