@@ -39,7 +39,7 @@ export default function Home() {
           </p>
         </PhotoHero>
 
-        <section id="contact" className="mx-auto max-w-2xl scroll-mt-20 px-4 py-10">
+        <section id="contact" className="mx-auto max-w-3xl scroll-mt-20 px-4 py-10">
           <HomepageContactForm />
         </section>
 
@@ -316,7 +316,7 @@ export default function Home() {
         {/* Contact Section (split screen) */}
         <section className="relative isolate w-full overflow-hidden bg-black px-4 pb-12 pt-[max(40%,6rem)] sm:pb-20">
           <Image src="/images/img-5400.webp" alt="James Kenyon performing card magic for a group of guests" width={1920} height={1281} sizes="100vw" loading="lazy" className="absolute inset-x-0 top-0 aspect-[3/2] w-full object-cover object-top" />
-          <div className="relative z-20 w-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+          <div className="relative z-20 w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-6 lg:gap-8 items-stretch">
             {/* Left: Prompt */}
             <div className="flex flex-col items-center justify-center text-center md:text-left px-8 py-8 [paint-order:stroke_fill]">
               <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 [-webkit-text-stroke:3px_#101010]">Ready to amaze your guests?</h2>
@@ -330,7 +330,7 @@ export default function Home() {
               </div>
             </div>
             {/* Right: Contact Form */}
-            <div className="backdrop-blur-sm rounded-2xl p-8 md:p-12 flex flex-col justify-center">
+            <div className="backdrop-blur-sm rounded-2xl p-0 sm:p-3 md:p-5 flex flex-col justify-center">
               <HomepageContactForm />
             </div>
           </div>
