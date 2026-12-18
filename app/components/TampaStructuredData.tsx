@@ -3,7 +3,7 @@ export default function TampaStructuredData() {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "James Kenyon | Corporate Magician in Tampa",
-    "image": "https://www.jameskenyonmagic.com/images/edit.png",
+    "image": "https://www.jameskenyonmagic.com/images/homepage-hero-og.jpg",
     "description": "Hire James Kenyon, Tampa's premier corporate magician for corporate events, trade shows, and private parties. World-class entertainment that leaves lasting impressions.",
     "address": {
       "@type": "PostalAddress",

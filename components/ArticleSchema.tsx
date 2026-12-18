@@ -19,7 +19,7 @@ export default function ArticleSchema({
   slug,
   datePublished,
   dateModified,
-  image = "/images/hero.webp",
+  image = "/images/homepage-hero-og.jpg",
   author = {
     name: "James Kenyon",
     url: "https://www.jameskenyonmagic.com/about"

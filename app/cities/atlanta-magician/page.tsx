@@ -35,7 +35,7 @@ export default function AtlantaMagicianPage() {
     <>
       <AtlantaStructuredData />
       <main className="min-h-screen text-white">
-        <CityHero cityName="Atlanta" heroImage="/images/hero.webp" />
+        <CityHero cityName="Atlanta" heroImage="/images/homepage-hero.webp" />
         <ClientQuoteForm city="Atlanta" />
 
         <PerformanceVideo mode="featured" />

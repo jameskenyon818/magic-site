@@ -29,7 +29,7 @@ export default function ChicagoMagicianPage() {
   return (
     <>
       <main className="min-h-screen text-white">
-        <CityHero cityName="Chicago" heroImage="/images/hero.webp" />
+        <CityHero cityName="Chicago" heroImage="/images/homepage-hero.webp" />
         <ClientQuoteForm city="Chicago" />
 
         <PerformanceVideo mode="featured" />

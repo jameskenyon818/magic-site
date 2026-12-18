@@ -23,7 +23,7 @@ export default function CorporateMagicianPage() {
     <main className="min-h-screen bg-black text-white pt-16">
       <Navigation />
       {/* Hero Section */}
-      <PhotoHero src="/images/image about.jpg" alt="Corporate magician performance" labelledBy="page-hero-title">
+      <PhotoHero src="/images/image-about.webp" alt="Corporate magician performance" labelledBy="page-hero-title">
         <h1 id="page-hero-title" className="text-2xl font-bold leading-tight [-webkit-text-stroke:3px_#101010] sm:text-4xl lg:text-5xl">
           Corporate Magician
         </h1>
@@ -218,9 +218,9 @@ export default function CorporateMagicianPage() {
       <section className="relative min-h-screen">
         <div className="absolute inset-0">
           <Image
-            src="/images/JamesKenyon_Magic_0092.jpg"
+            src="/images/jameskenyon-magic-0092.webp"
             alt="Corporate magician performance"
-            fill
+            fill sizes="100vw"
             className="object-cover"
             loading="lazy"
           />

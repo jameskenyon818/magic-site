@@ -32,7 +32,7 @@ export default function SanDiegoMagicianPage() {
   return (
     <>
       <main className="min-h-screen text-white">
-        <CityHero cityName="San Diego" heroImage="/images/hero.webp" />
+        <CityHero cityName="San Diego" heroImage="/images/homepage-hero.webp" />
         <ClientQuoteForm city="San Diego" />
 
         <PerformanceVideo mode="featured" />

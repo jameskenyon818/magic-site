@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     siteName: 'James Kenyon Magic',
     images: [
       {
-        url: `${siteUrl}/images/hero.webp`,
+        url: `${siteUrl}/images/homepage-hero-og.jpg`,
         width: 1200,
         height: 630,
         alt: 'Tampa Magician James Kenyon',
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Tampa Magician Near Me | Corporate Events & Private Parties | James Kenyon Magic',
     description: 'Looking for a Tampa magician near me? James Kenyon Magic is your top choice for corporate events, private parties, and trade shows in Tampa. Professional magician available for hire.',
-    images: [`${siteUrl}/images/hero.webp`],
+    images: [`${siteUrl}/images/homepage-hero-og.jpg`],
   },
 };
 
@@ -66,7 +66,7 @@ export default function TampaMagicianPage() {
   return (
     <>
       <main className="min-h-screen text-white">
-        <CityHero cityName="Tampa" heroImage="/images/hero.webp" />
+        <CityHero cityName="Tampa" heroImage="/images/homepage-hero.webp" />
         <ClientQuoteForm city="Tampa" />
 
         <PerformanceVideo mode="featured" />

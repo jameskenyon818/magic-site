@@ -35,7 +35,7 @@ function generatePostTemplate(options: PostOptions): string {
 
   const keywordsString = keywords.map(k => `"${k}"`).join(', ');
   const canonicalUrl = `/blog/${slug}`;
-  const imageUrl = '/images/hero.webp';
+  const imageUrl = '/images/homepage-hero-og.jpg';
 
   return `export const metadata = {
   title: "${title}",

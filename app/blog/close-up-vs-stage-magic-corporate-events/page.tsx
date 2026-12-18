@@ -14,7 +14,7 @@ export const metadata = {
     type: "article",
     images: [
       {
-        url: "/images/hero.webp",
+        url: "/images/homepage-hero-og.jpg",
         width: 1200,
         height: 630,
         alt: "James Kenyon Magic - Close-Up vs Stage Magic",
@@ -39,7 +39,7 @@ export default function CloseUpVsStageMagic() {
         slug="close-up-vs-stage-magic-corporate-events"
         datePublished="2025-01-22"
         dateModified="2025-01-22"
-        image="/images/hero.webp"
+        image="/images/homepage-hero-og.jpg"
       />
       <BreadcrumbSchema
         title="Close-Up Magic vs. Stage Magic: Which is Right for Your Corporate Event?"
@@ -117,7 +117,7 @@ export default function CloseUpVsStageMagic() {
             <figure>
               <div
                 className="aspect-video bg-cover bg-center bg-no-repeat"
-                style={{ backgroundImage: "url('/images/IMG_5399.JPG')", backgroundPosition: "center center" }}
+                style={{ backgroundImage: "url('/images/img-5399.webp')", backgroundPosition: "center center" }}
               />
               <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
                 Close-up magic creates natural conversation and connection
@@ -263,7 +263,7 @@ export default function CloseUpVsStageMagic() {
             <figure>
               <div
                 className="aspect-video bg-cover bg-center bg-no-repeat"
-                style={{ backgroundImage: "url('/images/IMG_5401.JPG')", backgroundPosition: "center center" }}
+                style={{ backgroundImage: "url('/images/img-5401.webp')", backgroundPosition: "center center" }}
               />
               <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
                 Both styles create memorable moments for your guests
@@ -275,7 +275,7 @@ export default function CloseUpVsStageMagic() {
             <figure>
               <div
                 className="aspect-video bg-cover bg-center bg-no-repeat"
-                style={{ backgroundImage: "url('/images/IMG_5403.JPG')", backgroundPosition: "center center" }}
+                style={{ backgroundImage: "url('/images/img-5403.webp')", backgroundPosition: "center center" }}
               />
               <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
                 Finding the perfect entertainment style for your event

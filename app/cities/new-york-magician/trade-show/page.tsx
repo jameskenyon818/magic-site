@@ -23,7 +23,7 @@ export default function NewYorkTradeShowPage() {
   return (
     <main className="min-h-screen bg-black text-white pt-16">
       {/* Hero Section - fully visible image, no overlay */}
-      <PhotoHero src="/images/IMG_5401.JPG" alt="Trade show magic performance in New York" labelledBy="page-hero-title">
+      <PhotoHero src="/images/img-5401.webp" alt="Trade show magic performance in New York" labelledBy="page-hero-title">
         <h1 id="page-hero-title" className="text-2xl font-bold leading-tight [-webkit-text-stroke:3px_#101010] sm:text-4xl lg:text-5xl">
           Trade Show Magic in New York
         </h1>

@@ -22,7 +22,7 @@ export default function BlogIndex() {
   return (
     <main className="min-h-screen bg-black pt-16 text-white">
       <PhotoHero
-        src="/images/JamesKenyon_Magic_0092.jpg"
+        src="/images/jameskenyon-magic-0092.webp"
         alt="James Kenyon performing close-up magic for two guests"
         labelledBy="blog-title"
       >

@@ -14,7 +14,7 @@ export const metadata = {
     type: 'article',
     images: [
       {
-        url: "/images/JamesKenyon_Magic_0092.jpg",
+        url: "/images/jameskenyon-magic-0092-og.jpg",
         width: 1200,
         height: 630,
         alt: "James Kenyon Magic - New York Corporate Magic Events",
@@ -40,7 +40,7 @@ export default function NewYorkCorporateMagicGuide() {
         slug="new-york-corporate-magic-guide"
         datePublished="2023-09-14"
         dateModified="2023-09-14"
-        image="/images/JamesKenyon_Magic_0092.jpg"
+        image="/images/jameskenyon-magic-0092-og.jpg"
       />
       <BreadcrumbSchema
         title="New York Corporate Magic Guide: Wall Street to Broadway Business Events"
@@ -81,7 +81,7 @@ export default function NewYorkCorporateMagicGuide() {
             <figure>
               <div
                 className="aspect-video bg-cover bg-center bg-no-repeat"
-                style={{ backgroundImage: "url('/images/JamesKenyon_Magic_0092.jpg')", backgroundPosition: "center center" }}
+                style={{ backgroundImage: "url('/images/jameskenyon-magic-0092.webp')", backgroundPosition: "center center" }}
               />
               <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
                 James Kenyon performing corporate magic in New York
@@ -104,9 +104,9 @@ export default function NewYorkCorporateMagicGuide() {
           {/* Second Image */}
           <div className="relative w-full h-48 md:h-64 rounded-xl overflow-hidden mb-8">
             <Image 
-              src="/images/IMG_0007.PNG" 
+              src="/images/img-0007.webp"
               alt="Corporate magic performance at NYC venue" 
-              fill
+              fill sizes="(max-width: 896px) 100vw, 896px"
               className="object-cover"
             />
             <div className="absolute inset-0 bg-black bg-opacity-20"></div>
@@ -314,9 +314,9 @@ export default function NewYorkCorporateMagicGuide() {
           {/* Third Image */}
           <div className="relative w-full h-48 md:h-64 rounded-xl overflow-hidden mb-8">
             <Image 
-              src="/images/IMG_0008.PNG" 
+              src="/images/img-0008.webp"
               alt="New York corporate event with magic entertainment" 
-              fill
+              fill sizes="(max-width: 896px) 100vw, 896px"
               className="object-cover"
             />
             <div className="absolute inset-0 bg-black bg-opacity-20"></div>

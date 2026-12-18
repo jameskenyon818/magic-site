@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 export default function MiamiMagicianPage() {
   return (
     <main className="min-h-screen text-white">
-      <CityHero cityName="Miami" heroImage="/images/hero.webp" />
+      <CityHero cityName="Miami" heroImage="/images/homepage-hero.webp" />
       <ClientQuoteForm city="Miami" />
 
       <PerformanceVideo mode="featured" />

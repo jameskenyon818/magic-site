@@ -7,7 +7,7 @@ export default function MiamiStructuredData() {
           "@context": "https://schema.org",
           "@type": "LocalBusiness",
           "name": "James Kenyon | Corporate Magician in Miami",
-          "image": "https://www.jameskenyonmagic.com/images/edit.png",
+          "image": "https://www.jameskenyonmagic.com/images/homepage-hero-og.jpg",
           "description": "Hire James Kenyon, Miami's premier corporate magician, for unforgettable entertainment at your next event. Specializing in close-up magic, stage shows, and trade show performances.",
           "address": {
             "@type": "PostalAddress",

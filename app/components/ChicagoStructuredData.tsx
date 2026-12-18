@@ -4,7 +4,7 @@ export default function ChicagoStructuredData() {
     "@type": "LocalBusiness",
     "name": "James Kenyon - Chicago Corporate Magician",
     "description": "Professional corporate magician and entertainer in Chicago, specializing in corporate events, trade shows, and private parties.",
-    "image": "https://www.jameskenyonmagic.com/images/edit.png",
+    "image": "https://www.jameskenyonmagic.com/images/homepage-hero-og.jpg",
     "url": "https://www.jameskenyonmagic.com/cities/chicago-magician",
     "telephone": "+1-512-555-0123",
     "address": {

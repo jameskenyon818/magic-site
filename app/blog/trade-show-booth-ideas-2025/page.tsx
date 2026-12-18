@@ -13,7 +13,7 @@ export const metadata = {
     type: "article",
     images: [
       {
-        url: "/images/hero.webp",
+        url: "/images/homepage-hero-og.jpg",
         width: 1200,
         height: 630,
         alt: "James Kenyon Magic - Trade Show Booth Ideas",
@@ -38,7 +38,7 @@ export default function TradeShowBoothIdeas2025() {
         slug="trade-show-booth-ideas-2025"
         datePublished="2025-01-15"
         dateModified="2025-01-15"
-        image="/images/hero.webp"
+        image="/images/homepage-hero-og.jpg"
       />
       <BreadcrumbSchema
         title="5 Trade Show Booth Ideas That Actually Work in 2025"
@@ -83,7 +83,7 @@ export default function TradeShowBoothIdeas2025() {
             <figure>
               <div
                 className="aspect-video bg-cover bg-center bg-no-repeat"
-                style={{ backgroundImage: "url('/images/IMG_5399.JPG')", backgroundPosition: "center center" }}
+                style={{ backgroundImage: "url('/images/img-5399.webp')", backgroundPosition: "center center" }}
               />
               <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
                 Pattern interrupt stops attendees in their tracks
@@ -160,7 +160,7 @@ export default function TradeShowBoothIdeas2025() {
             <figure>
               <div
                 className="aspect-video bg-cover bg-center bg-no-repeat"
-                style={{ backgroundImage: "url('/images/IMG_5401.JPG')", backgroundPosition: "center center" }}
+                style={{ backgroundImage: "url('/images/img-5401.webp')", backgroundPosition: "center center" }}
               />
               <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
                 Measuring success at your trade show booth

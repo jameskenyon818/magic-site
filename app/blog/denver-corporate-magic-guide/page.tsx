@@ -104,9 +104,9 @@ export default function DenverCorporateMagicGuide() {
           {/* Second Image */}
           <div className="relative w-full h-48 md:h-64 rounded-xl overflow-hidden mb-8">
             <Image 
-              src="/images/edit4.png" 
+              src="/images/edit4.webp"
               alt="Corporate magic performance at Denver venue" 
-              fill
+              fill sizes="(max-width: 896px) 100vw, 896px"
               className="object-cover"
             />
             <div className="absolute inset-0 bg-black bg-opacity-20"></div>
@@ -314,9 +314,9 @@ export default function DenverCorporateMagicGuide() {
           {/* Third Image */}
           <div className="relative w-full h-48 md:h-64 rounded-xl overflow-hidden mb-8">
             <Image 
-              src="/images/edit5.png" 
+              src="/images/edit5.webp"
               alt="Denver corporate event with magic entertainment" 
-              fill
+              fill sizes="(max-width: 896px) 100vw, 896px"
               className="object-cover"
             />
             <div className="absolute inset-0 bg-black bg-opacity-20"></div>

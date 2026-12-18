@@ -29,7 +29,7 @@ export default function PhoenixMagicianPage() {
   return (
     <>
       <main className="min-h-screen text-white">
-        <CityHero cityName="Phoenix" heroImage="/images/hero.webp" />
+        <CityHero cityName="Phoenix" heroImage="/images/homepage-hero.webp" />
         <ClientQuoteForm city="Phoenix" />
 
         <PerformanceVideo mode="featured" />

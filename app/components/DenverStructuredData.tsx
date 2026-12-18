@@ -3,7 +3,7 @@ export default function DenverStructuredData() {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "James Kenyon - Denver Corporate Magician",
-    "image": "https://www.jameskenyonmagic.com/images/edit.png",
+    "image": "https://www.jameskenyonmagic.com/images/homepage-hero-og.jpg",
     "description": "Denver's premier corporate magician, James Kenyon, specializes in close-up magic, stage shows, and trade show entertainment for corporate events, private parties, and special occasions.",
     "address": {
       "@type": "PostalAddress",

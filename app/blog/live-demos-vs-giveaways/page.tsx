@@ -5,7 +5,7 @@ export const metadata = {
   keywords: ["trade show demo", "expo giveaways", "booth conversion", "crowd engagement"],
   date: "2023-02-18",
   alternates: { canonical: "/blog/live-demos-vs-giveaways" },
-  openGraph: { images: ["/images/hero.webp"] },
+  openGraph: { images: ["/images/homepage-hero-og.jpg"] },
 };
 
 import Prose from "@/components/Prose";
@@ -21,7 +21,7 @@ export default function LiveDemosVsGiveaways() {
         slug="live-demos-vs-giveaways"
         datePublished="2025-10-04"
         dateModified="2025-10-04"
-        image="/images/hero.webp"
+        image="/images/homepage-hero-og.jpg"
       />
       <BreadcrumbSchema
         title="Live Demos vs Giveaways: What Actually Converts at Expos"
@@ -67,7 +67,7 @@ export default function LiveDemosVsGiveaways() {
               <figure>
                 <div
                   className="aspect-video bg-cover bg-center bg-no-repeat"
-                  style={{ backgroundImage: "url('/images/IMG_0007.PNG')", backgroundPosition: "center center" }}
+                  style={{ backgroundImage: "url('/images/img-0007.webp')", backgroundPosition: "center center" }}
                 />
                 <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
                   High traffic, low conversion - the giveaway trap
@@ -113,7 +113,7 @@ export default function LiveDemosVsGiveaways() {
               <figure>
                 <div
                   className="aspect-video bg-cover bg-center bg-no-repeat"
-                  style={{ backgroundImage: "url('/images/IMG_5403.JPG')", backgroundPosition: "center center" }}
+                  style={{ backgroundImage: "url('/images/img-5403.webp')", backgroundPosition: "center center" }}
                 />
                 <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
                   Quality engagement through live demonstrations
@@ -231,7 +231,7 @@ export default function LiveDemosVsGiveaways() {
               <figure>
                 <div
                   className="aspect-video bg-cover bg-center bg-no-repeat"
-                  style={{ backgroundImage: "url('/images/IMG_5399.JPG')", backgroundPosition: "center center" }}
+                  style={{ backgroundImage: "url('/images/img-5399.webp')", backgroundPosition: "center center" }}
                 />
                 <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
                   Advanced demonstration strategies for better conversion

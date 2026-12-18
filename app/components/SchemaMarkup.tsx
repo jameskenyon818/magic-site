@@ -23,9 +23,9 @@ export default function SchemaMarkup({ city, serviceType }: SchemaMarkupProps) {
         url: baseUrl,
         logo: {
           '@type': 'ImageObject',
-          url: `${baseUrl}/images/logo.png`,
-          width: '112',
-          height: '112'
+          url: `${baseUrl}images/logo.webp`,
+          width: '1024',
+          height: '1024'
         },
         sameAs: [
           'https://www.linkedin.com/in/jameskenyonmagic',
@@ -36,7 +36,7 @@ export default function SchemaMarkup({ city, serviceType }: SchemaMarkupProps) {
         '@type': 'LocalBusiness',
         '@id': `${fullUrl}/#localbusiness`,
         name: city ? `${city} Magician | James Kenyon Magic` : 'Professional Corporate Magician | James Kenyon Magic',
-        image: `${baseUrl}/images/hero.jpg`,
+        image: `${baseUrl}images/homepage-hero-og.jpg`,
         description: city 
           ? `Professional ${city} magician for hire. Expert in stage magic shows, close up magic, and trade show entertainment. Available for corporate events, private parties, and special occasions. Book a magician in ${city} today.`
           : 'Professional magician for hire. Expert in stage magic shows, close up magic, and trade show entertainment. Available for corporate events, private parties, and special occasions. Book a magician near me today.',

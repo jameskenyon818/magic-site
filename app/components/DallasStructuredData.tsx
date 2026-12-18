@@ -5,7 +5,7 @@ export default function DallasStructuredData() {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "James Kenyon - Corporate Magician in Dallas",
-    "image": "https://www.jameskenyon.com/images/edit.png",
+    "image": "https://www.jameskenyonmagic.com/images/homepage-hero-og.jpg",
     "description": "Hire James Kenyon, Dallas's premier corporate magician for corporate events, trade shows, and private parties. World-class entertainment that elevates any occasion.",
     "address": {
       "@type": "PostalAddress",

@@ -14,7 +14,7 @@ export const metadata = {
     type: "article",
     images: [
       {
-        url: "/images/hero.webp",
+        url: "/images/homepage-hero-og.jpg",
         width: 1200,
         height: 630,
         alt: "James Kenyon Magic - Networking Events",
@@ -39,7 +39,7 @@ export default function CloseUpMagicNetworking() {
         slug="close-up-magic-networking-events"
         datePublished="2025-01-25"
         dateModified="2025-01-25"
-        image="/images/hero.webp"
+        image="/images/homepage-hero-og.jpg"
       />
       <BreadcrumbSchema
         title="How Close-Up Magic Transforms Corporate Networking Events"
@@ -111,7 +111,7 @@ export default function CloseUpMagicNetworking() {
             <figure>
               <div
                 className="aspect-video bg-cover bg-center bg-no-repeat"
-                style={{ backgroundImage: "url('/images/IMG_5398.JPG')", backgroundPosition: "center center" }}
+                style={{ backgroundImage: "url('/images/img-5398.webp')", backgroundPosition: "center center" }}
               />
               <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
                 Magic naturally brings people together through shared wonder
@@ -212,7 +212,7 @@ export default function CloseUpMagicNetworking() {
             <figure>
               <div
                 className="aspect-video bg-cover bg-center bg-no-repeat"
-                style={{ backgroundImage: "url('/images/IMG_5402.JPG')", backgroundPosition: "center center" }}
+                style={{ backgroundImage: "url('/images/img-5402.webp')", backgroundPosition: "center center" }}
               />
               <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
                 Maximizing engagement at every networking event

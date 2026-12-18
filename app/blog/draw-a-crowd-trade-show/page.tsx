@@ -5,7 +5,7 @@ export const metadata = {
   keywords: ["trade show magician", "booth entertainment", "crowd gatherer", "expo marketing"],
   date: "2024-05-22",
   alternates: { canonical: "/blog/draw-a-crowd-trade-show" },
-  openGraph: { images: ["/images/hero.webp"] },
+  openGraph: { images: ["/images/homepage-hero-og.jpg"] },
 };
 
 import Prose from "@/components/Prose";
@@ -21,7 +21,7 @@ export default function DrawACrowdTradeShow() {
         slug="draw-a-crowd-trade-show"
         datePublished="2025-10-04"
         dateModified="2025-10-04"
-        image="/images/hero.webp"
+        image="/images/homepage-hero-og.jpg"
       />
       <BreadcrumbSchema
         title="How to Draw a Crowd to Your Trade Show Booth (Without Freebies)"
@@ -66,7 +66,7 @@ export default function DrawACrowdTradeShow() {
               <figure>
                 <div
                   className="aspect-video bg-cover bg-center bg-no-repeat"
-                  style={{ backgroundImage: "url('/images/IMG_0006.PNG')", backgroundPosition: "center center" }}
+                  style={{ backgroundImage: "url('/images/img-0006.webp')", backgroundPosition: "center center" }}
                 />
                 <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
                   Giveaways attract collectors, not qualified prospects
@@ -133,7 +133,7 @@ export default function DrawACrowdTradeShow() {
               <figure>
                 <div
                   className="aspect-video bg-cover bg-center bg-no-repeat"
-                  style={{ backgroundImage: "url('/images/IMG_5402.JPG')", backgroundPosition: "center center" }}
+                  style={{ backgroundImage: "url('/images/img-5402.webp')", backgroundPosition: "center center" }}
                 />
                 <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
                   Visual moments that create instant social media buzz
@@ -209,7 +209,7 @@ export default function DrawACrowdTradeShow() {
               <figure>
                 <div
                   className="aspect-video bg-cover bg-center bg-no-repeat"
-                  style={{ backgroundImage: "url('/images/IMG_5398.JPG')", backgroundPosition: "center center" }}
+                  style={{ backgroundImage: "url('/images/img-5398.webp')", backgroundPosition: "center center" }}
                 />
                 <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
                   Advanced strategies for crowd formation success

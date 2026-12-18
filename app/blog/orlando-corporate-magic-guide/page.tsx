@@ -14,7 +14,7 @@ export const metadata = {
     type: 'article',
     images: [
       {
-        url: "/images/IMG_5401.JPG",
+        url: "/images/img-5401-og.jpg",
         width: 1200,
         height: 630,
         alt: "James Kenyon Magic - Orlando Corporate Magic Events",
@@ -40,7 +40,7 @@ export default function OrlandoCorporateMagicGuide() {
         slug="orlando-corporate-magic-guide"
         datePublished="2019-11-18"
         dateModified="2019-11-18"
-        image="/images/IMG_5401.JPG"
+        image="/images/img-5401-og.jpg"
       />
       <BreadcrumbSchema
         title="Orlando Corporate Magic Guide: Theme Park Capital Business Events"
@@ -81,7 +81,7 @@ export default function OrlandoCorporateMagicGuide() {
             <figure>
               <div
                 className="aspect-video bg-cover bg-center bg-no-repeat"
-                style={{ backgroundImage: "url('/images/IMG_5401.JPG')", backgroundPosition: "center center" }}
+                style={{ backgroundImage: "url('/images/img-5401.webp')", backgroundPosition: "center center" }}
               />
               <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
                 James Kenyon performing corporate magic in Orlando
@@ -104,9 +104,9 @@ export default function OrlandoCorporateMagicGuide() {
           {/* Second Image */}
           <div className="relative w-full h-48 md:h-64 rounded-xl overflow-hidden mb-8">
             <Image 
-              src="/images/edit6.png" 
+              src="/images/edit6.webp"
               alt="Corporate magic performance at Orlando venue" 
-              fill
+              fill sizes="(max-width: 896px) 100vw, 896px"
               className="object-cover"
             />
             <div className="absolute inset-0 bg-black bg-opacity-20"></div>
@@ -314,9 +314,9 @@ export default function OrlandoCorporateMagicGuide() {
           {/* Third Image */}
           <div className="relative w-full h-48 md:h-64 rounded-xl overflow-hidden mb-8">
             <Image 
-              src="/images/IMG_0006.PNG" 
+              src="/images/img-0006.webp"
               alt="Orlando corporate event with magic entertainment" 
-              fill
+              fill sizes="(max-width: 896px) 100vw, 896px"
               className="object-cover"
             />
             <div className="absolute inset-0 bg-black bg-opacity-20"></div>

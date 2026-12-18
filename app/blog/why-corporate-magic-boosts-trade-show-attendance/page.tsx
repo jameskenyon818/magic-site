@@ -14,7 +14,7 @@ export const metadata = {
     type: 'article',
     images: [
       {
-        url: "/images/hero.webp",
+        url: "/images/homepage-hero-og.jpg",
         width: 1200,
         height: 630,
         alt: "James Kenyon Magic - Corporate Magic for Trade Shows",
@@ -39,7 +39,7 @@ export default function WhyCorporateMagicBoostsTradeShowAttendance() {
         slug="why-corporate-magic-boosts-trade-show-attendance"
         datePublished="2024-12-15"
         dateModified="2024-12-15"
-        image="/images/hero.webp"
+        image="/images/homepage-hero-og.jpg"
       />
       <BreadcrumbSchema
         title="Why Corporate Magic Boosts Trade Show Attendance by 300%"

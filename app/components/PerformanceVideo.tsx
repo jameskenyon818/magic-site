@@ -22,7 +22,7 @@ export default function PerformanceVideo({ mode = 'on-demand', showBookingLink =
             <h2 className="mb-5 text-center text-2xl font-bold text-white sm:text-3xl">Watch James perform</h2>
           )}
           <SilentLoopVideo
-            poster={onDemand ? '/images/hero.webp' : undefined}
+            poster={onDemand ? '/images/homepage-hero.webp' : undefined}
             className={`block w-full rounded-lg ${onDemand ? 'aspect-video bg-black object-contain shadow-lg' : featured ? 'min-h-[300px] object-cover shadow-lg' : ''}`}
           />
         </div>

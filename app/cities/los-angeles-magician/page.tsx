@@ -29,7 +29,7 @@ export default function LosAngelesMagicianPage() {
   return (
     <>
       <main className="min-h-screen text-white">
-        <CityHero cityName="Los Angeles" heroImage="/images/hero.webp" />
+        <CityHero cityName="Los Angeles" heroImage="/images/homepage-hero.webp" />
         <ClientQuoteForm city="Los Angeles" />
 
         <PerformanceVideo mode="featured" />

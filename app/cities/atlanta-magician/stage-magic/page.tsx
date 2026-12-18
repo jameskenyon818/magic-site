@@ -28,7 +28,7 @@ export default function AtlantaStageMagicPage() {
       <Navigation />
 
       {/* Hero Section */}
-      <PhotoHero src="/images/Untitled Project.jpg" alt="Stage magic performance in Atlanta" labelledBy="page-hero-title">
+      <PhotoHero src="/images/untitled-project.webp" alt="Stage magic performance in Atlanta" labelledBy="page-hero-title">
         <h1 id="page-hero-title" className="text-2xl font-bold leading-tight [-webkit-text-stroke:3px_#101010] sm:text-4xl lg:text-5xl">
           Stage Magic Shows in Atlanta
         </h1>

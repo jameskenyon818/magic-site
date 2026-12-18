@@ -3,7 +3,7 @@ export default function AtlantaStructuredData() {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "James Kenyon - Atlanta Corporate Magician",
-    "image": "https://www.jameskenyonmagic.com/images/edit.png",
+    "image": "https://www.jameskenyonmagic.com/images/homepage-hero-og.jpg",
     "description": "James Kenyon is Atlanta's premier corporate magician, specializing in corporate events, trade shows, and private parties. With over 10 years of experience, he creates unforgettable magical experiences that leave lasting impressions.",
     "address": {
       "@type": "PostalAddress",

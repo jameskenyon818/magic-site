@@ -29,7 +29,7 @@ export default function HoustonMagicianPage() {
   return (
     <>
       <main className="min-h-screen text-white">
-        <CityHero cityName="Houston" heroImage="/images/hero.webp" />
+        <CityHero cityName="Houston" heroImage="/images/homepage-hero.webp" />
         <ClientQuoteForm city="Houston" />
 
         <PerformanceVideo mode="featured" />

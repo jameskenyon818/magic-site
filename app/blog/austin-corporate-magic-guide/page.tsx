@@ -14,7 +14,7 @@ export const metadata = {
     type: 'article',
     images: [
       {
-        url: "/images/IMG_5398.JPG",
+        url: "/images/img-5398-og.jpg",
         width: 1200,
         height: 630,
         alt: "James Kenyon Magic - Austin Corporate Magic Events",
@@ -40,7 +40,7 @@ export default function AustinCorporateMagicGuide() {
         slug="austin-corporate-magic-guide"
         datePublished="2017-03-15"
         dateModified="2017-03-15"
-        image="/images/IMG_5398.JPG"
+        image="/images/img-5398-og.jpg"
       />
       <BreadcrumbSchema
         title="Austin Corporate Magic Guide: Top Venues & Event Ideas"
@@ -80,7 +80,7 @@ export default function AustinCorporateMagicGuide() {
               <figure>
                 <div
                   className="aspect-video bg-cover bg-center bg-no-repeat"
-                  style={{ backgroundImage: "url('/images/IMG_5398.JPG')", backgroundPosition: "center center" }}
+                  style={{ backgroundImage: "url('/images/img-5398.webp')", backgroundPosition: "center center" }}
                 />
                 <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
                   Creating positive emotional anchors through magic performance
@@ -105,7 +105,7 @@ export default function AustinCorporateMagicGuide() {
             <figure>
               <div
                 className="aspect-video bg-cover bg-center bg-no-repeat"
-                style={{ backgroundImage: "url('/images/IMG_5402.JPG')", backgroundPosition: "center center" }}
+                style={{ backgroundImage: "url('/images/img-5402.webp')", backgroundPosition: "center center" }}
               />
               <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
                 Corporate magic performance at Austin venue
@@ -279,7 +279,7 @@ export default function AustinCorporateMagicGuide() {
             <figure>
               <div
                 className="aspect-video bg-cover bg-center bg-no-repeat"
-                style={{ backgroundImage: "url('/images/IMG_5403.JPG')", backgroundPosition: "center center" }}
+                style={{ backgroundImage: "url('/images/img-5403.webp')", backgroundPosition: "center center" }}
               />
               <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
                 Austin corporate event with magic entertainment

@@ -23,7 +23,7 @@ export default function Home() {
       <main className="min-h-screen">
         <Navigation />
         <PhotoHero
-          src="/images/edit.png"
+          src="/images/homepage-hero.webp"
           alt="James Kenyon performing close-up magic as a guest reacts"
           labelledBy="home-hero-title"
           fullHeight
@@ -60,7 +60,7 @@ export default function Home() {
               <div className="flex flex-col relative h-full border-2 border-gray-700 rounded-2xl bg-black/80">
                 <div className="relative w-full aspect-square">
                   <Image
-                    src="/images/edit5.png"
+                    src="/images/edit5.webp"
                     alt="Close-Up Magic"
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
@@ -93,7 +93,7 @@ export default function Home() {
               <div className="flex flex-col relative h-full border-2 border-gray-700 rounded-2xl bg-black/80">
                 <div className="relative w-full aspect-square">
                   <Image
-                    src="/images/Untitled Project.jpg"
+                    src="/images/untitled-project.webp"
                     alt="James Kenyon performing onstage with a guest in red"
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
@@ -126,7 +126,7 @@ export default function Home() {
               <div className="flex flex-col relative h-full border-2 border-gray-700 rounded-2xl bg-black/80">
                 <div className="relative w-full aspect-square">
                   <Image
-                    src="/images/IMG_5401.JPG"
+                    src="/images/img-5401.webp"
                     alt="Trade Show Magic"
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
@@ -226,7 +226,7 @@ export default function Home() {
         <section id="about" className="relative isolate w-full overflow-hidden bg-black pt-[max(36%,6rem)]">
           <div className="absolute inset-x-0 top-0 aspect-[3/2]">
             <Image
-              src="/images/image about.jpg"
+              src="/images/image-about.webp"
               alt="About James background"
               fill
               sizes="100vw"

@@ -30,7 +30,7 @@ export default function DallasMagicianPage() {
     <>
       <DallasStructuredData />
       <main className="min-h-screen text-white">
-        <CityHero cityName="Dallas" heroImage="/images/hero.webp" />
+        <CityHero cityName="Dallas" heroImage="/images/homepage-hero.webp" />
         <QuoteForm city="Dallas" />
 
         <PerformanceVideo mode="featured" />

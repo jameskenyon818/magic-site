@@ -7,7 +7,7 @@ export default function NewYorkStructuredData() {
           "@context": "https://schema.org",
           "@type": "LocalBusiness",
           "name": "James Kenyon Magic",
-          "image": "https://www.jameskenyonmagic.com/images/edit.png",
+          "image": "https://www.jameskenyonmagic.com/images/homepage-hero-og.jpg",
           "description": "James Kenyon is a professional magician specializing in trade shows and corporate events in New York City.",
           "address": {
             "@type": "PostalAddress",

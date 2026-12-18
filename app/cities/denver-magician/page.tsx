@@ -32,7 +32,7 @@ export default function DenverMagicianPage() {
   return (
     <>
       <main className="min-h-screen text-white">
-        <CityHero cityName="Denver" heroImage="/images/hero.webp" />
+        <CityHero cityName="Denver" heroImage="/images/homepage-hero.webp" />
         <ClientQuoteForm city="Denver" />
 
         <PerformanceVideo mode="featured" />

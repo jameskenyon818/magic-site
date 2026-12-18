@@ -70,9 +70,9 @@ export default function CloseUpMagicSection({ city }: CloseUpMagicSectionProps) 
             <div className="relative">
               <div className="absolute inset-0 z-0">
                 <Image
-                  src="/images/JamesKenyon_Magic_0092.jpg"
+                  src="/images/jameskenyon-magic-0092.webp"
                   alt="Close-up magic background"
-                  fill
+                  fill sizes="100vw"
                   className="object-contain"
                   loading="lazy"
                 />

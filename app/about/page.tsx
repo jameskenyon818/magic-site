@@ -9,12 +9,12 @@ import BottomContactSection from '@/app/components/BottomContactSection';
 import CityFooter from '@/app/components/CityFooter';
 
 const slideshowImages = [
-  '/images/IMG_0006.PNG',
-  '/images/IMG_0007.PNG',
-  '/images/IMG_0008.PNG',
-  '/images/IMG_0009.PNG',
-  '/images/IMG_0015.PNG',
-  '/images/webiste.PNG',
+  '/images/img-0006.webp',
+  '/images/img-0007.webp',
+  '/images/img-0008.webp',
+  '/images/img-0009.webp',
+  '/images/img-0015.webp',
+  '/images/webiste.webp',
 ];
 
 export default function AboutPage() {
@@ -39,7 +39,7 @@ export default function AboutPage() {
           <div className="w-full flex justify-center items-center relative" style={{ aspectRatio: '16/9', maxWidth: '700px', minHeight: 'unset', height: '400px' }}>
             <button onClick={prevSlide} className="absolute left-0 z-10 bg-black/60 hover:bg-black text-white rounded-full p-3 top-1/2 -translate-y-1/2"><span className="text-3xl">&#8592;</span></button>
             <div className="w-full h-full flex items-center justify-center">
-              <Image src={slideshowImages[current]} alt={`James Kenyon personal ${current+1}`} fill style={{ objectFit: 'cover' }} className="rounded-3xl shadow-2xl border-4 border-white/10" />
+              <Image src={slideshowImages[current]} sizes="(max-width: 732px) 100vw, 700px" alt={`James Kenyon personal ${current+1}`} fill style={{ objectFit: 'cover' }} className="rounded-3xl shadow-2xl border-4 border-white/10" />
             </div>
             <button onClick={nextSlide} className="absolute right-0 z-10 bg-black/60 hover:bg-black text-white rounded-full p-3 top-1/2 -translate-y-1/2"><span className="text-3xl">&#8594;</span></button>
           </div>
@@ -74,7 +74,7 @@ export default function AboutPage() {
         id="contact"
         className="relative w-full py-20 flex items-center justify-center"
         style={{
-          backgroundImage: "url('/images/IMG_0006.PNG')",
+          backgroundImage: "url('/images/img-0006.webp')",
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat',

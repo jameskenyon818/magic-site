@@ -33,9 +33,9 @@ export default function ThankYouModal({ isOpen, onClose }: ThankYouModalProps) {
         >
           <div className="relative w-full h-full">
             <Image
-              src="/images/edit5.png"
+              src="/images/edit5.webp"
               alt="Thank you background"
-              fill
+              fill sizes="100vw"
               className="object-contain sm:object-cover"
               loading="lazy"
               quality={100}

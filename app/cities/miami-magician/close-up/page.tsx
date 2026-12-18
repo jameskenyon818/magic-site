@@ -25,7 +25,7 @@ export default function MiamiCloseUpPage() {
     <main className="min-h-screen bg-black text-white pt-16">
       <Navigation />
       {/* Hero Section */}
-      <PhotoHero src="/images/image about.jpg" alt="Close-up magic performance in Miami" labelledBy="page-hero-title">
+      <PhotoHero src="/images/image-about.webp" alt="Close-up magic performance in Miami" labelledBy="page-hero-title">
         <h1 id="page-hero-title" className="text-2xl font-bold leading-tight [-webkit-text-stroke:3px_#101010] sm:text-4xl lg:text-5xl">
           Close-Up Magic in Miami
         </h1>
@@ -82,9 +82,9 @@ export default function MiamiCloseUpPage() {
       <section className="py-16 px-4 relative">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/JamesKenyon_Magic_0092.jpg"
+            src="/images/jameskenyon-magic-0092.webp"
             alt="Close-up magic background"
-            fill
+            fill sizes="100vw"
             className="object-contain"
             loading="lazy"
           />

@@ -14,7 +14,7 @@ export const metadata = {
     type: 'article',
     images: [
       {
-        url: "/images/IMG_5399.JPG",
+        url: "/images/img-5399-og.jpg",
         width: 1200,
         height: 630,
         alt: "James Kenyon Magic - Tampa Corporate Magic Events",
@@ -40,7 +40,7 @@ export default function TampaCorporateMagicGuide() {
         slug="tampa-corporate-magic-guide"
         datePublished="2017-08-22"
         dateModified="2017-08-22"
-        image="/images/IMG_5399.JPG"
+        image="/images/img-5399-og.jpg"
       />
       <BreadcrumbSchema
         title="Tampa Corporate Magic Guide: Premier Venues & Business Entertainment"
@@ -81,7 +81,7 @@ export default function TampaCorporateMagicGuide() {
             <figure>
               <div
                 className="aspect-video bg-cover bg-center bg-no-repeat"
-                style={{ backgroundImage: "url('/images/IMG_5399.JPG')", backgroundPosition: "center center" }}
+                style={{ backgroundImage: "url('/images/img-5399.webp')", backgroundPosition: "center center" }}
               />
               <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
                 James Kenyon performing corporate magic in Tampa
@@ -316,7 +316,7 @@ export default function TampaCorporateMagicGuide() {
             <figure>
               <div
                 className="aspect-video bg-cover bg-center bg-no-repeat"
-                style={{ backgroundImage: "url('/images/IMG_5401.JPG')", backgroundPosition: "center center" }}
+                style={{ backgroundImage: "url('/images/img-5401.webp')", backgroundPosition: "center center" }}
               />
               <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
                 Tampa corporate event with magic entertainment

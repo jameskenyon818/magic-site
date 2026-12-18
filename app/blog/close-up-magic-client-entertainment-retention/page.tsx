@@ -14,7 +14,7 @@ export const metadata = {
     type: "article",
     images: [
       {
-        url: "/images/hero.webp",
+        url: "/images/homepage-hero-og.jpg",
         width: 1200,
         height: 630,
         alt: "James Kenyon Magic - Client Entertainment",
@@ -39,7 +39,7 @@ export default function CloseUpMagicClientRetention() {
         slug="close-up-magic-client-entertainment-retention"
         datePublished="2025-01-30"
         dateModified="2025-01-30"
-        image="/images/hero.webp"
+        image="/images/homepage-hero-og.jpg"
       />
       <BreadcrumbSchema
         title="7 Ways Close-Up Magic Improves Client Entertainment and Retention"
@@ -243,7 +243,7 @@ export default function CloseUpMagicClientRetention() {
             <figure>
               <div
                 className="aspect-video bg-cover bg-center bg-no-repeat"
-                style={{ backgroundImage: "url('/images/IMG_5399.JPG')", backgroundPosition: "center center" }}
+                style={{ backgroundImage: "url('/images/img-5399.webp')", backgroundPosition: "center center" }}
               />
               <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
                 Building lasting client relationships through memorable experiences
@@ -369,7 +369,7 @@ export default function CloseUpMagicClientRetention() {
             <figure>
               <div
                 className="aspect-video bg-cover bg-center bg-no-repeat"
-                style={{ backgroundImage: "url('/images/IMG_5403.JPG')", backgroundPosition: "center center" }}
+                style={{ backgroundImage: "url('/images/img-5403.webp')", backgroundPosition: "center center" }}
               />
               <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
                 Measuring success and ROI on client entertainment investments

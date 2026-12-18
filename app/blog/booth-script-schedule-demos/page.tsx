@@ -5,7 +5,7 @@ export const metadata = {
   keywords: ["booth script", "expo appointments", "trade show magician", "demo booking"],
   date: "2025-03-12",
   alternates: { canonical: "/blog/booth-script-schedule-demos" },
-  openGraph: { images: ["/images/hero.webp"] },
+  openGraph: { images: ["/images/homepage-hero-og.jpg"] },
 };
 
 import Prose from "@/components/Prose";
@@ -21,7 +21,7 @@ export default function BoothScriptScheduleDemos() {
         slug="booth-script-schedule-demos"
         datePublished="2025-10-04"
         dateModified="2025-10-04"
-        image="/images/hero.webp"
+        image="/images/homepage-hero-og.jpg"
       />
       <BreadcrumbSchema
         title="Booth Script: Turning Spectators into Scheduled Demos"
@@ -66,7 +66,7 @@ export default function BoothScriptScheduleDemos() {
               <figure>
                 <div
                   className="aspect-video bg-cover bg-center bg-no-repeat"
-                  style={{ backgroundImage: "url('/images/IMG_5398.JPG')", backgroundPosition: "center center" }}
+                  style={{ backgroundImage: "url('/images/img-5398.webp')", backgroundPosition: "center center" }}
                 />
                 <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
                   Creating positive emotional anchors through magic performance
@@ -201,7 +201,7 @@ export default function BoothScriptScheduleDemos() {
               <figure>
                 <div
                   className="aspect-video bg-cover bg-center bg-no-repeat"
-                  style={{ backgroundImage: "url('/images/IMG_5401.JPG')", backgroundPosition: "center center" }}
+                  style={{ backgroundImage: "url('/images/img-5401.webp')", backgroundPosition: "center center" }}
                 />
                 <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
                   Perfect timing creates seamless transitions from entertainment to business

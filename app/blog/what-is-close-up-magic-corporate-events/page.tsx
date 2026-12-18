@@ -14,7 +14,7 @@ export const metadata = {
     type: "article",
     images: [
       {
-        url: "/images/hero.webp",
+        url: "/images/homepage-hero-og.jpg",
         width: 1200,
         height: 630,
         alt: "James Kenyon Magic - Close-Up Magic for Corporate Events",
@@ -39,7 +39,7 @@ export default function WhatIsCloseUpMagic() {
         slug="what-is-close-up-magic-corporate-events"
         datePublished="2025-01-20"
         dateModified="2025-01-20"
-        image="/images/hero.webp"
+        image="/images/homepage-hero-og.jpg"
       />
       <BreadcrumbSchema
         title="What is Close-Up Magic? The Complete Guide for Corporate Events"
@@ -79,7 +79,7 @@ export default function WhatIsCloseUpMagic() {
             <figure>
               <div
                 className="aspect-video bg-cover bg-center bg-no-repeat"
-                style={{ backgroundImage: "url('/images/IMG_5398.JPG')", backgroundPosition: "center center" }}
+                style={{ backgroundImage: "url('/images/img-5398.webp')", backgroundPosition: "center center" }}
               />
               <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
                 Magic happening right in your hands creates lasting impressions
@@ -186,7 +186,7 @@ export default function WhatIsCloseUpMagic() {
             <figure>
               <div
                 className="aspect-video bg-cover bg-center bg-no-repeat"
-                style={{ backgroundImage: "url('/images/IMG_5402.JPG')", backgroundPosition: "center center" }}
+                style={{ backgroundImage: "url('/images/img-5402.webp')", backgroundPosition: "center center" }}
               />
               <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
                 Professional close-up magic for sophisticated corporate events
@@ -263,7 +263,7 @@ export default function WhatIsCloseUpMagic() {
             <figure>
               <div
                 className="aspect-video bg-cover bg-center bg-no-repeat"
-                style={{ backgroundImage: "url('/images/IMG_0008.PNG')", backgroundPosition: "center center" }}
+                style={{ backgroundImage: "url('/images/img-0008.webp')", backgroundPosition: "center center" }}
               />
               <figcaption className="px-4 py-3 text-center text-lg font-semibold text-white">
                 Creating lasting impressions at every corporate event

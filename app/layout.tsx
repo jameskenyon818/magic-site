@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     siteName: 'James Kenyon Magic',
     images: [
       {
-        url: 'https://www.jameskenyonmagic.com/images/hero.webp',
+        url: 'https://www.jameskenyonmagic.com/images/homepage-hero-og.jpg',
         width: 1200,
         height: 630,
         alt: 'James Kenyon Magic - Professional Corporate Magician',
@@ -35,9 +35,9 @@ export const metadata: Metadata = {
         alt: 'James Kenyon Magic Logo',
       },
       {
-        url: 'https://www.jameskenyonmagic.com/images/Untitled Project.jpg',
+        url: 'https://www.jameskenyonmagic.com/images/untitled-project-og.jpg',
         width: 1200,
-        height: 800,
+        height: 630,
         alt: 'James Kenyon performing stage magic',
       },
       {
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     title: 'James Kenyon Magic | Magician Near Me | Corporate Magician & Entertainment',
     description: 'Looking for a magician near me? James Kenyon Magic is your top choice for corporate events, trade shows, and private parties.',
     images: [
-      'https://www.jameskenyonmagic.com/images/hero.webp',
+      'https://www.jameskenyonmagic.com/images/homepage-hero-og.jpg',
       'https://www.jameskenyonmagic.com/images/logo.webp'
     ],
   },
@@ -101,7 +101,7 @@ export default function RootLayout({
               "description": "Professional corporate magician James Kenyon specializes in trade shows, corporate events, and private parties. Offering close-up magic, stage shows, and trade show entertainment across major US cities.",
               "url": "https://www.jameskenyonmagic.com/",
               "logo": "https://www.jameskenyonmagic.com/images/logo.webp",
-              "image": "https://www.jameskenyonmagic.com/images/hero.webp",
+              "image": "https://www.jameskenyonmagic.com/images/homepage-hero-og.jpg",
               "telephone": "+1-737-235-4182",
               "email": "info@jameskenyonmagic.com",
               "openingHours": "Mo-Su 00:00-23:59",
@@ -203,8 +203,8 @@ export default function RootLayout({
               "url": "https://www.jameskenyonmagic.com/",
               "logo": "https://www.jameskenyonmagic.com/images/logo.webp",
               "image": [
-                "https://www.jameskenyonmagic.com/images/hero.webp",
-                "https://www.jameskenyonmagic.com/images/Untitled Project.jpg",
+                "https://www.jameskenyonmagic.com/images/homepage-hero-og.jpg",
+                "https://www.jameskenyonmagic.com/images/untitled-project-og.jpg",
                 "https://www.jameskenyonmagic.com/images/img-5400-og.jpg"
               ],
               "description": "Professional corporate magician James Kenyon specializes in trade shows, corporate events, and private parties.",

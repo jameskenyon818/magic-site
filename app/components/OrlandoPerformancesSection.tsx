@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import React from 'react';
 import Link from 'next/link';
 
@@ -15,7 +16,7 @@ const OrlandoPerformancesSection: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-0 relative">
           {/* Close-Up Magic Image */}
           <div className="flex flex-col relative h-full border-2 border-gray-700 rounded-2xl bg-black/80">
-            <img src="/images/edit5.png" alt="Close-Up Magic" className="w-full aspect-square object-cover" />
+            <Image src="/images/edit5.webp" alt="Close-Up Magic" width={1920} height={1281} sizes="(max-width: 767px) calc(100vw - 36px), (max-width: 1184px) 33vw, 384px" loading="lazy" className="w-full aspect-square object-cover" />
             <div className="flex-1 flex flex-col items-center p-4 sm:p-8 text-center h-full">
               <div className="flex-1 flex flex-col justify-start">
                 <h3 className="text-lg sm:text-2xl font-bold text-white mb-2 mt-4">Close-Up Magic</h3>
@@ -38,7 +39,7 @@ const OrlandoPerformancesSection: React.FC = () => {
           </div>
           {/* Stage Show Image */}
           <div className="flex flex-col relative h-full border-2 border-gray-700 rounded-2xl bg-black/80">
-            <img src="/images/thumbtack 2.jpg" alt="Stage Show" className="w-full aspect-square object-cover" />
+            <Image src="/images/thumbtack-2.webp" alt="Stage Show" width={850} height={563} sizes="(max-width: 767px) calc(100vw - 36px), (max-width: 1184px) 33vw, 384px" loading="lazy" className="w-full aspect-square object-cover" />
             <div className="flex-1 flex flex-col items-center p-8 text-center h-full">
               <div className="flex-1 flex flex-col justify-start">
                 <h3 className="text-2xl font-bold text-white mb-2 mt-4">Stage Show</h3>
@@ -61,7 +62,7 @@ const OrlandoPerformancesSection: React.FC = () => {
           </div>
           {/* Trade Show Magic Image */}
           <div className="flex flex-col relative h-full border-2 border-gray-700 rounded-2xl bg-black/80">
-            <img src="/images/IMG_5401.JPG" alt="Trade Show Magic" className="w-full aspect-square object-cover" />
+            <Image src="/images/img-5401.webp" alt="Trade Show Magic" width={1920} height={1281} sizes="(max-width: 767px) calc(100vw - 36px), (max-width: 1184px) 33vw, 384px" loading="lazy" className="w-full aspect-square object-cover" />
             <div className="flex-1 flex flex-col items-center p-8 text-center h-full">
               <div className="flex-1 flex flex-col justify-start">
                 <h3 className="text-2xl font-bold text-white mb-2 mt-4">Trade Show Magic</h3>

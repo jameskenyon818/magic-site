@@ -29,7 +29,7 @@ export default function LosAngelesStageMagicPage() {
       <Navigation />
 
       {/* Hero Section */}
-      <PhotoHero src="/images/Untitled Project.jpg" alt="Stage magic performance in Los Angeles" labelledBy="page-hero-title">
+      <PhotoHero src="/images/untitled-project.webp" alt="Stage magic performance in Los Angeles" labelledBy="page-hero-title">
         <h1 id="page-hero-title" className="text-2xl font-bold leading-tight [-webkit-text-stroke:3px_#101010] sm:text-4xl lg:text-5xl">
           Stage Magic Shows in Los Angeles
         </h1>
@@ -87,9 +87,9 @@ export default function LosAngelesStageMagicPage() {
       <section className="py-16 px-4 relative">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/JamesKenyon_Magic_0092.jpg"
+            src="/images/jameskenyon-magic-0092.webp"
             alt="Stage magic background"
-            fill
+            fill sizes="100vw"
             className="object-cover"
             loading="lazy"
           />

@@ -5,7 +5,7 @@ export default function SanAntonioStructuredData() {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "James Kenyon - Corporate Magician in San Antonio",
-    "image": "https://jameskenyon.com/images/james-kenyon.jpg",
+    "image": "https://www.jameskenyonmagic.com/images/homepage-hero-og.jpg",
     "description": "Professional corporate magician in San Antonio, Texas. Available for corporate events, trade shows, and private parties. World-class entertainment that leaves a lasting impression.",
     "address": {
       "@type": "PostalAddress",

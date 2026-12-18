@@ -32,7 +32,7 @@ export default function NewYorkMagicianPage() {
   return (
     <>
       <main className="min-h-screen text-white">
-        <CityHero cityName="New York" heroImage="/images/hero.webp" />
+        <CityHero cityName="New York" heroImage="/images/homepage-hero.webp" />
         <ClientQuoteForm city="New York" />
 
         <PerformanceVideo mode="featured" />

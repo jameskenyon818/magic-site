@@ -31,7 +31,7 @@ export default function SanAntonioMagicianPage() {
     <>
       <SanAntonioStructuredData />
       <main className="min-h-screen text-white">
-        <CityHero cityName="San Antonio" heroImage="/images/hero.webp" />
+        <CityHero cityName="San Antonio" heroImage="/images/homepage-hero.webp" />
         <ClientQuoteForm city="San Antonio" />
 
         <PerformanceVideo mode="featured" />
