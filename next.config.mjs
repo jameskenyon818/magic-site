@@ -27,6 +27,7 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      { source: '/videos/websitie%20-%20Made%20with%20Clipchamp.mp4', destination: '/videos/performance-loop.mp4', permanent: true },
       { source: '/sitemap-0.xml', destination: '/sitemap.xml', permanent: true },
       // City page redirects
       {

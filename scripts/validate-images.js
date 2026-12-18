@@ -30,6 +30,7 @@ const requiredImages = [
   '/images/jameskenyon-magic-0092-og.jpg',
   '/images/jameskenyon-magic-0092.webp',
   '/images/logo.webp',
+  '/images/performance-video-poster.webp',
   '/images/thumbtack-2.webp',
   '/images/thumbtack.webp',
   '/images/untitled-project-og.jpg',

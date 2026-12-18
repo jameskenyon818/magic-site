@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: VideoPageProps): Promise<Meta
   const video = {
     title: "James Kenyon Magic Show Reel",
     description: "Watch James Kenyon's professional magic show reel featuring close-up magic, stage shows, and corporate entertainment.",
-    videoUrl: "https://www.jameskenyonmagic.com/videos/websitie%20-%20Made%20with%20Clipchamp.mp4",
+    videoUrl: "https://www.jameskenyonmagic.com/videos/performance-loop.mp4",
     thumbnailUrl: "https://www.jameskenyonmagic.com/images/homepage-hero-og.jpg",
   }
 
