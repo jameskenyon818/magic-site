@@ -49,7 +49,7 @@ export default function BookingFAQPage() {
       </section>
 
       <div className="mx-auto flex max-w-3xl flex-wrap justify-center gap-3 px-4 pb-14">
-        <Link href="/#contact" className="inline-flex items-center justify-center rounded-md bg-white px-6 py-3 font-semibold text-black hover:bg-gray-200">Check availability</Link>
+        <Link href="/#contact" className="inline-flex items-center justify-center rounded-md bg-white px-6 py-3 font-semibold text-black hover:bg-gray-200">Get a Quote</Link>
         <Link href="/" className="inline-flex items-center justify-center rounded-md border border-gray-700 px-6 py-3 font-semibold text-white hover:bg-gray-900">Back to homepage</Link>
       </div>
     </main>

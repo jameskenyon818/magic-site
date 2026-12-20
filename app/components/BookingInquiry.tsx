@@ -10,7 +10,6 @@ const steps = [
   { title: 'When is your event?', name: 'eventDate' },
   { title: 'What time is your event?', name: 'eventTime', choices: ['Morning', 'Afternoon', 'Evening', 'Not sure yet'] },
   { title: 'Where is the event?', name: 'eventLocation' },
-  { title: 'What’s your entertainment budget?', name: 'budgetRange', choices: ['$1,000 – $2,500', '$2,500 – $5,000', '$5,000 – $7,500', 'Over $7,500', 'Still deciding'] },
   { title: 'How can I reach you?', name: 'contact' },
   { title: 'Anything else I should know?', name: 'additionalDetails' },
 ];
@@ -83,7 +82,7 @@ function EventCalendar({ dates, onChange }: { dates: string[]; onChange: (dates:
 
 const InquiryContext = createContext<(city?: string) => void>(() => {});
 
-export function ContactJames({ className, city, onClick, label = 'Start My Inquiry', allowOnHomepage = false }: { className?: string; city?: string; onClick?: () => void; label?: string; allowOnHomepage?: boolean }) {
+export function ContactJames({ className, city, onClick, label = 'Get a Quote', allowOnHomepage = false }: { className?: string; city?: string; onClick?: () => void; label?: string; allowOnHomepage?: boolean }) {
   const openInquiry = useContext(InquiryContext);
   const pathname = usePathname();
   if (pathname === '/' && !allowOnHomepage) return null;

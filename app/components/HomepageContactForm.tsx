@@ -2,7 +2,7 @@
 
 import { useRef, useState, type FormEvent } from 'react';
 
-export default function HomepageContactForm({ city = "National", heading = "Check Availability", description }: { city?: string; heading?: string; description?: string }) {
+export default function HomepageContactForm({ city = "National", heading = "Get a Quote", description }: { city?: string; heading?: string; description?: string }) {
   const busy = useRef(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -47,7 +47,7 @@ export default function HomepageContactForm({ city = "National", heading = "Chec
   }
 
   return (
-    <form action="https://formspree.io/f/xvgagbja" method="POST" onSubmit={submit} aria-label="Check Availability" className="w-full space-y-4 rounded-xl border border-white/20 bg-neutral-900 p-5 text-white sm:p-6 [color-scheme:dark]">
+    <form action="https://formspree.io/f/xvgagbja" method="POST" onSubmit={submit} aria-label="Get a Quote" className="w-full space-y-4 rounded-xl border border-white/20 bg-neutral-900 p-5 text-white sm:p-6 [color-scheme:dark]">
       <h2 className="text-2xl font-semibold sm:text-3xl">{heading}</h2>
       {description && <p className="text-sm leading-relaxed text-neutral-300 sm:text-base">{description}</p>}
                 <div className="grid grid-cols-2 gap-x-3 gap-y-3 sm:gap-x-4">
@@ -87,17 +87,7 @@ export default function HomepageContactForm({ city = "National", heading = "Chec
                     <option>Private Party</option>
                   </select>
                   </label>
-                  <label className="block min-w-0 text-sm font-medium text-neutral-200">
-                    Budget Range
-                    <select name="budget" aria-label="Budget Range" required className="mt-1 min-w-0 w-full bg-neutral-950 text-white rounded-lg px-3 py-3 text-base border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <option value="">Budget Range</option>
-                    <option>$1,000–$2,500</option>
-                    <option>$2,500–$5,000</option>
-                    <option>$5,000–$7,500</option>
-                    <option>$7,500+</option>
-                  </select>
-                  </label>
-                  <label className="block min-w-0 text-sm font-medium text-neutral-200">
+                  <label className="col-span-2 block min-w-0 text-sm font-medium text-neutral-200">
                     Number of Guests
                     <select name="guests" aria-label="Number of Guests" className="mt-1 min-w-0 w-full bg-neutral-950 text-white rounded-lg px-3 py-3 text-base border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
                     <option value="">Number of Guests</option>
@@ -115,7 +105,7 @@ export default function HomepageContactForm({ city = "National", heading = "Chec
                   <textarea name="message" aria-label="Additional Details" placeholder="Additional Details" rows={3} className="mt-1 min-w-0 w-full bg-neutral-950 text-white rounded-lg px-3 py-3 text-base border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full"></textarea>
                 </label>
                 {error && <p role="alert" className="text-red-300">{error}</p>}
-                <button type="submit" disabled={submitting} className="w-full rounded-lg bg-white px-4 py-3.5 text-lg font-semibold text-black transition-colors hover:bg-neutral-200 disabled:opacity-60" >{submitting ? 'Sending…' : 'Check Availability'}</button>
+                <button type="submit" disabled={submitting} className="w-full rounded-lg bg-white px-4 py-3.5 text-lg font-semibold text-black transition-colors hover:bg-neutral-200 disabled:opacity-60" >{submitting ? 'Sending…' : 'Get a Quote'}</button>
               </form>
   );
 }
