@@ -46,66 +46,49 @@ export default function HomepageContactForm({ city = "National", heading = "Get 
     (tagWindow.dataLayer ??= []).push({ event: 'inquiry_submitted', eventCallback: finish, eventTimeout: 1000 });
   }
 
+  const labelClass = 'block min-w-0 text-sm font-medium text-neutral-200';
+  const fieldClass = 'mt-1 min-w-0 w-full rounded-lg border border-zinc-700 bg-neutral-950 px-3 py-3 text-base text-white focus:outline-none focus:ring-2 focus:ring-blue-500';
+
   return (
     <form action="https://formspree.io/f/xvgagbja" method="POST" onSubmit={submit} aria-label="Get a Quote" className="w-full space-y-4 rounded-xl border border-white/20 bg-neutral-900 p-5 text-white sm:p-6 [color-scheme:dark]">
       <h2 className="text-2xl font-semibold sm:text-3xl">{heading}</h2>
       {description && <p className="text-sm leading-relaxed text-neutral-300 sm:text-base">{description}</p>}
-                <div className="grid grid-cols-2 gap-x-3 gap-y-3 sm:gap-x-4">
-                  <label className="block min-w-0 text-sm font-medium text-neutral-200">
-                    Name
-                    <input type="text" name="name" aria-label="Name" placeholder="Name *" required className="mt-1 min-w-0 w-full bg-neutral-950 text-white rounded-lg px-3 py-3 text-base border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                  </label>
-                  <label className="block min-w-0 text-sm font-medium text-neutral-200">
-                    Company
-                    <input type="text" name="company" aria-label="Company" placeholder="Company" className="mt-1 min-w-0 w-full bg-neutral-950 text-white rounded-lg px-3 py-3 text-base border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                  </label>
-                  <label className="block min-w-0 text-sm font-medium text-neutral-200">
-                    Email
-                    <input type="email" name="email" aria-label="Email" placeholder="Email *" required className="mt-1 min-w-0 w-full bg-neutral-950 text-white rounded-lg px-3 py-3 text-base border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                  </label>
-                  <label className="block min-w-0 text-sm font-medium text-neutral-200">
-                    Phone
-                    <input type="tel" name="phone" aria-label="Phone" placeholder="Phone *" required className="mt-1 min-w-0 w-full bg-neutral-950 text-white rounded-lg px-3 py-3 text-base border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                  </label>
-                  <label className="block min-w-0 text-sm font-medium text-neutral-200">
-                    Event Date
-                    <input type="date" name="eventDate" aria-label="Event Date" placeholder="Event Date" required className="mt-1 min-w-0 w-full bg-neutral-950 text-white rounded-lg px-3 py-3 text-base border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                  </label>
-                  <label className="block min-w-0 text-sm font-medium text-neutral-200">
-                    Event Type
-                    <select name="eventType" aria-label="Event Type" required className="mt-1 min-w-0 w-full bg-neutral-950 text-white rounded-lg px-3 py-3 text-base border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <option value="">Event Type</option>
-                    <option>Trade Show</option>
-                    <option>Corporate Function</option>
-                    <option>Gala</option>
-                    <option>Product Launch</option>
-                    <option>Conference</option>
-                    <option>Holiday Party</option>
-                    <option>VIP Dinner</option>
-                    <option>Fundraiser</option>
-                    <option>Employee Appreciation</option>
-                    <option>Private Party</option>
-                  </select>
-                  </label>
-                  <label className="col-span-2 block min-w-0 text-sm font-medium text-neutral-200">
-                    Number of Guests
-                    <select name="guests" aria-label="Number of Guests" className="mt-1 min-w-0 w-full bg-neutral-950 text-white rounded-lg px-3 py-3 text-base border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <option value="">Number of Guests</option>
-                    <option>1-25</option>
-                    <option>26-50</option>
-                    <option>51-100</option>
-                    <option>101-250</option>
-                    <option>251-500</option>
-                    <option>500+</option>
-                  </select>
-                  </label>
-                </div>
-                <label className="block min-w-0 text-sm font-medium text-neutral-200">
-                  Additional Details
-                  <textarea name="message" aria-label="Additional Details" placeholder="Additional Details" rows={3} className="mt-1 min-w-0 w-full bg-neutral-950 text-white rounded-lg px-3 py-3 text-base border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full"></textarea>
-                </label>
-                {error && <p role="alert" className="text-red-300">{error}</p>}
-                <button type="submit" disabled={submitting} className="w-full rounded-lg bg-white px-4 py-3.5 text-lg font-semibold text-black transition-colors hover:bg-neutral-200 disabled:opacity-60" >{submitting ? 'Sending…' : 'Get a Quote'}</button>
-              </form>
+      <div className="grid grid-cols-2 gap-3 sm:gap-x-4">
+        <label className={labelClass + ' col-span-2'}>
+          Name
+          <input type="text" name="name" autoComplete="name" required className={fieldClass} />
+        </label>
+        <label className={labelClass}>
+          Email
+          <input type="email" name="email" autoComplete="email" required className={fieldClass} />
+        </label>
+        <label className={labelClass}>
+          Phone number
+          <input type="tel" name="phone" autoComplete="tel" required className={fieldClass} />
+        </label>
+        <label className={labelClass}>
+          Event type
+          <select name="eventType" required className={fieldClass} defaultValue="">
+            <option value="" disabled>Select one</option>
+            <option>Corporate Event</option>
+            <option>Wedding</option>
+            <option>Private Party</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label className={labelClass}>
+          Event date <span className="text-neutral-400">(optional)</span>
+          <input type="date" name="eventDate" className={fieldClass} />
+        </label>
+      </div>
+      <label className={labelClass}>
+        Anything else I should know? <span className="text-neutral-400">(optional)</span>
+        <textarea name="message" rows={2} className={fieldClass} />
+      </label>
+      {error && <p role="alert" className="text-red-300">{error}</p>}
+      <button type="submit" disabled={submitting} className="w-full rounded-lg bg-white px-4 py-3.5 text-lg font-semibold text-black transition-colors hover:bg-neutral-200 disabled:opacity-60">
+        {submitting ? 'Sending…' : 'Get a Quote'}
+      </button>
+    </form>
   );
 }
