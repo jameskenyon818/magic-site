@@ -54,6 +54,8 @@ const Navigation: FC = () => {
     }
   }
 
+  if (pathname === '/austin-magician-quote') return null;
+
   const citySlug = pathname?.match(/^\/cities\/([^/]+)-magician(?:\/|$)/)?.[1];
   const cityName = citySlug
     ? citySlug.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')
