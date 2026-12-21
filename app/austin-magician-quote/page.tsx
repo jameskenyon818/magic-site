@@ -23,24 +23,23 @@ const quoteDescription = 'Request a quote for your Austin event. I’ll get back
 export default function AustinMagicianQuotePage() {
   return (
     <div className="bg-neutral-950 text-white">
-      <section aria-labelledby="austin-quote-title" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-black">
-        <div className="absolute inset-0 -z-20 max-lg:max-h-[36rem]">
-          <Image src="/images/homepage-hero.webp" alt="James Kenyon performing close-up magic as a guest reacts" fill sizes="100vw" priority className="object-cover object-[53%_top] sm:object-top" />
+      <div className="mx-auto flex max-w-[96rem] justify-end px-4 pt-4 sm:px-8">
+        <Link href="/" className="inline-flex min-h-11 items-center rounded-lg border border-white/25 px-4 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Home</Link>
+      </div>
+      <section aria-labelledby="austin-quote-title" className="mx-auto max-w-[96rem] px-4 pb-10 pt-2 sm:px-8 sm:pt-4">
+        <div className="mb-6">
+          <p className="mb-2 text-xl font-semibold text-amber-300 sm:text-2xl">James Kenyon</p>
+          <h1 id="austin-quote-title" className="text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl xl:text-5xl">Austin Magician for Hire</h1>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-300 sm:text-xl xl:text-2xl">
+            Book James Kenyon for interactive, walk-around close-up magic in Austin. James mingles with guests at company parties, cocktail hours, holiday events, and private dinners.
+          </p>
         </div>
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-black/15 via-black/40 to-black lg:bg-linear-to-t lg:from-black/85 lg:via-black/20 lg:to-black/25" />
-        <div className="mx-auto flex w-full max-w-[96rem] justify-end px-4 pt-4 sm:px-8">
-          <Link href="/" className="inline-flex min-h-11 items-center rounded-lg border border-white/40 bg-black/65 px-4 text-sm font-semibold text-white hover:bg-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Home</Link>
-        </div>
-        <div className="mx-auto grid w-full max-w-[96rem] flex-1 content-end items-end gap-6 px-4 pb-8 pt-[clamp(5rem,24vw,11rem)] sm:px-8 sm:pb-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-10 lg:pt-8">
-          <div>
-            <p className="mb-2 text-xl font-semibold text-amber-300 sm:text-2xl">James Kenyon</p>
-            <h1 id="austin-quote-title" className="text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl xl:text-5xl">Austin Magician for Hire</h1>
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white sm:text-xl xl:text-2xl">
-              Book James Kenyon for interactive, walk-around close-up magic in Austin. James mingles with guests at company parties, cocktail hours, holiday events, and private dinners.
-            </p>
-          </div>
-          <div id="quote" className="w-full lg:ml-auto lg:max-w-xl">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-10">
+          <div id="quote" className="lg:col-start-2 lg:row-start-1">
             <HomepageContactForm city="Austin" description={quoteDescription} />
+          </div>
+          <div className="relative aspect-[3/2] overflow-hidden rounded-xl lg:col-start-1 lg:row-start-1 lg:aspect-auto">
+            <Image src="/images/homepage-hero.webp" alt="James Kenyon performing close-up magic as a guest reacts" fill sizes="(min-width: 1536px) 824px, (min-width: 1024px) 56vw, 100vw" className="object-cover object-top" />
           </div>
         </div>
       </section>
