@@ -13,9 +13,9 @@ export const metadata: Metadata = {
 };
 
 const clientQuotes = [
-  { name: 'HBO Max', quote: 'Amazing!' },
-  { name: 'Hermès', quote: 'Blew us away. James worked the crowd and left our guests jaw dropped.' },
-  { name: 'SXSW', quote: 'You need James at your event!' },
+  { name: 'HBO Max', logo: 'hbo-max-logo-1.svg', quote: 'Amazing!' },
+  { name: 'Hermès', logo: 'hermes-1.svg', quote: 'James blew us away. He worked the crowd and left our guests with their jaws dropped.' },
+  { name: 'SXSW', logo: 'sxsw-stack-logo.svg', quote: 'You need James at your event!' },
 ];
 const quoteDescription = 'Tell me about your event and I’ll get back to you with pricing and availability.';
 
@@ -42,31 +42,33 @@ export default function AustinMagicianQuotePage() {
 
       <section aria-label="Client testimonials" className="mx-auto max-w-6xl px-4 py-10 sm:px-8 sm:py-14">
         <div className="grid gap-4 md:grid-cols-3">
-          {clientQuotes.map(({ name, quote }) => (
+          {clientQuotes.map(({ name, logo, quote }) => (
             <figure key={name} className="rounded-xl border border-white/15 bg-neutral-900 p-5">
+              <figcaption className="mb-4 flex h-20 items-center justify-center rounded-lg bg-white px-5">
+                <Image src={`/logos/${logo}`} alt={name} width={160} height={64} unoptimized className={`h-16 w-40 object-contain ${name === 'SXSW' ? 'brightness-0' : ''}`} />
+              </figcaption>
               <blockquote className="text-lg leading-relaxed text-neutral-200">&ldquo;{quote}&rdquo;</blockquote>
-              <figcaption className="mt-4 text-sm font-semibold text-amber-300">{name}</figcaption>
             </figure>
           ))}
         </div>
       </section>
 
-      <section aria-labelledby="performance-reel-heading" className="mx-auto max-w-4xl px-4 pb-12 sm:px-8 sm:pb-16">
+      <section aria-labelledby="performance-reel-heading" className="mx-auto max-w-6xl px-4 pb-8 sm:px-8 sm:pb-10">
         <h2 id="performance-reel-heading" className="mb-5 text-center text-3xl font-bold tracking-tight">Watch James perform</h2>
         <div className="aspect-video overflow-hidden rounded-xl border border-white/15 bg-black">
           <SilentLoopVideo className="block h-full w-full object-contain" />
         </div>
       </section>
 
-      <GoogleReviews bookingFocused />
+      <GoogleReviews bookingFocused wide />
 
-      <section aria-labelledby="past-events-heading" className="mx-auto max-w-4xl px-4 py-12 sm:px-8 sm:py-16">
+      <section aria-labelledby="past-events-heading" className="mx-auto max-w-7xl px-4 py-7 sm:px-8 sm:py-10">
         <h2 id="past-events-heading" className="mb-5 text-center text-3xl font-bold tracking-tight">Past Events</h2>
-        <ThankYouPhotoReel />
+        <ThankYouPhotoReel sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1280px) calc(100vw - 64px), 1216px" />
       </section>
 
-      <section className="border-t border-white/15 bg-black px-4 py-10 sm:px-8 sm:py-14">
-        <div className="mx-auto max-w-xl">
+      <section className="border-t border-white/15 bg-neutral-900 px-4 py-7 sm:px-8 sm:py-10">
+        <div className="mx-auto max-w-5xl">
           <HomepageContactForm city="Austin" description={quoteDescription} />
           <p className="mt-5 text-center text-sm text-neutral-300">
             Prefer to talk? <a className="underline underline-offset-4" href="tel:+17372354182">737-235-4182</a>

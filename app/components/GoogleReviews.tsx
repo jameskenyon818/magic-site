@@ -35,7 +35,7 @@ const bookingReviews = allReviews.filter(({ name }) =>
   ['Chris Huttenhower', 'Leif Parcell', 'vernon goler', 'Siro Rajnath'].includes(name)
 );
 
-export default function GoogleReviews({ bookingFocused = false }: { bookingFocused?: boolean }) {
+export default function GoogleReviews({ bookingFocused = false, wide = false }: { bookingFocused?: boolean; wide?: boolean }) {
   const reviews = bookingFocused ? bookingReviews : allReviews;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -55,8 +55,8 @@ export default function GoogleReviews({ bookingFocused = false }: { bookingFocus
   const review = reviews[index];
 
   return (
-    <section id="google-reviews" aria-labelledby="google-reviews-heading" className="border-y border-white/10 bg-neutral-950 px-4 py-12 text-white sm:py-16">
-      <div className="mx-auto max-w-3xl text-center">
+    <section id="google-reviews" aria-labelledby="google-reviews-heading" className={wide ? "border-y border-white/10 bg-neutral-900 px-4 py-7 text-white sm:px-8 sm:py-10" : "border-y border-white/10 bg-neutral-950 px-4 py-12 text-white sm:py-16"}>
+      <div className={wide ? "mx-auto max-w-7xl text-center" : "mx-auto max-w-3xl text-center"}>
         <h2 id="google-reviews-heading" className="text-3xl font-bold">What guests say on Google</h2>
         <a href={reviewsUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center gap-3 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-neutral-950 transition hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
           <Image src="https://www.gstatic.com/images/branding/product/1x/gsa_48dp.png" alt="" width={22} height={22} unoptimized />
@@ -66,7 +66,7 @@ export default function GoogleReviews({ bookingFocused = false }: { bookingFocus
         <div onMouseEnter={() => setInteracting(true)} onMouseLeave={() => setInteracting(false)} className="mt-6 rounded-2xl border border-white/15 bg-black p-6 sm:p-8">
           <figure aria-live={paused ? 'polite' : 'off'} className="flex min-h-[12rem] flex-col items-center justify-center gap-3">
             <span role="img" aria-label="5 out of 5 stars" className="text-xl tracking-wider text-amber-300">★★★★★</span>
-            <blockquote className="max-w-xl break-words text-lg leading-relaxed sm:text-xl">&ldquo;{review.quote}&rdquo;</blockquote>
+            <blockquote className={wide ? "max-w-3xl break-words text-lg leading-relaxed sm:text-xl" : "max-w-xl break-words text-lg leading-relaxed sm:text-xl"}>&ldquo;{review.quote}&rdquo;</blockquote>
             <figcaption className="text-sm text-neutral-300">{review.name} · Google review</figcaption>
           </figure>
           <div className="mt-4 flex items-center justify-center gap-3">

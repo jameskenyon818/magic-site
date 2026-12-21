@@ -13,7 +13,7 @@ const photos = [
   { src: '/images/edit5.webp', alt: 'James Kenyon sharing a magic trick with guests at a private gathering' },
 ];
 
-export default function ThankYouPhotoReel() {
+export default function ThankYouPhotoReel({ sizes = '(max-width: 896px) calc(100vw - 32px), 864px' }: { sizes?: string }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [nearViewport, setNearViewport] = useState(false);
@@ -58,7 +58,7 @@ export default function ThankYouPhotoReel() {
           alt={i === index ? photo.alt : ''}
           aria-hidden={i !== index}
           fill
-          sizes="(max-width: 896px) calc(100vw - 32px), 864px"
+          sizes={sizes}
           loading={nearViewport ? 'eager' : 'lazy'}
           className={`object-cover transition-opacity duration-500 motion-reduce:transition-none ${i === index ? 'opacity-100' : 'opacity-0'}`}
         />
