@@ -82,8 +82,8 @@ export default function HomepageContactForm({ city = "National", heading = "Get 
         </label>
       </div>
       <label className={labelClass}>
-        Tell me about your event
-        <textarea name="message" required rows={2} className={fieldClass} />
+        Tell me about your event <span className="text-neutral-400">(optional)</span>
+        <textarea name="message" rows={2} className={fieldClass} />
       </label>
       {error && <p role="alert" className="text-red-300">{error}</p>}
       <button type="submit" disabled={submitting} className="w-full rounded-lg bg-white px-4 py-3.5 text-lg font-semibold text-black transition-colors hover:bg-neutral-200 disabled:opacity-60">
