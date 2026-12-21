@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 
-const reviews = [
+const allReviews = [
   {
     "name": "Chris Huttenhower",
     "quote": "The best magician you can ever hire for a corporate event, he was a hit at our party!"
@@ -31,7 +31,12 @@ const reviews = [
 ];
 const reviewsUrl = "https://maps.google.com/maps?cid=9891378986188568815";
 
-export default function GoogleReviews() {
+const bookingReviews = allReviews.filter(({ name }) =>
+  ['Chris Huttenhower', 'Leif Parcell', 'vernon goler', 'Siro Rajnath'].includes(name)
+);
+
+export default function GoogleReviews({ bookingFocused = false }: { bookingFocused?: boolean }) {
+  const reviews = bookingFocused ? bookingReviews : allReviews;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [interacting, setInteracting] = useState(false);
@@ -40,7 +45,7 @@ export default function GoogleReviews() {
     if (paused || interacting || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = window.setInterval(() => setIndex(current => (current + 1) % reviews.length), 7500);
     return () => window.clearInterval(timer);
-  }, [paused, interacting]);
+  }, [paused, interacting, reviews.length]);
 
   function move(offset: number) {
     setPaused(true);
