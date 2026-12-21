@@ -67,9 +67,9 @@ export default function HomepageContactForm({ city = "National", heading = "Get 
           <input type="tel" name="phone" autoComplete="tel" required className={fieldClass} />
         </label>
         <label className={labelClass}>
-          Event type
-          <select name="eventType" required className={fieldClass} defaultValue="">
-            <option value="" disabled>Select one</option>
+          Event type <span className="text-neutral-400">(optional)</span>
+          <select name="eventType" className={fieldClass} defaultValue="">
+            <option value="">Select one</option>
             <option>Corporate Event</option>
             <option>Wedding</option>
             <option>Private Party</option>
@@ -82,8 +82,8 @@ export default function HomepageContactForm({ city = "National", heading = "Get 
         </label>
       </div>
       <label className={labelClass}>
-        Anything else I should know? <span className="text-neutral-400">(optional)</span>
-        <textarea name="message" rows={2} className={fieldClass} />
+        Tell me about your event
+        <textarea name="message" required rows={2} className={fieldClass} />
       </label>
       {error && <p role="alert" className="text-red-300">{error}</p>}
       <button type="submit" disabled={submitting} className="w-full rounded-lg bg-white px-4 py-3.5 text-lg font-semibold text-black transition-colors hover:bg-neutral-200 disabled:opacity-60">
