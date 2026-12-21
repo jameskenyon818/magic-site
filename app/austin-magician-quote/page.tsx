@@ -22,11 +22,11 @@ const quoteDescription = 'Tell me about your event and I’ll get back to you wi
 export default function AustinMagicianQuotePage() {
   return (
     <div className="bg-neutral-950 text-white">
-      <section className="mx-auto grid max-w-7xl items-start gap-x-12 gap-y-5 px-4 pb-10 pt-6 sm:px-8 sm:pt-10 lg:grid-cols-[1.12fr_1fr]">
+      <section className="mx-auto grid max-w-[96rem] items-start gap-x-10 gap-y-6 px-4 pb-10 pt-6 sm:px-8 sm:pt-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         <div>
-          <p className="mb-2 text-2xl font-semibold text-amber-300 sm:text-3xl">James Kenyon</p>
-          <h1 className="text-balance text-4xl font-bold leading-tight tracking-tight sm:text-5xl xl:text-6xl">Austin Magician for Hire</h1>
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-neutral-300 sm:text-lg">
+          <p className="mb-2 text-3xl font-semibold text-amber-300 sm:text-4xl xl:text-5xl">James Kenyon</p>
+          <h1 className="text-balance text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl xl:text-7xl">Austin Magician for Hire</h1>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-300 sm:text-xl xl:text-2xl">
             Interactive close-up magic for corporate events, cocktail hours, holiday parties, and private celebrations in Austin.
           </p>
         </div>
@@ -34,7 +34,7 @@ export default function AustinMagicianQuotePage() {
           <HomepageContactForm city="Austin" description={quoteDescription} />
         </div>
         <div className="relative aspect-[3/2] overflow-hidden rounded-xl lg:col-start-1">
-          <Image src="/images/homepage-hero.webp" alt="James Kenyon performing close-up magic as a guest reacts" fill sizes="(min-width: 1280px) 625px, (min-width: 1024px) 52vw, 100vw" className="object-cover object-top" />
+          <Image src="/images/homepage-hero.webp" alt="James Kenyon performing close-up magic as a guest reacts" fill sizes="(min-width: 1536px) 824px, (min-width: 1024px) 56vw, 100vw" className="object-cover object-top" />
         </div>
       </section>
 
