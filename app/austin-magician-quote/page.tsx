@@ -18,7 +18,7 @@ const clientQuotes = [
   { name: 'Hermès', logo: 'hermes-1.svg', quote: 'James blew us away. He worked the crowd and left our guests with their jaws dropped.' },
   { name: 'SXSW', logo: 'sxsw-stack-logo.svg', quote: 'You need James at your event!' },
 ];
-const quoteDescription = 'Tell me about your event and I’ll get back to you with pricing and availability.';
+const quoteDescription = 'Request a quote for your Austin event. I’ll get back to you with pricing and availability.';
 
 export default function AustinMagicianQuotePage() {
   return (
@@ -31,7 +31,7 @@ export default function AustinMagicianQuotePage() {
           <p className="mb-2 text-xl font-semibold text-amber-300 sm:text-2xl">James Kenyon</p>
           <h1 className="text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl xl:text-5xl">Austin Magician for Hire</h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-300 sm:text-xl xl:text-2xl">
-            Interactive close-up magic for corporate events, cocktail hours, holiday parties, and private celebrations in Austin.
+            Book James Kenyon for interactive, walk-around close-up magic in Austin. James mingles with guests at company parties, cocktail hours, holiday events, and private dinners.
           </p>
         </div>
         <div id="quote" className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
