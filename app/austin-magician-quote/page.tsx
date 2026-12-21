@@ -24,7 +24,7 @@ export default function AustinMagicianQuotePage() {
     <div className="bg-neutral-950 text-white">
       <section className="mx-auto grid max-w-7xl items-start gap-x-12 gap-y-5 px-4 pb-10 pt-6 sm:px-8 sm:pt-10 lg:grid-cols-[1.12fr_1fr]">
         <div>
-          <p className="mb-2 text-sm font-semibold text-amber-300">James Kenyon Magic</p>
+          <p className="mb-2 text-2xl font-semibold text-amber-300 sm:text-3xl">James Kenyon</p>
           <h1 className="text-balance text-4xl font-bold leading-tight tracking-tight sm:text-5xl xl:text-6xl">Austin Magician for Hire</h1>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-neutral-300 sm:text-lg">
             Interactive close-up magic for corporate events, cocktail hours, holiday parties, and private celebrations in Austin.
@@ -34,7 +34,7 @@ export default function AustinMagicianQuotePage() {
           <HomepageContactForm city="Austin" description={quoteDescription} />
         </div>
         <div className="relative aspect-[3/2] overflow-hidden rounded-xl lg:col-start-1">
-          <Image src="/images/img-5400.webp" alt="James Kenyon performing close-up card magic for guests" fill sizes="(min-width: 1280px) 625px, (min-width: 1024px) 52vw, 100vw" className="object-cover object-top" />
+          <Image src="/images/homepage-hero.webp" alt="James Kenyon performing close-up magic as a guest reacts" fill sizes="(min-width: 1280px) 625px, (min-width: 1024px) 52vw, 100vw" className="object-cover object-top" />
         </div>
       </section>
 
