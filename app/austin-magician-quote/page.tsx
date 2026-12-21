@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
 import HomepageContactForm from '@/app/components/HomepageContactForm';
 import { ClientLogoSection } from '@/app/components/ClientLogos';
 import GoogleReviews from '@/app/components/GoogleReviews';
@@ -22,10 +23,13 @@ const quoteDescription = 'Tell me about your event and I’ll get back to you wi
 export default function AustinMagicianQuotePage() {
   return (
     <div className="bg-neutral-950 text-white">
-      <section className="mx-auto grid max-w-[96rem] items-start gap-x-10 gap-y-6 px-4 pb-10 pt-6 sm:px-8 sm:pt-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+      <div className="mx-auto flex max-w-[96rem] justify-end px-4 pt-4 sm:px-8">
+        <Link href="/" className="inline-flex min-h-11 items-center rounded-lg border border-white/25 px-4 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Home</Link>
+      </div>
+      <section className="mx-auto grid max-w-[96rem] items-start gap-x-10 gap-y-6 px-4 pb-10 pt-2 sm:px-8 sm:pt-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         <div>
-          <p className="mb-2 text-3xl font-semibold text-amber-300 sm:text-4xl xl:text-5xl">James Kenyon</p>
-          <h1 className="text-balance text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl xl:text-7xl">Austin Magician for Hire</h1>
+          <p className="mb-2 text-xl font-semibold text-amber-300 sm:text-2xl">James Kenyon</p>
+          <h1 className="text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl xl:text-5xl">Austin Magician for Hire</h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-300 sm:text-xl xl:text-2xl">
             Interactive close-up magic for corporate events, cocktail hours, holiday parties, and private celebrations in Austin.
           </p>
