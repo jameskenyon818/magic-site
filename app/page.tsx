@@ -7,7 +7,6 @@ import Image from 'next/image';
 import { ContactJames } from './components/BookingInquiry';
 import { Metadata } from 'next';
 import CityFooter from './components/CityFooter';
-import { customerTestimonials, customerReviewsUrl } from '@/lib/google-testimonials';
 
 export const metadata: Metadata = {
   title: 'Austin Magician | Corporate & Private Events | James Kenyon',
@@ -160,7 +159,6 @@ export default function Home() {
           </div>
         </section>
 
-        <GoogleReviews />
 
         {/* Seamless Booking Experience Section */}
         <section className="w-full bg-black py-12 sm:py-20 px-4">
@@ -290,28 +288,9 @@ export default function Home() {
         </section>
 
         {/* Testimonials Section */ }
-        <section id="testimonials" className="w-full bg-black py-12 sm:py-20 px-4">
-          <div className="max-w-7xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-center text-white mb-8">
-              What clients and guests say
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-              {customerTestimonials.map(({ name, quote }) => (
-                <figure key={name} className="bg-black rounded-xl border border-gray-800 shadow-lg p-6 flex flex-col items-center text-center">
-                  <span role="img" aria-label="5 out of 5 stars" className="text-white text-xl tracking-wider mb-3">★★★★★</span>
-                  <blockquote className="italic text-white mb-4">&ldquo;{quote}&rdquo;</blockquote>
-                  <figcaption className="mt-auto">
-                    <div className="font-bold text-white">{name}</div>
-                    <div className="text-gray-400 text-sm">Google review</div>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-            <div className="mt-6 text-center">
-              <a href={customerReviewsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center font-semibold text-white underline underline-offset-4 hover:text-gray-300">Read all Google reviews</a>
-            </div>
-          </div>
-        </section>
+        <div id="testimonials">
+          <GoogleReviews />
+        </div>
 
         {/* Contact Section (split screen) */}
         <section className="relative isolate w-full overflow-hidden bg-black px-4 pb-12 pt-[max(40%,6rem)] sm:pb-20">

@@ -68,7 +68,7 @@ export default function CityMagicianQuotePage({ city, homeHref }: { city: string
         </div>
       </section>
 
-      <GoogleReviews bookingFocused wide />
+      <GoogleReviews wide />
 
       <section aria-labelledby="past-events-heading" className="mx-auto max-w-7xl px-4 py-7 sm:px-8 sm:py-10">
         <h2 id="past-events-heading" className="mb-5 text-center text-3xl font-bold tracking-tight">Past Events</h2>

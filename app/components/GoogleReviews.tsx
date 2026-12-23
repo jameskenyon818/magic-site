@@ -3,14 +3,16 @@
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 
-const allReviews = [
+import { customerReviewsUrl as reviewsUrl } from '@/lib/google-testimonials';
+
+const reviews = [
   {
     "name": "Chris Huttenhower",
     "quote": "The best magician you can ever hire for a corporate event, he was a hit at our party!"
   },
   {
     "name": "Leif Parcell",
-    "quote": "I’ve been questioning my entire existence since hiring him for our holiday party. Nobody has stopped talking about it."
+    "quote": "James is incredible! I can’t even explain any of it… is magic real!? I’ve been questioning my entire existence since hiring him for our holiday party. Nobody has stopped talking about it. He’s the best. Hire him for any event and thank me later!"
   },
   {
     "name": "vernon goler",
@@ -21,22 +23,32 @@ const allReviews = [
     "quote": "He was sooooooo amazingly deceptive at my birthday party!! Money well spent!!"
   },
   {
-    "name": "Grant Jenkins",
-    "quote": "Saw James at an event, he absolutely blew us away!"
+    "name": "Nick Edling",
+    "quote": "I hired James at our last corporate event and blew all our employees away. Definitely a higher!!"
   },
   {
-    "name": "Andrea C",
-    "quote": "I had the pleasure of seeing him perform at our Christmas party, and I was absolutely mind-blown!"
+    "name": "B Cocherl",
+    "quote": "Makes magic real. Incredible magician. Hired for my birthday even and best money ever spent."
+  },
+  {
+    "name": "Tim Schade",
+    "quote": "Absolutely incredible well worth it will be hiring again!!"
+  },
+  {
+    "name": "Michael Buttelman",
+    "quote": "James is the man. Had him at an event and couldn’t have been happier with his business."
+  },
+  {
+    "name": "Sam Lillie",
+    "quote": "Absolutely insane! He pulls the power of the universe into his hands and uses it to blow your mind! Definitely need to hire him"
+  },
+  {
+    "name": "Grant Jenkins",
+    "quote": "Saw James at an event, he absolutely blew us away! Book this man if you want your party to be surprised and shocked at magic tricks"
   }
 ];
-const reviewsUrl = "https://maps.google.com/maps?cid=9891378986188568815";
 
-const bookingReviews = allReviews.filter(({ name }) =>
-  ['Chris Huttenhower', 'Leif Parcell', 'vernon goler', 'Siro Rajnath'].includes(name)
-);
-
-export default function GoogleReviews({ bookingFocused = false, wide = false }: { bookingFocused?: boolean; wide?: boolean }) {
-  const reviews = bookingFocused ? bookingReviews : allReviews;
+export default function GoogleReviews({ wide = false }: { wide?: boolean }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [interacting, setInteracting] = useState(false);
@@ -45,7 +57,7 @@ export default function GoogleReviews({ bookingFocused = false, wide = false }: 
     if (paused || interacting || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = window.setInterval(() => setIndex(current => (current + 1) % reviews.length), 7500);
     return () => window.clearInterval(timer);
-  }, [paused, interacting, reviews.length]);
+  }, [paused, interacting]);
 
   function move(offset: number) {
     setPaused(true);
@@ -69,7 +81,8 @@ export default function GoogleReviews({ bookingFocused = false, wide = false }: 
             <blockquote className={wide ? "max-w-3xl break-words text-lg leading-relaxed sm:text-xl" : "max-w-xl break-words text-lg leading-relaxed sm:text-xl"}>&ldquo;{review.quote}&rdquo;</blockquote>
             <figcaption className="text-sm text-neutral-300">{review.name} · Google review</figcaption>
           </figure>
-          <div className="mt-4 flex items-center justify-center gap-3">
+          <p className="mt-3 text-sm text-neutral-400">{index + 1} / {reviews.length}</p>
+          <div className="mt-3 flex items-center justify-center gap-3">
             <button type="button" onClick={() => move(-1)} aria-label="Previous review" className="rounded-md border border-white/25 px-3 py-2 hover:bg-white/10">←</button>
             <button type="button" onClick={() => setPaused(value => !value)} className="rounded-md border border-white/25 px-3 py-2 text-sm hover:bg-white/10">{paused ? 'Play' : 'Pause'}</button>
             <button type="button" onClick={() => move(1)} aria-label="Next review" className="rounded-md border border-white/25 px-3 py-2 hover:bg-white/10">→</button>
