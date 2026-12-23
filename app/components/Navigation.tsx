@@ -54,7 +54,7 @@ const Navigation: FC = () => {
     }
   }
 
-  if (pathname === '/austin-magician-quote') return null;
+  if (/^\/(?:austin|san-antonio|houston|dallas)-magician-quote$/.test(pathname ?? '')) return null;
 
   const citySlug = pathname?.match(/^\/cities\/([^/]+)-magician(?:\/|$)/)?.[1];
   const cityName = citySlug
