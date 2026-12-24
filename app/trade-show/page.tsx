@@ -77,46 +77,46 @@ export default function TradeShowPage() {
             <Link href="/" className="text-blue-400 hover:text-blue-300 underline">Back to homepage</Link>
           </p>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            <Link href="/cities/atlanta-magician/trade-show" className="text-center p-4 bg-black rounded-lg hover:bg-gray-800 transition">
+            <Link href="/cities/atlanta-magician#trade-show" className="text-center p-4 bg-black rounded-lg hover:bg-gray-800 transition">
               Atlanta
             </Link>
-            <Link href="/cities/austin-magician/trade-show" className="text-center p-4 bg-black rounded-lg hover:bg-gray-800 transition">
+            <Link href="/cities/austin-magician#trade-show" className="text-center p-4 bg-black rounded-lg hover:bg-gray-800 transition">
               Austin
             </Link>
-            <Link href="/cities/chicago-magician/trade-show" className="text-center p-4 bg-black rounded-lg hover:bg-gray-800 transition">
+            <Link href="/cities/chicago-magician#trade-show" className="text-center p-4 bg-black rounded-lg hover:bg-gray-800 transition">
               Chicago
             </Link>
-            <Link href="/cities/dallas-magician/trade-show" className="text-center p-4 bg-black rounded-lg hover:bg-gray-800 transition">
+            <Link href="/cities/dallas-magician#trade-show" className="text-center p-4 bg-black rounded-lg hover:bg-gray-800 transition">
               Dallas
             </Link>
-            <Link href="/cities/denver-magician/trade-show" className="text-center p-4 bg-black rounded-lg hover:bg-gray-800 transition">
+            <Link href="/cities/denver-magician#trade-show" className="text-center p-4 bg-black rounded-lg hover:bg-gray-800 transition">
               Denver
             </Link>
-            <Link href="/cities/houston-magician/trade-show" className="text-center p-4 bg-black rounded-lg hover:bg-gray-800 transition">
+            <Link href="/cities/houston-magician#trade-show" className="text-center p-4 bg-black rounded-lg hover:bg-gray-800 transition">
               Houston
             </Link>
-            <Link href="/cities/los-angeles-magician/trade-show" className="text-center p-4 bg-black rounded-lg hover:bg-gray-800 transition">
+            <Link href="/cities/los-angeles-magician#trade-show" className="text-center p-4 bg-black rounded-lg hover:bg-gray-800 transition">
               Los Angeles
             </Link>
-            <Link href="/cities/miami-magician/trade-show" className="text-center p-4 bg-black rounded-lg hover:bg-gray-800 transition">
+            <Link href="/cities/miami-magician#trade-show" className="text-center p-4 bg-black rounded-lg hover:bg-gray-800 transition">
               Miami
             </Link>
-            <Link href="/cities/new-york-magician/trade-show" className="text-center p-4 bg-black rounded-lg hover:bg-gray-800 transition">
+            <Link href="/cities/new-york-magician#trade-show" className="text-center p-4 bg-black rounded-lg hover:bg-gray-800 transition">
               New York
             </Link>
-            <Link href="/cities/orlando-magician/trade-show" className="text-center p-4 bg-black rounded-lg hover:bg-gray-800 transition">
+            <Link href="/cities/orlando-magician#trade-show" className="text-center p-4 bg-black rounded-lg hover:bg-gray-800 transition">
               Orlando
             </Link>
-            <Link href="/cities/phoenix-magician/trade-show" className="text-center p-4 bg-black rounded-lg hover:bg-gray-800 transition">
+            <Link href="/cities/phoenix-magician#trade-show" className="text-center p-4 bg-black rounded-lg hover:bg-gray-800 transition">
               Phoenix
             </Link>
-            <Link href="/cities/san-antonio-magician/trade-show" className="text-center p-4 bg-black rounded-lg hover:bg-gray-800 transition">
+            <Link href="/cities/san-antonio-magician#trade-show" className="text-center p-4 bg-black rounded-lg hover:bg-gray-800 transition">
               San Antonio
             </Link>
-            <Link href="/cities/san-diego-magician/trade-show" className="text-center p-4 bg-black rounded-lg hover:bg-gray-800 transition">
+            <Link href="/cities/san-diego-magician#trade-show" className="text-center p-4 bg-black rounded-lg hover:bg-gray-800 transition">
               San Diego
             </Link>
-            <Link href="/cities/tampa-magician/trade-show" className="text-center p-4 bg-black rounded-lg hover:bg-gray-800 transition">
+            <Link href="/cities/tampa-magician#trade-show" className="text-center p-4 bg-black rounded-lg hover:bg-gray-800 transition">
               Tampa
             </Link>
           </div>

@@ -1,3 +1,4 @@
+import CityServiceDetails from '@/app/components/CityServiceDetails';
 import PerformanceVideo from '@/app/components/PerformanceVideo';
 import { SITE_URL } from '@/lib/site';
 import Link from 'next/link';
@@ -49,6 +50,8 @@ export default function PhoenixMagicianPage() {
         </section>
         
         <PhoenixPerformancesSection />
+        
+        <CityServiceDetails citySlug="phoenix-magician" cityName="Phoenix" />
         <BookingExperienceSection />
         <ExperienceCreatorSection />
         <PhoenixTestimonialsSection />

@@ -1,3 +1,4 @@
+import CityServiceDetails from '@/app/components/CityServiceDetails';
 import PerformanceVideo from '@/app/components/PerformanceVideo';
 import { SITE_URL } from '@/lib/site';
 import Link from 'next/link';
@@ -49,6 +50,8 @@ export default function SanAntonioMagicianPage() {
         </section>
         
         <SanAntonioPerformancesSection />
+        
+        <CityServiceDetails citySlug="san-antonio-magician" cityName="San Antonio" />
         <BookingExperienceSection />
         <ExperienceCreatorSection />
         <SanAntonioTestimonialsSection />

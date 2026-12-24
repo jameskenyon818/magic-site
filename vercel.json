@@ -175,7 +175,7 @@
     },
     {
       "source": "/performances/trade-show-magic",
-      "destination": "/cities/austin-magician/trade-show",
+      "destination": "/cities/austin-magician",
       "permanent": true
     },
     {
