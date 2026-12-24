@@ -1,3 +1,4 @@
+import CityServiceDetails from '@/app/components/CityServiceDetails';
 import PerformanceVideo from '@/app/components/PerformanceVideo';
 import { SITE_URL } from '@/lib/site';
 import Link from 'next/link';
@@ -47,6 +48,8 @@ export default function LosAngelesMagicianPage() {
         </section>
         
         <LosAngelesPerformancesSection />
+        
+        <CityServiceDetails citySlug="los-angeles-magician" cityName="Los Angeles" />
         <BookingExperienceSection />
         <ExperienceCreatorSection />
         <LosAngelesTestimonialsSection />

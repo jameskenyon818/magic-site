@@ -29,7 +29,7 @@ const DenverPerformancesSection: React.FC = () => {
                   <li>• Works with any group size</li>
                 </ul>
               </div>
-              <Link href="/cities/denver-magician/close-up" className="inline-block bg-black hover:bg-gray-900 text-white font-semibold px-4 sm:px-6 py-2 sm:py-3 rounded-md transition-colors shadow-lg border border-gray-700 text-base sm:text-lg">Learn More</Link>
+              <Link href="/cities/denver-magician#close-up" className="inline-block bg-black hover:bg-gray-900 text-white font-semibold px-4 sm:px-6 py-2 sm:py-3 rounded-md transition-colors shadow-lg border border-gray-700 text-base sm:text-lg">Learn More</Link>
             </div>
             {/* Divider overlay right edge */}
             <div className="hidden md:block absolute top-0 right-0 h-full w-px bg-white/20 z-10" />
@@ -49,7 +49,7 @@ const DenverPerformancesSection: React.FC = () => {
                   <li>• Customizable content and messaging</li>
                 </ul>
               </div>
-              <Link href="/cities/denver-magician/stage-magic" className="inline-block bg-black hover:bg-gray-900 text-white font-semibold px-6 py-3 rounded-md transition-colors shadow-lg border border-gray-700 text-lg">Learn More</Link>
+              <Link href="/cities/denver-magician#stage-magic" className="inline-block bg-black hover:bg-gray-900 text-white font-semibold px-6 py-3 rounded-md transition-colors shadow-lg border border-gray-700 text-lg">Learn More</Link>
             </div>
             {/* Divider overlay right edge */}
             <div className="hidden md:block absolute top-0 right-0 h-full w-px bg-white/20 z-10" />
@@ -69,7 +69,7 @@ const DenverPerformancesSection: React.FC = () => {
                   <li>• Brand message integration</li>
                 </ul>
               </div>
-              <Link href="/cities/denver-magician/trade-show" className="inline-block bg-black hover:bg-gray-900 text-white font-semibold px-6 py-3 rounded-md transition-colors shadow-lg border border-gray-700 text-lg">Learn More</Link>
+              <Link href="/cities/denver-magician#trade-show" className="inline-block bg-black hover:bg-gray-900 text-white font-semibold px-6 py-3 rounded-md transition-colors shadow-lg border border-gray-700 text-lg">Learn More</Link>
             </div>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import CityServiceDetails from '@/app/components/CityServiceDetails';
 import PerformanceVideo from '@/app/components/PerformanceVideo';
 import { SITE_URL } from '@/lib/site';
 import Link from 'next/link';
@@ -37,6 +38,10 @@ export default function ChicagoMagicianPage() {
 
         
         <PerformancesSection city="Chicago" />
+        
+
+        
+        <CityServiceDetails citySlug="chicago-magician" cityName="Chicago" />
         <BookingExperienceSection />
         <ExperienceCreatorSection />
         <TestimonialsSection />
@@ -61,7 +66,7 @@ export default function ChicagoMagicianPage() {
             </div>
             <div className="text-center">
               <Link
-                href="/cities/chicago-magician/close-up"
+                href="/cities/chicago-magician#close-up"
                 className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-md transition-colors"
               >
                 Learn More About Close-Up Magic

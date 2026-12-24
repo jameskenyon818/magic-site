@@ -29,25 +29,31 @@ const nextConfig = {
     return [
       { source: '/videos/websitie%20-%20Made%20with%20Clipchamp.mp4', destination: '/videos/performance-loop.mp4', permanent: true },
       { source: '/sitemap-0.xml', destination: '/sitemap.xml', permanent: true },
+      // City service subpages were merged into their city pages
+      {
+        source: '/cities/:city-magician/:service(close-up|stage-magic|trade-show|stage-show)',
+        destination: '/cities/:city-magician',
+        permanent: true,
+      },
       // City page redirects
       {
         source: '/cities/:city-magician/stage-show',
-        destination: '/cities/:city-magician/stage-magic',
+        destination: '/cities/:city-magician',
         permanent: true,
       },
       {
         source: '/:city-magician/stage-show',
-        destination: '/cities/:city-magician/stage-magic',
+        destination: '/cities/:city-magician',
         permanent: true,
       },
       {
         source: '/:city-magician/close-up',
-        destination: '/cities/:city-magician/close-up',
+        destination: '/cities/:city-magician',
         permanent: true,
       },
       {
         source: '/:city-magician/trade-show',
-        destination: '/cities/:city-magician/trade-show',
+        destination: '/cities/:city-magician',
         permanent: true,
       },
       // Service page redirects

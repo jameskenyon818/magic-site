@@ -1,3 +1,4 @@
+import CityServiceDetails from '@/app/components/CityServiceDetails';
 import PerformanceVideo from '@/app/components/PerformanceVideo';
 import { SITE_URL } from '@/lib/site';
 import { Metadata } from 'next';
@@ -51,6 +52,8 @@ export default function MiamiMagicianPage() {
       </section>
       
       <MiamiPerformancesSection />
+      
+      <CityServiceDetails citySlug="miami-magician" cityName="Miami" />
       <BookingExperienceSection />
       <ExperienceCreatorSection />
       <MiamiTestimonialsSection />

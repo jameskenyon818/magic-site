@@ -12,8 +12,7 @@ const cities = ['atlanta', 'austin', 'chicago', 'dallas', 'denver', 'houston', '
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     ...landing,
-    ...cities.flatMap((city) => ['', '/close-up', '/stage-magic', '/trade-show']
-      .map((suffix) => `/cities/${city}-magician${suffix}`))
+    ...cities.map((city) => `/cities/${city}-magician`)
   ];
   const entries: MetadataRoute.Sitemap = [...new Set(paths)].map((path) => ({ url: `${SITE_URL}${path}` }));
   for (const post of blogPosts) {
